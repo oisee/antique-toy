@@ -14,7 +14,8 @@
 - **Appendix F --- Z80N.** `LDDX` moves HL down but DE *up* (was "like LDD"); added `LDWS` and `ADD rr,nn`; instruction count about 30, not 40; eZ80 `TST` 3 cycles, not 7. New "Tool support" paragraph.
 - **Chapter 22 --- Agon.** Sprite-move cost was counted on the CPU side only (~390 T); the routine sends 14 bytes, about 2,240 eZ80 cycles of link time at 1,152,000 baud. LEA comparison: 54 T on the Z80 against 3 cycles.
 - **Chapter 11 --- Table #5.** Octave 1 is not "every period divisible by 16"; in octave 2 the clean notes are C D E G A B and D#, not "all natural notes" (F = 1080 is not divisible by 16).
-- **Appendix D.** `make test` sample output; new section on `mza` compatibility and on measuring routines with `mze`.
+- **Appendix D.** `make test` sample output; new section on `mza` compatibility and on measuring routines with `mze`. Refreshed against MinZ main of 3 December 2026 (pull request #387): `mza` now accepts symbolic and spaced index displacements, `LOW`/`HIGH`, unary minus on symbols, `:`-separated statements, `DISPLAY`, `ASSERT`, minimal `DEVICE`/`SAVESNA`, and assembles the undocumented index-copy forms as one instruction; 27 of 30 examples assemble byte-identically. Still refused, with a reason: `LUA` (ch07), `SAVEBIN` and dot-repeat (ch14), a predefined symbol redefined with another value (ch17 `ATTR_BASE`).
+- **Chapter 23, Appendix F.** Tool lists updated: `mza` status, `mzd` prints the copy register, `mzx --model next` (headless Next subset; sprites, copper, tilemap and esxDOS traps not yet verified against the hardware documentation), and the opt-in block-profile tools (`mz --profile-map`, `mzprof`, `mz --profile-use`).
 - **README.** Clockwork described as it is (PSG/VT2/BTP viewer with markers and export; editor and memory planner are roadmap items).
 - **Build.** Makefile no longer points at a deleted mza path (`MZA ?= mza`); `make test` creates `build/` (rle_intro failed without it); `test_mza_compat.sh` takes `MZA` from the environment and uses `$TMPDIR`.
 
@@ -43,7 +44,7 @@ Correct as printed: SBC A,A mask / conditional zero / CMOV / ABS (8/24/24 T), di
 
 ### Tests
 
-`make test` (sjasmplus 1.21.1): 30/31 → 31/31. `make test-mza` (mza from MinZ main, 2026-12-02): 15/30 before and after; the 14 chapter failures are sjasmplus syntax mza does not accept yet (table in Appendix D). `test_mza_compat.sh`: every example mza assembles is byte-identical to sjasmplus. Listings: 304/304 in sync. Screenshots regenerated with the current `mzx`: 22 OK, 7 skipped. EPUB builds.
+`make test` (sjasmplus 1.21.1): 30/31 → 31/31. `make test-mza` (mza from MinZ main, 2026-12-03, after #387): 15/30 → 27/30; the three remaining failures are `LUA`, `SAVEBIN` with dot-repeat, and a predefined symbol redefined with a different value (table in Appendix D). `test_mza_compat.sh`: 19 OK/14 FAIL/1 SKIP → 31 OK/2 FAIL/1 SKIP; every example mza assembles is byte-identical to sjasmplus. Listings: 304/304 in sync. Screenshots regenerated with the current `mzx`: 22 OK, 7 skipped. EPUB builds.
 
 ### Stale translations
 
@@ -51,7 +52,7 @@ ES, RU and UK translations of every file changed above are now stale; see `_stal
 
 ### Sources
 
-MinZ repository (github.com/oisee/minz): ADR 0038, 0043, 0044, 0047, 0048--0050, 0054, 0056; `docs/Nanz_Iteration_Audit.md`; `scripts/README.md`; reports 116 and 139--141; PRs #85, #206--#220, #241--#244, #299--#384. z80-optimizer `rules.json` and README. Clockwork README on GitHub.
+MinZ repository (github.com/oisee/minz): ADR 0038, 0043, 0044, 0047, 0048--0050, 0054, 0056; `docs/Nanz_Iteration_Audit.md`; `scripts/README.md`; reports 116 and 139--141; PRs #85, #206--#220, #241--#244, #299--#387. z80-optimizer `rules.json` and README. Clockwork README on GitHub.
 
 ### Book stats
 

@@ -487,19 +487,17 @@ The book's examples use sjasmplus-specific features (local labels with `.`, nega
 
 `mza`, the assembler of the MinZ toolchain (Chapter 23), assembles Z80, Z80N (`-t next`) and eZ80 (`-t agon`) code and writes raw binaries, `.sna`, `.tap`, CP/M `.com` and Agon executables. The book's `make test-mza` and `test_mza_compat.sh` assemble every example with it; the second also compares the bytes with sjasmplus's output.
 
-With `mza` built from MinZ main of 2 December 2026, 15 of the 29 chapter examples assemble to byte-identical output and 14 do not assemble. The failures are all syntax that sjasmplus accepts and `mza` does not yet:
+With `mza` built from MinZ main of 3 December 2026 (after MinZ pull request #387), 27 of the 30 examples (the 29 chapter examples plus the demo's `main.a80`) assemble, and every one of them is byte-identical to sjasmplus's output; `make test-mza` reports 27 passed, 3 failed (an earlier build of 2 December: 15 of 30). Since that pull request `mza` accepts what used to stop most of the examples: expression and symbolic index displacements (`(ix+ENT_X)`, `(ix + 0)`), `LOW` and `HIGH`, unary minus on a symbol (`ld a,-SPHERE_R`), comparisons in expressions, several statements on one line separated by `:`, `DISPLAY`, `ASSERT`, and a minimal `DEVICE` / `SAVESNA`. It also encodes the undocumented index-copy forms (`RL (IX+d),r`, `SET b,(IY+d),r`, Chapter 17) as one instruction, as sjasmplus does, and `mzd` prints the copy register when it disassembles them.
 
-| sjasmplus feature used by the example | Examples affected |
-|---|---|
-| Symbolic or expression displacement: `(ix+ENT_X)`, `ld (ix+ENT_FLAGS),1` | ch21 game_skeleton, ch22 agon_entity |
-| Spaces inside an index operand: `(ix + 0)` | ch08 multicolor, multicolor_dualscreen |
-| Several instructions on one line with `:` | ch08 multicolor_dualscreen |
-| `LOW` / `HIGH` operators | ch12 music_sync, ch13 aybeat |
-| Unary minus on a symbol: `ld a,-SPHERE_R` | ch06 sphere |
-| `DISPLAY`, `ASSERT`, `DEVICE`, `SAVESNA`, `SAVEBIN`, `LUA`, dot-repeat `.(n)` | ch07 rotozoomer, ch13 intro256, aybeat, ch14 decompress, rle_intro |
-| Redefining a symbol that `mza` predefines for the target (`ATTR_BASE`) | ch17 hscroll, ch20 demo_framework, ch23 diagonal_fill |
+Three examples still do not assemble, each for a reason that is deliberate or outside `mza`'s scope:
 
-The examples are written for sjasmplus and were left as they are. If you write for both assemblers, use numeric index displacements, no spaces inside `(ix+d)`, `& $FF` and `>> 8` instead of `LOW`/`HIGH`, `0-SYM` instead of `-SYM`, and avoid sjasmplus-only directives.
+| Example | What stops `mza` | Why |
+|---|---|---|
+| ch07 rotozoomer | a `LUA` block generates the sine table | `mza` has no embedded Lua; it refuses `LUA` with a message that suggests generating the data with a script and including it with `INCBIN`, or writing it as `DB`/`DUP` |
+| ch14 rle_intro | the dot-repeat syntax `.(4*3) db ...` and `SAVEBIN` | repeat blocks written with a leading dot are not implemented; `mza` writes a single output file, chosen on the command line, so `SAVEBIN` (like `SAVETAP`) is refused with an explanation. |
+| ch17 hscroll | `ATTR_BASE EQU $5980` | the `zxspectrum` target predefines `ATTR_BASE` as `$5800`; redefining it with a different value is an error that names both values (the same value would be accepted). Renaming the symbol, or assembling with `--target generic`, avoids it |
+
+The examples are written for sjasmplus and were left as they are. If you write for both assemblers, avoid `LUA`, `SAVEBIN`/`SAVETAP` and dot-repeat, and do not reuse the names of target-predefined symbols with other values.
 
 **Measuring a routine with `mze`.** `mze`, the MinZ headless emulator, loads a raw binary at `$8000`, runs it until `DI : HALT`, and with `--cycles` prints the T-states of the whole run (the `DI`+`HALT` pair itself costs 8 T, and A becomes the exit code). To measure a routine, assemble it twice --- with and without the routine --- and subtract:
 

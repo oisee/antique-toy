@@ -1,6 +1,6 @@
 # UPDATE-PLAN — v31 (December 2026)
 
-Inventory of statements about MinZ / mza / mze / mzd / mzx / other tools / versions / flags / benchmark numbers / techniques, with a verdict for each, then what was changed. Checked against MinZ `origin/main` be9f16e46 (2026-12-02) with freshly built `mz`, `mza`, `mze`, `mze80`, `mzd`, `mzx`; sjasmplus 1.21.1; z80-optimizer local checkout (tag v1.1.0); Clockwork on GitHub (last push 2026-03-02).
+Inventory of statements about MinZ / mza / mze / mzd / mzx / other tools / versions / flags / benchmark numbers / techniques, with a verdict for each, then what was changed. Checked against MinZ `origin/main` be9f16e46 (2026-12-02); the mza/mzd rows were re-checked on 4728766c4 (2026-12-03, after #387) with freshly built `mz`, `mza`, `mze`, `mze80`, `mzd`, `mzx`; sjasmplus 1.21.1; z80-optimizer local checkout (tag v1.1.0); Clockwork on GitHub (last push 2026-03-02).
 
 Legend: **T** still true (how verified) · **O** outdated → fixed (source) · **W** wrong → fixed · **U** unverifiable (kept with attribution, or removed)
 
@@ -20,7 +20,7 @@ Legend: **T** still true (how verified) · **O** outdated → fixed (source) · 
 | 22 | LEA vs `PUSH IY/POP IX/LD DE/ADD IX,DE` "40+ T" | **O**: 54 T and clobbers DE; LEA 3 cycles (mze80) |
 | 22 | IX/IY prefix penalty 2 cycles on eZ80 | **T** (mze80: `LD A,(IX+d)` 4 vs `LD A,(HL)` 2) |
 | 22 | (missing) VDP as the bottleneck; compiling for ADL | added two sections |
-| 23 | "assembler used to build the examples -- MinZ's mza" | **W**: sjasmplus builds them; mza fails 14/29; fixed |
+| 23 | "assembler used to build the examples -- MinZ's mza" | **W**: sjasmplus builds them; with mza of 2 Dec 14 of 29 failed, after MinZ #387 (3 Dec) 2 of 29 plus rle_intro; fixed |
 | 23 | MinZ "version 0.18.0" | **O**: last tag v0.25.4 (2026-10-15); text now dated to main of 2026-12-02 |
 | 23 | MinZ language/toolchain description (4 tools, targets ZX/CP/M/MSX/Agon) | **O**: Nanz + C frontends, HIR→MIR2→PFCCO→PBQP→Z80, targets z80/z80n/ez80, tools mza/mze/mze80/mzd/mzx (flags checked with `--help`) |
 | 23 | "~90,000 lines" | **U** (current tree is far larger incl. generated tables); removed |
@@ -42,7 +42,7 @@ Legend: **T** still true (how verified) · **O** outdated → fixed (source) · 
 |---|---|---|
 | A | Timing table | see "Advanced tricks" |
 | D | `make test` sample "12 passed" | **O**: 31 files; sample updated |
-| D | (missing) mza compatibility, measuring with mze | added; incompatibility table from fresh `make test-mza` |
+| D | (missing) mza compatibility, measuring with mze | added; incompatibility table from fresh `make test-mza`; refreshed 3 Dec for MinZ #387 (15/30 → 27/30; three remaining failures: `LUA`, `SAVEBIN` + dot-repeat, `ATTR_BASE` redefined with a different value) |
 | E | `LEA` 4, `PEA` 7, `TST A,n` 7, `TST A,r` 4, `TSTIO` 12, `IN0/OUT0` 7, `STMIX/RSMIX` 4 cycles | **W**: 3, 6, 3, 2, 4, 4, 2 (mze80 / UM0077); fixed + `TST A,(HL)` 3 added |
 | E | `MLT` 6 cycles, 2 bytes | **T** (mze80) |
 | E | Suffix table: third letter "controls address width" | **W**: `.S/.L` = operation mode, `IS/IL` = immediate length; rewritten, `.S` undefined upper byte and `.SIL` MBASE store trap added (ADR 0054, UM0077) |
@@ -81,8 +81,8 @@ Full per-listing results are in the v31 CHANGELOG entry ("Advanced tricks re-ver
 | Run | Before | After |
 |---|---|---|
 | `make test` (sjasmplus) | 30 passed, 1 failed (rle_intro: no build/) | 31 passed, 0 failed |
-| `make test-mza` (fresh mza) | 15 passed, 15 failed | 15 passed, 15 failed (documented in App. D; examples left in sjasmplus syntax) |
-| `test_mza_compat.sh` | 19 OK (15 files + 4 regressions), 14 FAIL, 1 SKIP | same (all 15 assembling files byte-identical to sjasmplus; rle_intro skipped because it SAVESNAs to a relative build/ path) |
+| `make test-mza` (fresh mza) | 15 passed, 15 failed | 27 passed, 3 failed (mza of MinZ main 4728766c4, 3 Dec, after #387; was 15/15 on the 2 Dec build). Remaining: rotozoomer (`LUA`), rle_intro (dot-repeat `.(n)`, `SAVEBIN`), hscroll (`ATTR_BASE` = $5980 vs the target's $5800). Documented in App. D; examples left in sjasmplus syntax |
+| `test_mza_compat.sh` | 19 OK (15 files + 4 regressions), 14 FAIL, 1 SKIP | 31 OK (27 files + 4 regressions), 2 FAIL (rotozoomer, hscroll), 1 SKIP; every assembling file byte-identical to sjasmplus (rle_intro skipped because sjasmplus SAVESNAs to a relative build/ path) |
 | `manage_listings.py verify` | 284 tagged: 259 ok, 18 stale, 7 missing | 304 tagged, all ok (after `extract`) |
 | `build_book.py --epub` | -- | builds (v31 EPUB, 3.6 MB); PDF not built here (no LuaLaTeX installed) |
 | `tools/screenshots.py` with fresh mzx | -- | 22 OK, 0 failed, 7 skipped |

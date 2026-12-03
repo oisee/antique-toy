@@ -116,7 +116,7 @@ These are enormously useful in fixed-point arithmetic, pixel sub-positioning, an
 
 ### Tool Support
 
-Since late 2026 the MinZ tools speak Z80N (the tables above were cross-checked against the T-states in MinZ's instruction table, which follows the Next documentation): `mza -t next` assembles the extended instructions (and refuses them on the plain Z80 target with a message that names the right one), `mzd --z80n` disassembles them, `mze --cpu z80n` runs them with their table T-states and models the MMU slot registers, and the compiler's `-b z80n` backend chooses `MUL D,E`, the barrel shifts, `ADD rr,A` and `TEST n` when they are cheaper than the Z80 sequence. sjasmplus has supported Z80N for longer (`--zxnext`).
+Since late 2026 the MinZ tools speak Z80N (the tables above were cross-checked against the T-states in MinZ's instruction table, which follows the Next documentation): `mza -t next` assembles the extended instructions (and refuses them on the plain Z80 target with a message that names the right one), `mzd --z80n` disassembles them, `mze --cpu z80n` runs them with their table T-states and models the MMU slot registers, and the compiler's `-b z80n` backend chooses `MUL D,E`, the barrel shifts, `ADD rr,A` and `TEST n` when they are cheaper than the Z80 sequence. sjasmplus has supported Z80N for longer (`--zxnext`). `mzx --model next` goes one step further and runs a headless ZX Spectrum Next subset (Z80N, MMU, CPU speeds, Layer 2, palettes, TurboSound, `.nex` loading); its sprites, copper, tilemap and esxDOS traps are documented in MinZ as not yet verified against the hardware documentation, so do not use them to settle a timing or register question.
 
 ### The Big Picture
 

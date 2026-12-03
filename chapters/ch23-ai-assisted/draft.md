@@ -243,11 +243,12 @@ The project started as a language called MinZ. Its main language today is **Nanz
 
 The toolchain around the compiler:
 
-- **mza** --- assembler with Z80, Z80N (`-t next`) and eZ80 (`-t agon`) instruction sets and output formats .bin, .sna, .tap, .com and Agon executables. It is tested byte-for-byte against sjasmplus on a golden corpus, but it does not accept every sjasmplus idiom; Appendix D lists what the book's own examples run into.
+- **mza** --- assembler with Z80, Z80N (`-t next`) and eZ80 (`-t agon`) instruction sets and output formats .bin, .sna, .tap, .com and Agon executables. It is tested byte-for-byte against sjasmplus on a golden corpus and assembles 27 of this book's 30 example files to identical bytes (December 2026); it accepts symbolic index displacements, `LOW`/`HIGH`, `:`-separated statements, `ASSERT`, a minimal `DEVICE`/`SAVESNA` and the undocumented index-copy forms. It refuses, with a message that says why, what it cannot do: `LUA` blocks, `SAVEBIN`/`SAVETAP`, and a redefinition of a target-predefined symbol with a different value. Appendix D lists the three examples affected.
 - **mze** --- headless Z80 emulator for tests: `--cycles` prints the T-states of a run, `--cpu z80n` adds the Next instructions, `--model 128k|pentagon` gives banked memory, `--console-io` connects a port to stdout. This book's new cycle counts were measured with it.
 - **mze80** --- headless eZ80 emulator (ADL or Z80 mode, cycle counter, optional wait states, poisoned registers).
-- **mzx** --- ZX Spectrum emulator with a headless mode for screenshots and automated runs.
-- **mzd** --- disassembler with recursive-descent analysis, T-state annotation (`--cycles`), register-usage analysis (`--regs`), a check of compiled code against the compiler's declared calling convention (`--verify-abi`), and eZ80 (`--ez80`) and Z80N (`--z80n`) decoding.
+- **mzx** --- ZX Spectrum emulator with a headless mode for screenshots and automated runs. `mzx --model next` selects a headless ZX Spectrum Next subset (Z80N, MMU, CPU speeds, Layer 2, palettes, TurboSound, `.nex` loading). Its sprites, copper, tilemap and esxDOS traps were written from memory of the hardware and are documented in the package as not yet verified against the Next documentation; treat them as a sketch, not a reference.
+- **mzd** --- disassembler with recursive-descent analysis, T-state annotation (`--cycles`), register-usage analysis (`--regs`), a check of compiled code against the compiler's declared calling convention (`--verify-abi`), and eZ80 (`--ez80`) and Z80N (`--z80n`) decoding. It shows the copy register of the undocumented index forms (`RL (IX+$05),H`), so its output assembles back to the same bytes.
+- **Block profiles** --- opt-in and off by default: `mz --profile-map` writes a map that locates every compiler block in the output, `mzprof` folds execution counts from an emulator run into measured block weights, and `mz --profile-use` feeds them back to the allocator in place of the compiler's loop-depth guesses. Measured weights are only as good as the workload that produced them.
 
 A Nanz function looks like this:
 
