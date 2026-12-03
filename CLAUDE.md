@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Working repository for **"Coding the Impossible: Z80 Demoscene Techniques for Modern Makers"** — a book about Z80/eZ80 assembly on ZX Spectrum and Agon Light 2, with deep focus on demoscene techniques. Companion demo project ("Antique Toy") included.
 
-**Merged outline:** `book-outline.md` (23 chapters + 16 appendices A-P, 2 platforms: ZX Spectrum 128K + Agon Light 2). NEO6502/65C02 dropped for now. Current version: **v30**.
+**Merged outline:** `book-outline.md` (23 chapters + 17 appendices A-Q, 2 platforms: ZX Spectrum 128K + Agon Light 2). NEO6502/65C02 dropped for now. Current version: **v31**.
 
 ## Repository Structure
 

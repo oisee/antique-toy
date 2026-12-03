@@ -57,6 +57,8 @@ Technical vocabulary used throughout *Coding the Impossible*. Terms are grouped 
 | VDP | Video Display Processor. ESP32 microcontroller running FabGL library. Handles display, sprites, tilemaps, sound synthesis. Communicates with eZ80 over serial at 1,152,000 baud. | "VDP" | Ch02 | Ch11, Ch15, Ch18, Ch22 |
 | ADL mode | 24-bit addressing mode on the eZ80. Flat 512KB address space, no banking. | "ADL mode" | Ch15 | Ch22 |
 | MOS | Operating system on the Agon. Provides API calls for VDP commands, keyboard, filesystem. `waitvblank` replaces Spectrum's HALT for frame sync. | "MOS" | Ch18 | Ch22 |
+| VDP link budget | Command bytes the eZ80-to-VDP UART can carry per frame: 115,200 bytes/s at 1,152,000 baud, about 2,304 bytes per 50 Hz frame. Usually the real limit on the Agon. | "VDP link budget" | Ch22 | AppE |
+| Upper byte (ADL) | Bits 16--23 of a register pair in ADL mode; unspecified when the pair holds a 16-bit value, so it must be extended before the pair is used as a 24-bit address or `LDIR` count. | "upper byte" | Ch22 | AppE, AppQ |
 
 ## E. Techniques
 
@@ -80,6 +82,11 @@ Technical vocabulary used throughout *Coding the Impossible*. Terms are grouped 
 | 4-phase colour | 4-frame cycle (2 normal + 2 inverted attributes) at 50 Hz. Persistence of vision averages the colours, creating additional perceived colours per cell. | "4-phase colour" | Ch10 | -- |
 | Digital drums | Digital PCM sample played through AY volume register as 4-bit DAC (attack phase), transitioning to AY envelope (decay phase). Consumes ~2 frames of CPU per hit. | "digital drums" or "hybrid drums" | Ch12 | -- |
 | Asynchronous frame generation | Decoupling visual frame production from display via a ring buffer. Generator writes frames ahead; display reads at steady 50 Hz. Absorbs CPU bursts from drum playback. | "asynchronous frame generation" | Ch12 | -- |
+| Sync-buzz | AY technique: envelope-volume mode with the channel's tone enabled, the tone period an exact fraction of the sawtooth envelope period, so the tone gates the saw and adds a fixed spectral peak. | "sync-buzz" | Ch11 | -- |
+| Pointer walk | Replacing `base[i]` in a loop with a pointer stepped each iteration; exact when the index steps by ±1 and never wraps. | "pointer walk" | AppQ | Ch22 |
+| PBQP | Partitioned Boolean Quadratic Problem: register allocation as a cost vector per value plus a cost matrix per pair of related values. The production allocator of MinZ. | "PBQP allocation" | AppP | Ch23 |
+| Differential fuzzing | Testing a compiler by generating random programs, computing expected results with an independent oracle, and comparing them with the compiled code run on an emulator. | "differential fuzzing" | AppQ | Ch23 |
+| Mutation check | Deliberately breaking the compiler or the checker to confirm that the tests fail. | "mutation check" | AppQ | -- |
 
 ## F. Assembly Notation & Directives
 

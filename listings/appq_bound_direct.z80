@@ -1,0 +1,5 @@
+; Direct: carry set if (bound) < HL, i.e. HL > bound. DE untouched.
+    ld   a, (bound)     ; 13T
+    sub  l              ; 4T
+    ld   a, (bound+1)   ; 13T  LD leaves the borrow alone
+    sbc  a, h           ; 4T   carry = bound < HL

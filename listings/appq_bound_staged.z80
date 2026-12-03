@@ -1,0 +1,5 @@
+; Staged: carry set if HL < (bound). Clobbers DE.
+    ld   de, (bound)    ; 20T
+    or   a              ; 4T
+    sbc  hl, de         ; 15T
+    add  hl, de         ; 11T

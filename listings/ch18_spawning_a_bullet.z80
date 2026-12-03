@@ -1,4 +1,4 @@
-; Spawn a bullet at position (B=x_pixel, C=y)
+; Spawn a bullet at position (B=x_pixel, C=y_pixel)
 ; moving in direction determined by player facing
 ; Returns: carry set if no free slot available
 spawn_bullet:
@@ -6,12 +6,12 @@ spawn_bullet:
     ld   d, SLOT_PROJ_LAST - SLOT_PROJ_FIRST + 1  ; 7 slots to check
 
 .find_slot:
-    ld   a, (ix + 9)        ; 19T  flags
-    bit  0, a               ; 8T   ACTIVE?
+    ld   a, (ix + 12)       ; 19T  flags
+    bit  7, a               ; 8T   ACTIVE?
     jr   z, .found          ; 12/7T found an inactive slot
 
     push de                 ; 11T  save loop counter (D)
-    ld   de, ENTITY_SIZE    ; 10T  DE = 10 (D=0, E=10)
+    ld   de, ENTITY_SIZE    ; 10T
     add  ix, de             ; 15T  next slot
     pop  de                 ; 10T  restore loop counter
     dec  d                  ; 4T
@@ -23,24 +23,28 @@ spawn_bullet:
 
 .found:
     ; Fill in the bullet entity
-    ld   (ix + 0), 0        ; fractional X = 0
-    ld   (ix + 1), b        ; pixel X = B
-    ld   (ix + 2), c        ; Y = C
-    ld   (ix + 3), TYPE_BULLET ; type
-    ld   (ix + 4), 1        ; state = active
-    ld   (ix + 5), 0        ; anim_frame = 0
-    ld   (ix + 8), 1        ; health = 1 (dies on first collision)
+    ld   (ix + 0), 0        ; x_frac = 0
+    ld   (ix + 1), b        ; x_int = B
+    ld   (ix + 2), 0        ; y_frac = 0
+    ld   (ix + 3), c        ; y_int = C
+    ld   (ix + 4), TYPE_BULLET ; type
+    ld   (ix + 5), 1        ; state = active
+    ld   (ix + 6), 0        ; anim_frame = 0
+    ld   (ix + 11), 1       ; health = 1 (dies on first collision)
 
     ; Set velocity based on player facing
-    ld   a, (entity_array + 9)  ; player flags
-    bit  3, a               ; FACING_LEFT?
+    ld   a, (entity_array + 12) ; player flags
+    bit  FLAG_FACING_L, a   ; FACING_LEFT?
     jr   z, .fire_right
-    ld   (ix + 6), -4       ; dx = -4 (fast, leftward)
+    ld   (ix + 7), 0        ; dx_frac = 0
+    ld   (ix + 8), -4       ; dx_int = -4 (fast, leftward)
     jr   .set_flags
 .fire_right:
-    ld   (ix + 6), 4        ; dx = +4 (fast, rightward)
+    ld   (ix + 7), 0        ; dx_frac = 0
+    ld   (ix + 8), 4        ; dx_int = +4 (fast, rightward)
 .set_flags:
-    ld   (ix + 7), 0        ; dy = 0 (horizontal bullet)
-    ld   (ix + 9), %00000111  ; flags: ACTIVE + VISIBLE + COLLIDABLE
+    ld   (ix + 9), 0        ; dy_frac = 0
+    ld   (ix + 10), 0       ; dy_int = 0 (horizontal bullet)
+    ld   (ix + 12), %10010100 ; flags: ACTIVE + VISIBLE + COLLIDABLE
     or   a                   ; clear carry (success)
     ret

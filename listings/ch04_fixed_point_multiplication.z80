@@ -14,7 +14,8 @@
 ;
 ; For small B,D (say -1..+1), B*D*256 is the dominant term.
 ; C*E/256 is a rounding correction.
-; Total cost: ~200 T-states using the shift-and-add multiplier.
+; Total cost: two shift-and-add multiplies, ~700 T-states with
+; this chapter's mulu112 loop.
 
 fixmul88:
     ; Multiply B*E -> add to result high

@@ -1,0 +1,8 @@
+; eZ80: B*C from H and L
+    push hl
+    pop  bc
+    mlt  bc             ; 14 cycles
+; versus
+    ld   b, h
+    ld   c, l
+    mlt  bc             ; 8 cycles

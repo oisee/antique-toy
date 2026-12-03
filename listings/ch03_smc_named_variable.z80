@@ -1,0 +1,4 @@
+    ld   a, 0                    ; 7T
+.scroll_pos EQU $ - 1           ; .scroll_pos names the operand byte above
+    add  a, 4                   ; 7T — advance by 4 pixels
+    ld   (.scroll_pos), a       ; 13T — store back into the operand

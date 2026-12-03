@@ -1,0 +1,4 @@
+; Classic: carry set if HL < DE (unsigned). HL kept, A kept.
+    or   a              ; 4T
+    sbc  hl, de         ; 15T
+    add  hl, de         ; 11T   restore HL; carry recomputed (see text)

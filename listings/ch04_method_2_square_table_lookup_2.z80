@@ -1,8 +1,10 @@
 ; MULU_FAST -- Square table multiply
 ; Input:  B, C = unsigned 8-bit factors
 ; Output: HL = B * C (16-bit result)
-; Cost:   ~61 T-states (Pentagon)
-; Requires: sq_table = 512-byte table of n^2/4, page-aligned
+; Cost:   128-134 T-states incl. RET (Pentagon, measured)
+; Requires: sq_table = 4 aligned pages of floor(n^2/4):
+;           +0 low bytes n=0..255,   +256 high bytes n=0..255,
+;           +512 low bytes n=256..511, +768 high bytes n=256..511
 ;
 ; A*B = ((A+B)^2 - (A-B)^2) / 4
 
@@ -11,6 +13,10 @@ mulu_fast:
     ld   a, b
     add  a, c              ; A = B + C (may overflow into carry)
     ld   l, a
+    jr   nc, .lo
+    inc  h                 ; B + C >= 256: use the upper page pair
+    inc  h
+.lo:
     ld   e, (hl)           ; look up (B+C)^2/4 low byte
     inc  h
     ld   d, (hl)           ; look up (B+C)^2/4 high byte
@@ -21,7 +27,7 @@ mulu_fast:
     neg                    ; take absolute value
 .pos:
     ld   l, a
-    dec  h
+    ld   h, sq_table >> 8  ; |B-C| <= 255: lower page pair
     ld   a, e
     sub  (hl)              ; subtract (B-C)^2/4 low byte
     ld   e, a

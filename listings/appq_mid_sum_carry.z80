@@ -1,0 +1,5 @@
+; eZ80 (ADL): HL = (HL + DE) >> 8, the sum taken to 17 bits.
+    add.s hl, de        ; 16-bit add, carry = bit 16
+    ld   l, h
+    ld   h, 0
+    rl   h              ; H = carry       -- 7 cycles, 7 bytes

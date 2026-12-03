@@ -1,0 +1,15 @@
+; Calculate entity address from index in A
+; Input: A = entity index (0-15)
+; Output: HL = address of entity structure
+; Destroys: nothing extra
+get_entity_addr:
+    ld   l, a               ; 4T
+    ld   h, 0               ; 7T
+    add  hl, hl             ; 11T  x2
+    add  hl, hl             ; 11T  x4
+    add  hl, hl             ; 11T  x8
+    add  hl, hl             ; 11T  x16
+    ld   de, entity_array   ; 10T
+    add  hl, de             ; 11T  HL = entity_array + index * 16
+    ret                     ; 10T
+    ; Total: 86T

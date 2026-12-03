@@ -1,0 +1,58 @@
+; mul_signed — 8x8 signed multiply
+; Input:  B = signed multiplicand, C = signed multiplier
+; Output: HL = signed 16-bit result
+; Cost:   435-474 T-states incl. RET (Pentagon, measured)
+;
+; Algorithm: determine sign, abs both, unsigned multiply, negate if needed.
+
+mul_signed:
+    ld   a, b
+    xor  c               ; 4T  bit 7 = result sign (1 = negative)
+    push af              ; 11T save sign flag
+
+    ; Absolute value of B
+    ld   a, b
+    or   a
+    jp   p, .b_pos       ; 10T skip if positive
+    neg                  ; 8T  A = |B|
+.b_pos:
+    ld   b, a
+
+    ; Absolute value of C
+    ld   a, c
+    or   a
+    jp   p, .c_pos
+    neg
+.c_pos:
+    ld   c, a
+
+    ; Unsigned 8x8 multiply: B * C -> A:C (high:low)
+    ld   a, 0
+    ld   d, 8
+.mul_loop:
+    rr   c
+    jr   nc, .noadd
+    add  a, b
+.noadd:
+    rra
+    dec  d
+    jr   nz, .mul_loop
+    rr   c               ; last product bit into C
+
+    ; A:C = unsigned product. Move to HL.
+    ld   h, a
+    ld   l, c
+
+    ; Negate result if sign was negative
+    pop  af              ; 10T recover sign
+    or   a
+    jp   p, .done        ; 10T skip if positive
+    ; Negate HL: HL = 0 - HL
+    xor  a
+    sub  l
+    ld   l, a
+    sbc  a, a
+    sub  h
+    ld   h, a
+.done:
+    ret

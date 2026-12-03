@@ -19,7 +19,7 @@ update_all_ai:
     call nz, ai_dispatch   ; 17T + handler (only if active)
 
     ; Advance to next entity
-    ld   de, ENTITY_SIZE   ; 10T  16 bytes per entity
+    ld   de, ENTITY_SIZE   ; 10T  advance to next entity
     add  ix, de            ; 15T
 
     pop  bc                ; 10T

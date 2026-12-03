@@ -1,8 +1,9 @@
 ; Patrik Rak's CMWC PRNG
 ; Quality: Excellent -- passes visual bitmap tests
-; Size:    ~30 bytes code + 8 bytes table
+; Size:    35 bytes code + 8 bytes table
 ; Output:  A = pseudo-random byte
-; Period:  ~2^66
+; Period:  253 x 2^59 (~2^67)
+; Time:    183 T-states incl. RET
 
 patrik_rak_cmwc_rnd:
     ld   hl, .table

@@ -1,0 +1,9 @@
+; Byte form: fraction byte at pos, integer byte at pos+1.
+    ld   hl, pos        ; 10T
+    ld   a, (hl)        ; 7T
+    add  a, c           ; 4T
+    ld   (hl), a        ; 7T
+    jr   nc, .no        ; 12/7T
+    inc  hl             ; 6T
+    inc  (hl)           ; 11T  carry into the integer byte
+.no:                    ; 40T without carry, 52T with, 10 bytes

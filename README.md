@@ -12,7 +12,7 @@
 > 2. By Alice directly — where personal expertise is "good enough" or no available sources or in new areas
 > 3. Corrections and contributions on topic are welcome — PRs open
 
-**TL;DR:** 23 chapters + 16 appendices, ~200K words, 29 compilable examples, 4 languages. You know Z80 -- this book shows you *why* the tricks work, not *what* the registers are. [Download PDF](https://github.com/oisee/antique-toy/releases/latest)
+**TL;DR:** 23 chapters + 17 appendices, ~200K words, 29 compilable examples, 4 languages. You know Z80 -- this book shows you *why* the tricks work, not *what* the registers are. [Download PDF](https://github.com/oisee/antique-toy/releases/latest)
 
 This book lives on the **ZX Spectrum**. Most techniques -- DOWN_HL, attribute tricks, ULA timing, 128K bank juggling -- only make sense on this machine. That's where the demoscene is, and that's where the hard problems are.
 
@@ -30,7 +30,7 @@ Chapter 1 (T-state budgets) is the foundation -- read it first. Everything after
 
 | Language | Version | PDF | Words |
 |----------|---------|-----|-------|
-| English | **v29** | [Latest release](https://github.com/oisee/antique-toy/releases/latest) | ~200K |
+| English | **v31** | [Latest release](https://github.com/oisee/antique-toy/releases/latest) | ~200K |
 | Russian | v20 | [book-a4-v20_RU.pdf](https://github.com/oisee/antique-toy/releases/download/v20/book-a4-v20_RU.pdf) | ~140K |
 | Spanish | v0.6 | [book-a4_ES-v0.6.pdf](https://github.com/oisee/antique-toy/releases/download/v0.6/book-a4_ES-v0.6.pdf) | ~165K |
 | Ukrainian | v0.6 | [book-a4_UK-v0.6.pdf](https://github.com/oisee/antique-toy/releases/download/v0.6/book-a4_UK-v0.6.pdf) | ~142K |
@@ -39,7 +39,7 @@ English is the primary edition and always ahead. Translations catch up periodica
 
 ## Contents
 
-23 chapters + 16 appendices (A--P), ~200K words (English), 29 compilable assembly examples.
+23 chapters + 17 appendices (A--Q), ~200K words (English), 29 compilable assembly examples.
 
 Platform tags: **Z80** = pure Z80, any platform. **ZX** = ZX Spectrum specific. **eZ80** = Agon Light 2.
 
@@ -76,7 +76,7 @@ Platform tags: **Z80** = pure Z80, any platform. **ZX** = ZX Spectrum specific. 
 | A: Z80 Instruction Reference | Done | Timing tables, fast instructions, undocumented ops, flag cheat sheet |
 | B: Sine Table Generation | Done | 7 approaches compared (full table to Bhaskara I), decision tree |
 | C: Compression Quick Reference | Done | 14 compressors compared, decision tree, decompressor code |
-| D: Development Environment | Done | sjasmplus, VS Code, DeZog, ZEsarUX/Fuse setup |
+| D: Development Environment | Done | sjasmplus, VS Code, DeZog, ZEsarUX/Fuse setup, mza compatibility, measuring with mze |
 | E: eZ80 Reference | Done | ADL mode, MLT/LEA/PEA/TST, Agon Light 2 specifics, porting checklist |
 | F: Z80 Variants | Done | Z80N (Next), R800 (MSX turboR), eZ80 summary, Soviet clones, comparison table |
 | G: AY-3-8910 Register Reference | Done | Full register map, note table, TurboSound, envelope shapes |
@@ -88,7 +88,8 @@ Platform tags: **Z80** = pure Z80, any platform. **ZX** = ZX Spectrum specific. 
 | M: BCD Arithmetic | Done | GPU-proven BCD operations, DAA H-flag model, score counter |
 | N: LUT Generators | Done | 12-byte programs replacing 256-byte tables, gray_decode EXACT, focused search |
 | O: Meta-Analysis | Done | 21-instruction thesis, disjoint worlds, rotation dominance, Z flag write-only proof |
-| P: Register Allocation | Done | 83.6M shapes, O(1) lookup for 91%, 5-level pipeline, phase transition |
+| P: Register Allocation | Revised v31 | 83.6M-shape feasibility tables (z80-optimizer research), phase transition, what the production MinZ allocator actually does |
+| Q: Compiler Idioms & Compiler Fuzzing | New v31 | Byte-wise compares, range tests, byte fractions, pointer walks, store sinking, eZ80 LEA/MLT/upper bytes, differential fuzzing with mutation checks |
 
 ## Building the book
 
@@ -167,7 +168,11 @@ An AI-assisted multi-effect ZX Spectrum demo in `demo/src/`. Currently includes 
 
 ### Clockwork (demo toolchain)
 
-[Clockwork](https://github.com/oisee/clockwork) is the companion toolchain for ZX Spectrum demo production. It connects the book's theory to practical demo-making workflow: timeline editing, music sync, memory budgeting, and asset pipeline management. The `--json` output from `tools/packbench.py` feeds directly into Clockwork's memory planner.
+[Clockwork](https://github.com/oisee/clockwork) is a browser-based sync editor for ZX Spectrum demo production. As of its last update (March 2026) it loads PSG files and imports Vortex Tracker 2 and Bitphase modules, plays AY music, shows a per-frame register view and pattern grid, and exports markers as JSON or as an assembler `dw` frame table. Its roadmap lists a sync-track editor, music-aware triggers, full Z80 export and live preview as later phases; they are not implemented yet. `tools/packbench.py --json` produces data meant for a future Clockwork memory planner, which does not exist yet either.
+
+### MinZ toolchain
+
+[MinZ](https://github.com/oisee/minz) supplies the secondary assembler (`mza`), the headless emulators used for the v31 cycle measurements (`mze`, `mze80`), the disassembler (`mzd`) and the screenshot emulator (`mzx`). Chapter 23 is its case study; Appendix Q collects the techniques its compiler work produced.
 
 ### Tools
 
@@ -186,7 +191,10 @@ The `tools/` directory contains Python utilities developed alongside the book:
 
 | Version | Date | Highlights |
 |---------|------|------------|
-| **v20** | 2026-02-28 | Russian translation updated to v20 via Translation Memory tool (87% block reuse, 6 new appendices) |
+| **v31** | 2026-12-03 | Re-verification against MinZ/mza/mze of Dec 2026: Ch.23 MinZ case study rewritten (LIR retired, VIR oracle-only, retracted claims removed), Appendix P production allocator, new Appendix Q (compiler-derived idioms + compiler fuzzing), Ch.22 VDP budget and ADL compilation, Ch.11 AY pitch grid / sync-buzz / glides / voice allocation, eZ80 and Z80N timing fixes, wrong listings fixed |
+| v30 | 2026-03-29 | Appendix K div8 v3, multi-accumulator, three-level validation; Ch.13 pRNG image/video sections |
+| v29 | 2026-03-28 | RMDA techniques, branchless library, Appendix P (register allocation) |
+| v20 | 2026-02-28 | Russian translation updated to v20 via Translation Memory tool (87% block reuse, 6 new appendices) |
 | v19 | 2026-02-28 | z80-optimizer sidebar (Ch.23), Appendix J entry, mermaid fix |
 | v18 | 2026-02-27 | Ped7g feedback: signed multiply (Ch.4), RLE sidebar (Ch.14), Z80N T-state audit, scene identity fixes |
 | v17 | 2026-02-26 | Appendix J (modern tools), Ch.20 refactor (Unity/Unreal as data generators, Farbrausch sidebar), Ped7g feedback fixes |

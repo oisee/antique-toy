@@ -1,0 +1,3 @@
+    rlc  (hl)            ; rotate top bit into carry    — 15T
+    sbc  a, a            ; A = $FF if set, $00 if not   — 4T
+    and  $47             ; A = bright white ($47) or $00 — 7T

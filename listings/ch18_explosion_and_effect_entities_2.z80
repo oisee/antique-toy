@@ -1,8 +1,8 @@
 ; Spawn explosion at the enemy's position
 ; IX currently points to the dying enemy
 spawn_explosion_at_entity:
-    ld   b, (ix + 1)        ; enemy's X pixel
-    ld   c, (ix + 2)        ; enemy's Y
+    ld   b, (ix + 1)        ; enemy's x_int
+    ld   c, (ix + 3)        ; enemy's y_int
 
     ; Find a free projectile/effect slot
     push ix
@@ -10,8 +10,8 @@ spawn_explosion_at_entity:
     ld   d, SLOT_PROJ_LAST - SLOT_PROJ_FIRST + 1
 
 .find:
-    ld   a, (ix + 9)
-    bit  0, a
+    ld   a, (ix + 12)
+    bit  7, a
     jr   z, .got_slot
     ld   e, ENTITY_SIZE
     add  ix, de
@@ -21,15 +21,18 @@ spawn_explosion_at_entity:
     ret                      ; no free slot -- skip explosion
 
 .got_slot:
-    ld   (ix + 0), 0        ; X fractional
-    ld   (ix + 1), b        ; X pixel
-    ld   (ix + 2), c        ; Y
-    ld   (ix + 3), TYPE_EXPLOSION
-    ld   (ix + 4), 1        ; state = active
-    ld   (ix + 5), 0        ; anim_frame = 0
-    ld   (ix + 6), 0        ; dx = 0 (stationary)
-    ld   (ix + 7), 0        ; dy = 0
-    ld   (ix + 8), 0        ; health = 0 (not collidable in a meaningful way)
-    ld   (ix + 9), %00000011 ; ACTIVE + VISIBLE, not COLLIDABLE
+    ld   (ix + 0), 0        ; x_frac
+    ld   (ix + 1), b        ; x_int
+    ld   (ix + 2), 0        ; y_frac
+    ld   (ix + 3), c        ; y_int
+    ld   (ix + 4), TYPE_EXPLOSION
+    ld   (ix + 5), 1        ; state = active
+    ld   (ix + 6), 0        ; anim_frame = 0
+    ld   (ix + 7), 0        ; dx_frac = 0 (stationary)
+    ld   (ix + 8), 0        ; dx_int = 0
+    ld   (ix + 9), 0        ; dy_frac = 0
+    ld   (ix + 10), 0       ; dy_int = 0
+    ld   (ix + 11), 0       ; health = 0
+    ld   (ix + 12), %10010000 ; ACTIVE + VISIBLE, not COLLIDABLE
     pop  ix
     ret

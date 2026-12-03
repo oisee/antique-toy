@@ -1,0 +1,6 @@
+    ld   b, d           ; BC is free here
+    ld   c, e
+    ld   de, $1234
+    ld   a, (de)
+    ld   d, b
+    ld   e, c           ; 33T total, 2 bytes longer

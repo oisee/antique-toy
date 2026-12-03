@@ -1,0 +1,5 @@
+; Two tests: in range falls through.
+    bit  7, a           ; 8T   negative?
+    jr   nz, out        ; 7T
+    cp   K              ; 7T
+    jr   nc, out        ; 7T   29T on the in-range path, 8 bytes

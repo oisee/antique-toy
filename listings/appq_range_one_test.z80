@@ -1,0 +1,3 @@
+; One unsigned test: same result for every x.
+    cp   K              ; 7T
+    jr   nc, out        ; 7T   14T, 4 bytes

@@ -1,5 +1,70 @@
 # What's New
 
+## v31 (2026-12-03)
+
+**Re-verification against the current tools. MinZ, mza, mze, mzd and mzx built from MinZ main of 2 December 2026; every new cycle count measured with `mze` / `mze80`.**
+
+### Corrected (outdated or wrong)
+
+- **Chapter 23 --- MinZ case study rewritten.** The production pipeline is HIR → MIR2 → per-function calling conventions → PBQP → Z80, with Z80, Z80N and eZ80 ADL target modes. The LIR backend was retired (MinZ ADR 0044, PR #85, October 2026); the Z3-based VIR backend was removed from the compiler and kept only as an offline oracle (ADR 0043, ADR 0047); claims withdrawn by MinZ's own prior-art audit (report 116) no longer appear. TSMC described as what production actually emits (spill into the reload's immediate, non-recursive code only). Parser is Participle-based, not hand-written. `mzd --analyze` (no such flag) removed. Version reference updated (last tag v0.25.4). Iterator-chain and generator status aligned with MinZ's iteration audit, including what does not work. Benchmark: MinZ report 141 (26 frozen C leaf kernels: 0.55 of SDCC 4.6.0's T-states, 0.76 of llvm-z80 -O2, with the report's own caveats).
+- **Chapter 23 --- superoptimiser sidebar.** Three of four example rules were wrong: `LD A,0 : NEG → SUB A` saves 3 bytes / 11 T (not 2 bytes); `LD A,B : ADD A,0 → LD A,B : OR A` and `SCF : RR A → SCF : RRA` are not in the published rule set and are not equivalences. Replaced with rows checked against `rules.json`. Same fix in Appendix J.
+- **Chapter 23 --- GPU sidebar.** The provenance claims (mir2gpu produced Appendix K's tables; 1,284 LOC; 256/256 on three vendors; SQL-on-ZX with Z3-chosen registers; PFCCO expansion) could not be confirmed or depended on the retired backend; rewritten around what exists (`mz --emit cuda|opencl|vulkan|metal`, `--gpu-run`).
+- **Appendix P --- register allocation.** "O(1) for 91% of functions" was eligibility, not a hit rate, and the tables never drove production code generation; the Z3 column ("36 s / 645 functions") and the SDCC 4.5.0 four-function table removed. Research figures attributed to z80-optimizer. New P.13: what the production allocator does, with measured results.
+- **Appendix E --- eZ80.** Cycle counts corrected (LEA 3, PEA 6, TST A,n 3, TST A,r 2, TSTIO 4, IN0/OUT0 4, STMIX/RSMIX 2; previously 4/7/7/4/12/7/4). Suffix table rewritten: `.S/.L` select the operation mode, `IS/IL` the immediate length (the old table said the third letter controls address width). Added the `.S` undefined-upper-byte and `.SIL` MBASE-store traps. The Z80 8×8 multiply listing lost the last low bit of the product (13 × 11 gave $001E); fixed with a final `RR C`, now 339--347 T and 15 bytes (was quoted as 196--204 T).
+- **Appendix F --- Z80N.** `LDDX` moves HL down but DE *up* (was "like LDD"); added `LDWS` and `ADD rr,nn`; instruction count about 30, not 40; eZ80 `TST` 3 cycles, not 7. New "Tool support" paragraph.
+- **Chapter 22 --- Agon.** Sprite-move cost was counted on the CPU side only (~390 T); the routine sends 14 bytes, about 2,240 eZ80 cycles of link time at 1,152,000 baud. LEA comparison: 54 T on the Z80 against 3 cycles.
+- **Chapter 11 --- Table #5.** Octave 1 is not "every period divisible by 16"; in octave 2 the clean notes are C D E G A B and D#, not "all natural notes" (F = 1080 is not divisible by 16).
+- **Appendix D.** `make test` sample output; new section on `mza` compatibility and on measuring routines with `mze`.
+- **README.** Clockwork described as it is (PSG/VT2/BTP viewer with markers and export; editor and memory planner are roadmap items).
+- **Build.** Makefile no longer points at a deleted mza path (`MZA ?= mza`); `make test` creates `build/` (rle_intro failed without it); `test_mza_compat.sh` takes `MZA` from the environment and uses `$TMPDIR`.
+
+### New content
+
+- **Appendix Q: Idioms a Compiler Taught Us, and How to Test a Compiler.** Byte-wise word compares (16 T vs 30 T), reading a bound from memory without staging (34 T vs 50 T), signed range test as one unsigned compare (14 T vs 29 T; words 29 vs 62), fractions kept in bytes with `JR NC / INC` (eZ80: 12/16 vs 26 cycles), 17-bit sums via carry, pointer walks and their safety condition (496 T vs 1,058 T), free pair vs PUSH/POP, `INC rr` for small steps, store sinking (221 T vs 455 T), eZ80 `LEA` copies (3 vs 9 cycles) and `MLT` staging (8 vs 14), upper-byte liveness, no-wrap facts; then differential fuzzing of a compiler with mutation checks and poisoned registers.
+- **Chapter 22: "VDP Time Is the Budget"** (link arithmetic: 2,304 bytes per 50 Hz frame; work per byte; buffered commands; fixed-size lists; primitive boundaries; prerecorded, skip-safe command streams; measuring on the VDP side) and **"Compiling for the Agon"** (ADL rules a compiler must follow; MLT recognition 22,548 → 631 cycles per vertex; natural-source vs hand-written gap table, 1.1--2.9x, measured on `mze80`).
+- **Chapter 11:** "How Fine Is the Pitch Grid?" (period step in cents per register; when just intonation survives the rounding; natural tone tables), "The Envelope as a Voice" (envelope pitch resolution; sync-buzz with a measured listing, 573 T), "Drums Without a DAC", "Update Rate: 50 Hz Is Coarse for Glides" (glide step listing, 160 T), and "Allocating Voices by Measured Weight" for TurboSound / 3×AY.
+- **Glossary:** VDP link budget, upper byte (ADL), sync-buzz, pointer walk, PBQP, differential fuzzing, mutation check.
+
+### Advanced tricks re-verified (sjasmplus + `mze --cycles`; 8-bit routines over all 256 inputs, two-input routines over all 65,536 pairs)
+
+Wrong and fixed:
+- **mulu112 (Ch.4, App. A, App. E):** the last product bit never reached C (wrong for 64,256 of 65,536 pairs); added `RR C`; 339--347 T, not 196--204 (Dark's original figure is still quoted as his). Signed wrappers had the same bug: now 435--474 / 451--490 T. Cube and fixed-point budgets recomputed (~340 T per multiply; 56,160 T per cube). `examples/multiply8.a80` had an unfinished, wrong `mulu8`; replaced with an MSB-first shift-and-add.
+- **mulu_fast (square table):** ignored the carry of B+C (wrong for all 32,640 pairs with B+C ≥ 256); rewritten with a 1 KB table, exact, 128--134 T. The quarter-square method is exact (the "0.25 rounding error" text was wrong).
+- **divu111:** correct, but 368--392 T, not 236--244.
+- **MIN/MAX (Sidebar 4.5b):** beaten: MIN 5 instructions / 20 T, MAX 6 / 24 T.
+- **"Z flag is write-only" (Ch.4, App. K, App. O.12):** false as an absolute claim: `PUSH AF : POP BC : LD A,C : RLCA : RLCA` gives CY = Z in 33 T without branching; the claim now holds only for the register-only search pools.
+- **CMWC pRNG:** period ≈ 2^67 (253·2^59), not (253^8−1)/254; 35 + 8 bytes, 183 T. Ion 14 bytes; XORshift 21 bytes, 92 T; triangular random is exact (A+B)/2.
+- **App. K:** mul8 sequences are correct only with CY = 0 and B = 0 on entry (168/254 wrong with CY = 1), now stated; speed-ups recomputed against the corrected 339 T loop (average 9.6×); ×255 16-bit 34 T; carry\_compare correct but not optimal (`CP K : SBC A,A : INC A`, 15 T), novelty claims softened; ABS HL was wrong for 32,640 values (new 13-instruction, 52 T sequence); NOT HL did not compute NOT (replaced); branching ABS 14/22 T; MIN/MAX HL,DE 41--42 T; K.5b: HLH'L' measures 34/34/24 T, so **HLIX** wins (19% faster, not HLH'L' 30%); SHA-256 has eight working variables; K.6 packed cassette had 6 of 7 entries wrong (replaced with a correct ×96/48/24/12/6/3 chain); sled sizes 8 / 15 bytes; `mul8_library.asm` in z80-optimizer gives wrong products from 250 of 254 entry points (warning added).
+- **Ch.13:** branching mask 7 bytes (six saved); intro256 breakdown 108 bytes (76 + 32); Hole 17 generator listing overwrote the CALL opcode (`INC HL` added); at most 14,080 CALLs fit in $5B00--$FFFF (not ~60,000); JR addr−1 trick: `LD SP,HL` is $F9, not $31; slow video codec 7.2 KB for 3 minutes, not 8.8 KB.
+- **App. N:** the sqrt generator listing is a skeleton, not a sqrt (marked); generator 18 bytes / 18,963 T; MUL3/5/7 expansions use C instead of clobbering B.
+- **App. A:** 96 timing-table entries measured; `LD (IX+d),n` is 19 T, not 23; SCF flags, OUTD note fixed; LDIR 32 bytes 667 T; down_hl 26/46/65 T; split-counter loop 1,959 vs 5,825 T; pixel_addr does not return a bit mask; `LD L,5 / LD A,(HL)` 14 T.
+
+Correct as printed: SBC A,A mask / conditional zero / CMOV / ABS (8/24/24 T), div3 = A×171>>9, branchless table entries, reciprocal division table, div8 table entries (with B = 0), Z80N fix-unsigned listing, Hole 11, CALL/PUSH fill rates, Ch.17 `RL (IX+d),r` sidebar (DD CB d 1x, 23 T, all sequence timings). Not re-derived (need GPU search or data not in the repository): div8 v3 averages, image-search results, App. N accuracy tables, Dark's DIVU222/MULU224/log-division figures, the 50 fps 4608pix claim.
+
+### Tests
+
+`make test` (sjasmplus 1.21.1): 30/31 → 31/31. `make test-mza` (mza from MinZ main, 2026-12-02): 15/30 before and after; the 14 chapter failures are sjasmplus syntax mza does not accept yet (table in Appendix D). `test_mza_compat.sh`: every example mza assembles is byte-identical to sjasmplus. Listings: 304/304 in sync. Screenshots regenerated with the current `mzx`: 22 OK, 7 skipped. EPUB builds.
+
+### Stale translations
+
+ES, RU and UK translations of every file changed above are now stale; see `_stale_v31` in `translations/manifest.json`. Not retranslated.
+
+### Sources
+
+MinZ repository (github.com/oisee/minz): ADR 0038, 0043, 0044, 0047, 0048--0050, 0054, 0056; `docs/Nanz_Iteration_Audit.md`; `scripts/README.md`; reports 116 and 139--141; PRs #85, #206--#220, #241--#244, #299--#384. z80-optimizer `rules.json` and README. Clockwork README on GitHub.
+
+### Book stats
+
+23 chapters + 17 appendices (A--Q). English edition.
+
+---
+
+## v30 (2026-03-29)
+
+Appendix K: div8 v3, carry\_compare and new idioms, K.5b multi-accumulator arithmetic, K.7 three-level validation. Chapter 13: pRNG image search and pRNG video codec sections. (Summary reconstructed from the commit log; v30 had no changelog entry.)
+
+---
+
 ## v29 (2026-03-28)
 
 **RMDA techniques + register allocation + branchless library. Material from z80-optimizer, minz-vir, and .ded^RMDA.**

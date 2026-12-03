@@ -408,6 +408,20 @@ A book that bridges two worlds: the hard-won wisdom of ZX Spectrum demoscene cod
 - Music tools: Sointu, 4klang, WaveSabre, Oidos, Furnace (AY-3-8910 support)
 - Five practical recipes with step-by-step export pipelines
 
+### K--O: GPU Superoptimisation, Floating Point, BCD, LUT Generators, Meta-Analysis
+- z80-optimizer results (see the appendices themselves)
+
+### P: Register Allocation (revised v31)
+- Exhaustive feasibility tables as research (z80-optimizer), phase transition at 6--7 variables
+- What a production Z80 allocator does (MinZ: PFCCO contracts + PBQP); withdrawn claims removed
+
+### Q: Idioms a Compiler Taught Us, and How to Test a Compiler (new in v31)
+- Byte-wise word compares, bound read from memory, signed range test as one unsigned compare
+- Byte fractions with JR NC / INC, 17-bit sums via carry, pointer walks and their safety condition
+- Free pair vs PUSH/POP, INC rr for small steps, store sinking, no-wrap facts
+- eZ80: LEA copies, MLT staging, upper-byte liveness
+- Differential fuzzing of a compiler for a retro target, with mutation checks and poisoned registers
+
 ---
 
 ## Source Materials & Status
@@ -447,7 +461,7 @@ A book that bridges two worlds: the hard-won wisdom of ZX Spectrum demoscene cod
 | psndcj interview | ❌ Need | Contact via demoscene |
 | Screamer interview | ❌ Need | Contact via demoscene |
 | 512b/4K intro teardowns | ❌ Need | Select works, get permission |
-| MinZ case study | 🟡 In progress | Alice's own project |
+| MinZ case study | ✅ Revised v31 (Dec 2026) | MinZ repository: ADRs, reports, measured with mze/mze80 |
 | Agon Light 2 porting guide | 🟡 In progress | Alice's own project |
 | TurboSound / 3×AY documentation | ❌ Need | ZX Next docs, clone manuals |
 | Black Crow #05 multicolor article | 🟡 On ZXArt | TRD image, needs emulator |

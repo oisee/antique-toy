@@ -5,32 +5,32 @@ update_player:
     ld   a, (input_flags)    ; 13T
     bit  INPUT_RIGHT, a      ; 8T
     jr   z, .not_right       ; 12/7T
-    ; Move right: add dx to X
-    ld   a, 2               ; 7T   dx = 2 subpixels per frame (~1 pixel/frame)
-    add  a, (ix + 0)        ; 19T  add to X fractional
+    ; Move right: add dx to X (8.8 fixed-point)
+    ld   a, 2               ; 7T   dx_frac = 2 subpixels per frame
+    add  a, (ix + 0)        ; 19T  add to x_frac
     ld   (ix + 0), a        ; 19T
     jr   nc, .no_carry_r    ; 12/7T
-    inc  (ix + 1)           ; 23T  carry into X pixel
+    inc  (ix + 1)           ; 23T  carry into x_int
 .no_carry_r:
-    res  3, (ix + 9)        ; 23T  clear FACING_LEFT flag
+    res  FLAG_FACING_L, (ix + 12) ; 23T  clear FACING_LEFT flag
     jr   .horiz_done        ; 12T
 .not_right:
     bit  INPUT_LEFT, a       ; 8T
     jr   z, .horiz_done      ; 12/7T
     ; Move left: subtract dx from X
-    ld   a, (ix + 0)        ; 19T  load X fractional
-    sub  2                   ; 7T   subtract dx
+    ld   a, (ix + 0)        ; 19T  load x_frac
+    sub  2                   ; 7T   subtract dx_frac
     ld   (ix + 0), a        ; 19T
     jr   nc, .no_borrow_l   ; 12/7T
-    dec  (ix + 1)           ; 23T  borrow from X pixel
+    dec  (ix + 1)           ; 23T  borrow from x_int
 .no_borrow_l:
-    set  3, (ix + 9)        ; 23T  set FACING_LEFT flag
+    set  FLAG_FACING_L, (ix + 12) ; 23T  set FACING_LEFT flag
 .horiz_done:
 
     ; Update animation frame (cycle every 8 frames)
-    ld   a, (ix + 5)        ; 19T  anim_frame
+    ld   a, (ix + 6)        ; 19T  anim_frame (offset +6)
     inc  a                   ; 4T
     and  7                   ; 7T   wrap 0-7
-    ld   (ix + 5), a        ; 19T
+    ld   (ix + 6), a        ; 19T
     ret
     ; Total: ~250-350T depending on input

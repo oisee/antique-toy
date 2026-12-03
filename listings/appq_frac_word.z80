@@ -1,0 +1,5 @@
+; Word form: (pos) += C, a zero-extended byte. Uses HL and B.
+    ld   hl, (pos)      ; 16T
+    ld   b, 0           ; 7T
+    add  hl, bc         ; 11T
+    ld   (pos), hl      ; 16T   50T, 9 bytes

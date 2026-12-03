@@ -1,0 +1,7 @@
+; HL += 3
+    ld   de, 3          ; 10T
+    add  hl, de         ; 11T  21T, 4 bytes, clobbers DE and carry
+; versus
+    inc  hl             ; 6T each
+    inc  hl
+    inc  hl             ; 18T, 3 bytes, no flags touched

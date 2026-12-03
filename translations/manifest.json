@@ -412,5 +412,117 @@
       "source_sha256": "e02b6605984f350b0b57d3150b9903db3bc72bd58c3e2f5b81b684b51b8a90b3",
       "translation_sha256": "840609c696cabbbc0b10180a3c611b125be54d5151304f3ca8923dfd67b7595f"
     }
+  },
+  "_stale_v31": {
+    "note": "EN sources changed in v31 (2026-12-03) whose translation exists and is now stale; 'also_stale_before_v31' = stale relative to the stamp but not touched by v31; 'missing' = no translation. Not retranslated.",
+    "source_commit_base": "7313ecf",
+    "es": {
+      "stale_due_to_v31": [
+        "chapters/ch04-maths",
+        "chapters/ch11-sound",
+        "chapters/ch13-sizecoding",
+        "chapters/ch22-porting-agon",
+        "chapters/ch23-ai-assisted",
+        "appendices/appendix-a-z80-reference",
+        "appendices/appendix-d-dev-setup",
+        "appendices/appendix-e-ez80-reference",
+        "appendices/appendix-f-z80-variants",
+        "appendices/appendix-j-modern-tools",
+        "glossary"
+      ],
+      "also_stale_before_v31": [
+        "chapters/ch01-thinking-in-cycles",
+        "chapters/ch02-screen-as-puzzle",
+        "chapters/ch05-3d",
+        "chapters/ch09-tunnels",
+        "chapters/ch15-anatomy",
+        "chapters/ch16-sprites",
+        "chapters/ch17-scrolling",
+        "chapters/ch18-gameloop",
+        "chapters/ch19-collisions",
+        "chapters/ch21-full-game"
+      ],
+      "missing": [
+        "appendices/appendix-k-superoptimizer",
+        "appendices/appendix-l-floating-point",
+        "appendices/appendix-m-bcd-arithmetic",
+        "appendices/appendix-n-lut-generators",
+        "appendices/appendix-o-meta-analysis",
+        "appendices/appendix-p-register-allocation",
+        "appendices/appendix-q-compiler-idioms"
+      ]
+    },
+    "ru": {
+      "stale_due_to_v31": [
+        "chapters/ch04-maths",
+        "chapters/ch11-sound",
+        "chapters/ch13-sizecoding",
+        "chapters/ch22-porting-agon",
+        "chapters/ch23-ai-assisted",
+        "appendices/appendix-a-z80-reference",
+        "appendices/appendix-d-dev-setup",
+        "appendices/appendix-e-ez80-reference",
+        "appendices/appendix-f-z80-variants",
+        "appendices/appendix-j-modern-tools",
+        "glossary"
+      ],
+      "also_stale_before_v31": [
+        "chapters/ch01-thinking-in-cycles",
+        "chapters/ch02-screen-as-puzzle",
+        "chapters/ch05-3d",
+        "chapters/ch09-tunnels",
+        "chapters/ch15-anatomy",
+        "chapters/ch16-sprites",
+        "chapters/ch17-scrolling",
+        "chapters/ch18-gameloop",
+        "chapters/ch19-collisions",
+        "chapters/ch21-full-game"
+      ],
+      "missing": [
+        "appendices/appendix-k-superoptimizer",
+        "appendices/appendix-l-floating-point",
+        "appendices/appendix-m-bcd-arithmetic",
+        "appendices/appendix-n-lut-generators",
+        "appendices/appendix-o-meta-analysis",
+        "appendices/appendix-p-register-allocation",
+        "appendices/appendix-q-compiler-idioms"
+      ]
+    },
+    "uk": {
+      "stale_due_to_v31": [
+        "chapters/ch04-maths",
+        "chapters/ch11-sound",
+        "chapters/ch13-sizecoding",
+        "chapters/ch22-porting-agon",
+        "chapters/ch23-ai-assisted",
+        "appendices/appendix-a-z80-reference",
+        "appendices/appendix-d-dev-setup",
+        "appendices/appendix-e-ez80-reference",
+        "appendices/appendix-f-z80-variants",
+        "appendices/appendix-j-modern-tools",
+        "glossary"
+      ],
+      "also_stale_before_v31": [
+        "chapters/ch01-thinking-in-cycles",
+        "chapters/ch02-screen-as-puzzle",
+        "chapters/ch05-3d",
+        "chapters/ch09-tunnels",
+        "chapters/ch15-anatomy",
+        "chapters/ch16-sprites",
+        "chapters/ch17-scrolling",
+        "chapters/ch18-gameloop",
+        "chapters/ch19-collisions",
+        "chapters/ch21-full-game"
+      ],
+      "missing": [
+        "appendices/appendix-k-superoptimizer",
+        "appendices/appendix-l-floating-point",
+        "appendices/appendix-m-bcd-arithmetic",
+        "appendices/appendix-n-lut-generators",
+        "appendices/appendix-o-meta-analysis",
+        "appendices/appendix-p-register-allocation",
+        "appendices/appendix-q-compiler-idioms"
+      ]
+    }
   }
 }
