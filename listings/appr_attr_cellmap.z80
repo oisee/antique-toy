@@ -1,0 +1,7 @@
+    ld   b, high COLOURS    ; 64-entry colour table, page-aligned
+    ; per cell:
+    ld   c, (hl)            ;  7 T  cell code from the prepared map
+    ld   a, (bc)            ;  7 T  its colour this frame
+    ld   (de), a            ;  7 T
+    inc  l                  ;  4 T
+    inc  e                  ;  4 T  = 29 T per cell

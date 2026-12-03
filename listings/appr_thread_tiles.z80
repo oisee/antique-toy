@@ -1,0 +1,21 @@
+tile_edge:                  ; one 8x8 tile as code
+    ld   h, b               ;  4 T  B = top pixel line of this row
+    ld   (hl), $80          ; 10 T
+    inc  h                  ;  4 T
+    ld   (hl), $C0
+    inc  h
+    ; ... eight rows in all
+    ld   (hl), $FF
+    inc  l                  ;  4 T  next cell
+    ret                     ; 10 T  = 126 T, enters the next procedure
+
+tile_solid:                 ; common byte kept in C
+    ld   h, b
+    ld   (hl), c            ;  7 T instead of 10
+    inc  h
+    ; ...
+    ret                     ; = 102 T
+
+tile_skip:                  ; cell unchanged since last frame
+    inc  l
+    ret                     ; = 14 T

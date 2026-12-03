@@ -412,6 +412,12 @@ A book that bridges two worlds: the hard-won wisdom of ZX Spectrum demoscene cod
 ### K--O: GPU Superoptimisation, Floating Point, BCD, LUT Generators, Meta-Analysis
 - z80-optimizer results (see the appendices themselves)
 
+### R: How Demos Put Pixels on Screen --- A Measured Catalogue of Output Routines
+- Ten families of output routine found by profiling about thirty demos and intros (1998--2025) in a Pentagon 128 model
+- T-states per screen byte, each figure marked measured / counted / estimated
+- One original, self-checking example per family in `appendices/examples/` (`measure.sh`)
+- Our own wrong estimates (bare loop vs renderer, coarse precision, the floor of a tile display list)
+
 ### P: Register Allocation (revised v31)
 - Exhaustive feasibility tables as research (z80-optimizer), phase transition at 6--7 variables
 - What a production Z80 allocator does (MinZ: PFCCO contracts + PBQP); withdrawn claims removed

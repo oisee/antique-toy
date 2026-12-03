@@ -1,0 +1,13 @@
+; HL = source, DE = destination, A = length 1..32
+copy_span:
+    neg                     ;  8 T
+    add  a, 32              ;  7 T  LDIs to skip
+    add  a, a               ;  4 T  two bytes each
+    ld   (.entry + 1), a    ; 13 T
+.entry:
+    jr   .sled              ; 12 T  operand patched above
+.sled:
+    DUP 32
+    ldi                     ; 16 T
+    EDUP
+    ret                     ; 10 T

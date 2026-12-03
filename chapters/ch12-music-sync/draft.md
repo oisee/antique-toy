@@ -109,6 +109,8 @@ The frame cost is concrete: two frames per drum hit. During these frames, approx
 
 Two frames at 50 Hz is 40 milliseconds. For a musical track with kick drums on the beat at 130 BPM, that is roughly one drum hit every 23 frames. Two frames out of every 23 consumed by drum playback -- about 9% of total CPU time, delivered in sharp bursts that completely monopolise the processor.
 
+**Measured.** We profiled the final version of Eager in an emulator model of a Pentagon 128 (71,680 T-states per frame; nothing checked on real hardware). An interrupt that plays a drum takes about 141,000 T-states from entry to exit --- 1.97 frames --- of which about 117,000 are the sample loop itself; Introspec's own figure for the drum is about 110,000. In a 200-frame stretch of a busy part we counted 21 drum hits: roughly a sixth of all CPU time in that stretch, about twice the one-kick-per-beat estimate above.
+
 This is the architectural challenge that drives the rest of the chapter. How do you keep the visuals running smoothly when the audio steals the CPU for two frames at a time, unpredictably, dozens of times per minute?
 
 > **Sidebar: MCC -- More Than 16 Levels from One AY**

@@ -1,0 +1,64 @@
+; Appendix R: an LDI sled with a computed entry.
+; copy_span copies A bytes (1..32) from HL to DE by jumping into a run of
+; 32 LDIs at the right place: no loop counter, 16 T per byte plus a fixed
+; entry cost. Measured with mze: 21 bytes in 407 T for the call (336 T of LDI + 71 T).
+
+    ORG $8000
+
+start:
+    di
+    ld   sp, $7FF0
+    ld   hl, source
+    ld   de, $4000
+    ld   a, 21
+  IFNDEF BASE
+    call copy_span
+  ENDIF
+  IFDEF CHECK
+    call check
+  ELSE
+    xor  a
+  ENDIF
+    di
+    halt
+
+; ------------------------------------------------------------------
+; HL = source, DE = destination, A = length 1..32. Changes A, BC, HL, DE.
+copy_span:
+    neg                                 ;  8 T
+    add  a, 32                          ;  7 T   LDIs to skip
+    add  a, a                           ;  4 T   two bytes each
+    ld   (.entry + 1), a                ; 13 T
+.entry:
+    jr   .sled                          ; 12 T   operand patched above
+.sled:
+    DUP 32
+    ldi                                 ; 16 T
+    EDUP
+    ret                                 ; 10 T
+
+source:
+    DB 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16
+    DB 17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32
+
+  IFDEF CHECK
+check:                                  ; exactly 21 bytes copied, the 22nd untouched
+    ld   hl, source
+    ld   de, $4000
+    ld   b, 21
+.cmp:
+    ld   a, (de)
+    cp   (hl)
+    jr   nz, .bad
+    inc  hl
+    inc  de
+    djnz .cmp
+    ld   a, (de)
+    or   a
+    jr   nz, .bad
+    xor  a
+    ret
+.bad:
+    ld   a, 1
+    ret
+  ENDIF

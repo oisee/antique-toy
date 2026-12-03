@@ -1,0 +1,15 @@
+.line:
+    exx
+    ld   sp, hl             ; HL' walks the pattern table
+    add  hl, bc             ; 8 bytes per pixel line
+    exx
+    pop  bc                 ; this line's pattern for tile "$C5"
+    pop  de                 ;                     ... "$D5"
+    pop  hl                 ;                     ... "$E5"
+    pop  af                 ;                     ... "$F5"
+    ld   sp, ix             ; end of the screen line
+.strip:
+    DS   16                 ; 16 map bytes copied here = 16 PUSHes, 176 T
+    inc  ixh                ; next pixel line (after the strip: INC changes F)
+    dec  iyl
+    jp   nz, .line          ; = 277 T per pixel line

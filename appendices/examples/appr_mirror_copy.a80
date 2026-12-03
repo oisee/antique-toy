@@ -1,0 +1,121 @@
+; Appendix R: symmetry at copy time.
+; One quadrant is drawn; the other three are made while copying. Each source
+; word is written once as it is (the vertical mirror) and twice with its two
+; bytes swapped and bit-reversed through a 256-byte table (the horizontal
+; mirrors). Here the "quadrant" is the left half of pixel line 0, mirrored
+; into the right half of line 0 and both halves of line 7.
+; Measured with mze: 8 words in 778 T for the call; 88 T per word for six
+; bytes written = 14.7 T per byte.
+
+    ORG $8000
+
+REV     EQU $C000                       ; REV[b] = b with its bits reversed
+
+start:
+    di
+    ld   sp, $7FF0
+    call make_rev
+    call draw_quadrant
+  IFNDEF BASE
+    call mirror
+  ENDIF
+  IFDEF CHECK
+    call check
+  ELSE
+    xor  a
+  ENDIF
+    di
+    halt
+
+; ------------------------------------------------------------------
+mirror:
+    ld   (.restore + 1), sp
+    ld   d, high REV
+    ld   sp, $4000                      ; source: 16 bytes
+    DUP 8, N
+    pop  hl                             ; 10 T  L = byte 2N, H = byte 2N+1
+    ld   ($4700 + N * 2), hl            ; 16 T  below, same order
+    ld   e, l                           ;  4 T
+    ld   a, (de)                        ;  7 T  reversed left byte ...
+    ld   e, h                           ;  4 T
+    ld   h, a                           ;  4 T  ... becomes the right one
+    ld   a, (de)                        ;  7 T
+    ld   l, a                           ;  4 T
+    ld   ($401E - N * 2), hl            ; 16 T  right half of line 0
+    ld   ($471E - N * 2), hl            ; 16 T  right half of line 7  = 88 T
+    EDUP
+.restore:
+    ld   sp, 0
+    ret
+
+; ------------------------------------------------------------------
+draw_quadrant:
+    ld   hl, $4000
+    ld   b, 16
+.fill:
+    ld   a, l
+    add  a, a
+    add  a, a
+    add  a, l
+    xor  $35
+    ld   (hl), a
+    inc  l
+    djnz .fill
+    ret
+
+make_rev:
+    ld   hl, REV
+.byte:
+    ld   a, l
+    ld   b, 8
+.bit:
+    rrca
+    rl   c
+    djnz .bit
+    ld   (hl), c
+    inc  l
+    jr   nz, .byte
+    ret
+
+  IFDEF CHECK
+check:
+    ld   l, 0
+.cmp:
+    ld   h, $40
+    ld   c, (hl)                        ; source byte x
+    ld   h, $47
+    ld   a, (hl)                        ; line 7, same x
+    cp   c
+    jr   nz, .bad
+    ld   b, 8                           ; D = reverse(C) by shifting
+    ld   a, c
+.rev:
+    rrca
+    rl   d
+    djnz .rev
+    ld   a, 31
+    sub  l
+    ld   e, a                           ; mirrored x
+    push hl
+    ld   l, e
+    ld   h, $40
+    ld   a, (hl)
+    cp   d
+    jr   nz, .bad_pop
+    ld   h, $47
+    ld   a, (hl)
+    cp   d
+    jr   nz, .bad_pop
+    pop  hl
+    inc  l
+    ld   a, l
+    cp   16
+    jr   nz, .cmp
+    xor  a
+    ret
+.bad_pop:
+    pop  hl
+.bad:
+    ld   a, 1
+    ret
+  ENDIF

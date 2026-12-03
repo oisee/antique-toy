@@ -414,7 +414,7 @@
     }
   },
   "_stale_v31": {
-    "note": "EN sources changed in v31 (2026-12-03) whose translation exists and is now stale; 'also_stale_before_v31' = stale relative to the stamp but not touched by v31; 'missing' = no translation. Not retranslated. Reader corrections of 3 Dec (ch02 routine, ch03, ch08 history, ch14 RCS, appendix C) added to stale_due_to_v31; acknowledgements.md (new EN front matter) has no translations.",
+    "note": "EN sources changed in v31 (2026-12-03) whose translation exists and is now stale; 'also_stale_before_v31' = stale relative to the stamp but not touched by v31; 'missing' = no translation. Not retranslated. Reader corrections of 3 Dec (ch02 routine, ch03, ch08 history, ch14 RCS, appendix C) added to stale_due_to_v31; acknowledgements.md (new EN front matter) has no translations. Demo-teardown additions of 3 Dec (ch08, ch09, ch10, ch12, ch13, ch20, glossary, new appendix R) added: ch09 moved from also_stale_before_v31 to stale_due_to_v31; appendix-r added to missing.",
     "source_commit_base": "7313ecf",
     "es": {
       "stale_due_to_v31": [
@@ -422,9 +422,13 @@
         "chapters/ch03-demoscene-toolbox",
         "chapters/ch04-maths",
         "chapters/ch08-multicolor",
+        "chapters/ch09-tunnels",
+        "chapters/ch10-scroller",
         "chapters/ch11-sound",
+        "chapters/ch12-music-sync",
         "chapters/ch13-sizecoding",
         "chapters/ch14-compression",
+        "chapters/ch20-demo-workflow",
         "chapters/ch22-porting-agon",
         "chapters/ch23-ai-assisted",
         "appendices/appendix-a-z80-reference",
@@ -438,7 +442,6 @@
       "also_stale_before_v31": [
         "chapters/ch01-thinking-in-cycles",
         "chapters/ch05-3d",
-        "chapters/ch09-tunnels",
         "chapters/ch15-anatomy",
         "chapters/ch16-sprites",
         "chapters/ch17-scrolling",
@@ -453,7 +456,8 @@
         "appendices/appendix-n-lut-generators",
         "appendices/appendix-o-meta-analysis",
         "appendices/appendix-p-register-allocation",
-        "appendices/appendix-q-compiler-idioms"
+        "appendices/appendix-q-compiler-idioms",
+        "appendices/appendix-r-output-routines"
       ]
     },
     "ru": {
@@ -462,9 +466,13 @@
         "chapters/ch03-demoscene-toolbox",
         "chapters/ch04-maths",
         "chapters/ch08-multicolor",
+        "chapters/ch09-tunnels",
+        "chapters/ch10-scroller",
         "chapters/ch11-sound",
+        "chapters/ch12-music-sync",
         "chapters/ch13-sizecoding",
         "chapters/ch14-compression",
+        "chapters/ch20-demo-workflow",
         "chapters/ch22-porting-agon",
         "chapters/ch23-ai-assisted",
         "appendices/appendix-a-z80-reference",
@@ -478,7 +486,6 @@
       "also_stale_before_v31": [
         "chapters/ch01-thinking-in-cycles",
         "chapters/ch05-3d",
-        "chapters/ch09-tunnels",
         "chapters/ch15-anatomy",
         "chapters/ch16-sprites",
         "chapters/ch17-scrolling",
@@ -493,7 +500,8 @@
         "appendices/appendix-n-lut-generators",
         "appendices/appendix-o-meta-analysis",
         "appendices/appendix-p-register-allocation",
-        "appendices/appendix-q-compiler-idioms"
+        "appendices/appendix-q-compiler-idioms",
+        "appendices/appendix-r-output-routines"
       ]
     },
     "uk": {
@@ -502,9 +510,13 @@
         "chapters/ch03-demoscene-toolbox",
         "chapters/ch04-maths",
         "chapters/ch08-multicolor",
+        "chapters/ch09-tunnels",
+        "chapters/ch10-scroller",
         "chapters/ch11-sound",
+        "chapters/ch12-music-sync",
         "chapters/ch13-sizecoding",
         "chapters/ch14-compression",
+        "chapters/ch20-demo-workflow",
         "chapters/ch22-porting-agon",
         "chapters/ch23-ai-assisted",
         "appendices/appendix-a-z80-reference",
@@ -518,7 +530,6 @@
       "also_stale_before_v31": [
         "chapters/ch01-thinking-in-cycles",
         "chapters/ch05-3d",
-        "chapters/ch09-tunnels",
         "chapters/ch15-anatomy",
         "chapters/ch16-sprites",
         "chapters/ch17-scrolling",
@@ -533,7 +544,8 @@
         "appendices/appendix-n-lut-generators",
         "appendices/appendix-o-meta-analysis",
         "appendices/appendix-p-register-allocation",
-        "appendices/appendix-q-compiler-idioms"
+        "appendices/appendix-q-compiler-idioms",
+        "appendices/appendix-r-output-routines"
       ]
     }
   }

@@ -1,0 +1,7 @@
+    ld   sp, texels         ; 64 texels = 32 pairs
+    ld   de, $4000
+    pop  hl                 ; 10 T  L = left texel, H = right texel
+    ldi                     ; 16 T  (HL) is the finished byte
+    pop  hl
+    ldi
+    ; ... 26 T per screen byte, no arithmetic at all

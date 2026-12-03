@@ -1,0 +1,12 @@
+    ld   sp, source         ; 10 T
+    pop  bc                 ; 10 T
+    pop  de                 ; 10 T
+    exx                     ;  4 T
+    pop  bc                 ; 10 T
+    pop  de                 ; 10 T
+    ld   sp, dest + 8       ; 10 T
+    push de                 ; 11 T
+    push bc                 ; 11 T
+    exx                     ;  4 T
+    push de                 ; 11 T
+    push bc                 ; 11 T  = 112 T for 8 bytes

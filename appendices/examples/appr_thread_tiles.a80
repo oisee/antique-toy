@@ -1,0 +1,145 @@
+; Appendix R: threaded tile procedures.
+; The render list is a table of procedure addresses; SP walks it and every
+; procedure ends in RET (Chapter 3). A cell is one of:
+;   a literal tile  - eight LD (HL),n           126 T
+;   a solid cell    - eight LD (HL),C            102 T
+;   a skipped cell  - INC L                        14 T
+; Measured with mze: one character row of 32 cells (16 literal, 8 solid,
+; 8 skipped) in 3,042 T for the call.
+
+    ORG $8000
+
+start:
+    di
+    ld   sp, $7FF0
+  IFNDEF BASE
+    call draw_row
+  ENDIF
+  IFDEF CHECK
+    call check
+  ELSE
+    xor  a
+  ENDIF
+    di
+    halt
+
+; ------------------------------------------------------------------
+draw_row:
+    ld   (row_done + 1), sp
+    ld   hl, $4000                      ; first cell of the row
+    ld   b, h                           ; B = high byte of the top pixel line
+    ld   c, $FF                         ; C = the common byte
+    ld   sp, render_list
+    ret                                 ; enter the first procedure
+
+row_done:
+    ld   sp, 0
+    ret
+
+tile_ne:                                ; a diagonal edge, lit above
+    ld   h, b                           ;  4 T
+    ld   (hl), $80                      ; 10 T
+    inc  h                              ;  4 T
+    ld   (hl), $C0
+    inc  h
+    ld   (hl), $E0
+    inc  h
+    ld   (hl), $F0
+    inc  h
+    ld   (hl), $F8
+    inc  h
+    ld   (hl), $FC
+    inc  h
+    ld   (hl), $FE
+    inc  h
+    ld   (hl), $FF
+    inc  l                              ;  4 T
+    ret                                 ; 10 T  = 126 T
+
+tile_nw:
+    ld   h, b
+    ld   (hl), $01
+    inc  h
+    ld   (hl), $03
+    inc  h
+    ld   (hl), $07
+    inc  h
+    ld   (hl), $0F
+    inc  h
+    ld   (hl), $1F
+    inc  h
+    ld   (hl), $3F
+    inc  h
+    ld   (hl), $7F
+    inc  h
+    ld   (hl), $FF
+    inc  l
+    ret
+
+tile_solid:
+    ld   h, b
+    DUP 7
+    ld   (hl), c                        ;  7 T
+    inc  h
+    EDUP
+    ld   (hl), c
+    inc  l
+    ret                                 ; = 102 T
+
+tile_skip:
+    inc  l                              ;  4 T
+    ret                                 ; 10 T
+
+render_list:
+    DUP 4
+    DW   tile_ne, tile_solid, tile_solid, tile_nw
+    DW   tile_skip, tile_skip, tile_ne, tile_nw
+    EDUP
+    DW   row_done
+
+; ------------------------------------------------------------------
+  IFDEF CHECK
+ids:                                    ; the same row as tile numbers
+    DUP 4
+    DB   1, 3, 3, 2, 0, 0, 1, 2
+    EDUP
+shapes:                                 ; 0 = untouched, 1 = ne, 2 = nw, 3 = solid
+    DB   0, 0, 0, 0, 0, 0, 0, 0
+    DB   $80,$C0,$E0,$F0,$F8,$FC,$FE,$FF
+    DB   $01,$03,$07,$0F,$1F,$3F,$7F,$FF
+    DB   $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
+
+check:
+    ld   ix, ids
+    ld   de, $4000
+.cell:
+    ld   a, (ix + 0)
+    add  a, a
+    add  a, a
+    add  a, a
+    ld   l, a
+    ld   h, 0
+    ld   bc, shapes
+    add  hl, bc                         ; HL = expected 8 rows
+    ld   b, 8
+    push de
+.row:
+    ld   a, (de)
+    cp   (hl)
+    jr   nz, .bad
+    inc  hl
+    inc  d
+    djnz .row
+    pop  de
+    inc  ix
+    inc  e
+    ld   a, e
+    cp   32
+    jr   nz, .cell
+    xor  a
+    ret
+.bad:
+    pop  de
+    ld   a, 1
+    ret
+  ENDIF

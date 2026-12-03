@@ -1,0 +1,140 @@
+; Appendix R: a planar tile catalogue with a stream player.
+; Row r of tile c lives at CATALOGUE + r*256 + c, so a tile number in C and
+; INC B walk the eight rows with no multiply. The stream is one byte per
+; drawn cell; $F0..$FE skip 1..15 positions of a fixed address list; $FF ends.
+; Measured with mze: 6 cells and 2 skips in 1,785 T for the call;
+; 250 T per drawn cell, 95 T per skip of any length.
+
+    ORG $8000
+
+CATALOGUE EQU $C000                     ; 8 pages, 240 tiles
+SKIP      EQU $EF                       ; SKIP + n = skip n positions
+STREAM_END EQU $FF
+
+start:
+    di
+    ld   sp, $7FF0
+    call make_catalogue
+  IFNDEF BASE
+    call play
+  ENDIF
+  IFDEF CHECK
+    call check
+  ELSE
+    xor  a
+  ENDIF
+    di
+    halt
+
+; ------------------------------------------------------------------
+play:
+    ld   hl, stream
+    exx
+    ld   hl, positions                  ; HL' walks the address list
+    exx
+.next:
+    ld   a, (hl)                        ;  7 T
+    inc  hl                             ;  6 T
+    cp   SKIP + 1                       ;  7 T
+    jr   nc, .skip                      ; 12/7 T
+    exx                                 ;  4 T
+    ld   c, a                           ;  4 T  tile number
+    ld   b, high CATALOGUE              ;  7 T  row 0
+    ld   e, (hl)                        ;  7 T
+    inc  hl                             ;  6 T
+    ld   d, (hl)                        ;  7 T  DE = screen address
+    inc  hl                             ;  6 T
+    ld   a, (bc)                        ;  7 T
+    ld   (de), a                        ;  7 T
+    DUP 7
+    inc  b                              ;  4 T  next row of the tile
+    inc  d                              ;  4 T  next pixel line
+    ld   a, (bc)                        ;  7 T
+    ld   (de), a                        ;  7 T
+    EDUP
+    exx                                 ;  4 T
+    jp   .next                          ; 10 T  = 250 T per cell
+.skip:
+    cp   STREAM_END
+    ret  z
+    sub  SKIP                           ; 1..15 positions
+    add  a, a                           ; two bytes each
+    exx
+    ld   e, a
+    ld   d, 0
+    add  hl, de
+    exx
+    jp   .next
+
+stream:
+    DB   5, 5, SKIP + 3, 17, 200, SKIP + 1, 5, 99, STREAM_END
+
+positions:                              ; drawing order is fixed; frames differ only in the stream
+    DW   $4000, $4001, $4002, $4003, $4004, $4005, $4006, $4007
+    DW   $4008, $4009, $400A, $400B
+
+; ------------------------------------------------------------------
+make_catalogue:                         ; tile c, row r = c + 37*r + 1 (any test content)
+    ld   hl, CATALOGUE
+    ld   b, 0
+.row:
+    ld   a, l
+    add  a, b
+    inc  a
+    ld   (hl), a
+    inc  l
+    jr   nz, .row
+    ld   a, b
+    add  a, 37
+    ld   b, a
+    inc  h
+    ld   a, h
+    cp   high CATALOGUE + 8
+    jr   nz, .row
+    ret
+
+  IFDEF CHECK
+expect:                                 ; column, tile ($FF = must stay empty)
+    DB   0, 5,  1, 5,  2, $FF,  3, $FF,  4, $FF,  5, 17,  6, 200,  7, $FF,  8, 5,  9, 99
+    DB   $FF
+
+check:
+    ld   ix, expect
+.cell:
+    ld   a, (ix + 0)
+    cp   $FF
+    jr   z, .ok
+    ld   e, a
+    ld   d, $40
+    ld   c, (ix + 1)
+    ld   b, 0                           ; B = 37 * row
+    ld   h, 8
+.row:
+    ld   a, (ix + 1)
+    cp   $FF
+    ld   a, 0
+    jr   z, .empty
+    ld   a, c
+    add  a, b
+    inc  a
+.empty:
+    ex   de, hl
+    cp   (hl)
+    ex   de, hl
+    jr   nz, .bad
+    ld   a, b
+    add  a, 37
+    ld   b, a
+    inc  d
+    dec  h
+    jr   nz, .row
+    inc  ix
+    inc  ix
+    jr   .cell
+.ok:
+    xor  a
+    ret
+.bad:
+    ld   a, 1
+    ret
+  ENDIF

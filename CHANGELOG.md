@@ -36,6 +36,18 @@ Einar Saukas --- author of the BIFROST* and NIRVANA engines and of ZX0 and RCS -
 - **Chapter 11:** "How Fine Is the Pitch Grid?" (period step in cents per register; when just intonation survives the rounding; natural tone tables), "The Envelope as a Voice" (envelope pitch resolution; sync-buzz with a measured listing, 573 T), "Drums Without a DAC", "Update Rate: 50 Hz Is Coarse for Glides" (glide step listing, 160 T), and "Allocating Voices by Measured Weight" for TurboSound / 3×AY.
 - **Glossary:** VDP link budget, upper byte (ADL), sync-buzz, pointer walk, PBQP, differential fuzzing, mutation check.
 
+### Demo teardowns: how output routines actually perform
+
+About thirty ZX Spectrum demos and intros (1998--2025) were run in an emulator model of a Pentagon 128 (71,680 T per frame), cut into parts by which code writes to the screen, and timed. Every figure is marked measured, counted from code, or estimated; nothing was checked on real hardware. **No code from the productions is reproduced**: techniques are described in our own words and credited, and every listing is new.
+
+- **Appendix R: How Demos Put Pixels on Screen --- A Measured Catalogue of Output Routines.** Ten families --- periodic rows by POP/PUSH (5.9--8.1 T per byte), map-byte-is-opcode strips (8.0), compiled frames (10.5--18.9), stack copies (12.3--14.9), copy-time symmetry (14.7--15.2), LDI chains (16.0--22.8), threaded tile procedures (126 T per cell), planar tile catalogues with stream players (189--260 T per cell), pair-addressed chunk output (26--28.9), attribute-only fields (29--78 T per cell), thick-stroke fills (62--84) --- each with when to use it and an original example. Eleven new programs in `appendices/examples/appr_*.a80`, each self-checking against a plain reference loop and measured by `measure.sh` (sjasmplus + `mze --cycles`). Includes a correction to our own earlier reading of one demo (a mirror copier mistaken for a chunk blitter) and three estimates of ours that the measurements overturned.
+- **Chapter 8: "Hiding the Grid Instead of Breaking It".** Colour by attribute cells under black strokes wide enough to cover the cell staircase (12 px minimum, from half a cell diagonal), as in *kkolor*: the two layers, the 3D as a loop of prepared pictures, per-picture costs (171,000--376,000 T), palette rules, when to use it.
+- **Chapter 13: "Four Lessons from Taking 4K Intros Apart".** One output path with effects as tables; generated tables (a polar map without square roots, a texture from the intro's own output, half a sine and an oscillator); precalculation shown as "decrunching" (12 frames of real unpacking, about 37 s of tables); per-scanline `$7FFD` switching (192 writes a frame, 66,254 of 71,680 T) and its limits.
+- **Chapter 9: "Eager by the Numbers".** The ring of eight ready attribute frames, interrupt and copy cost (11,274 T, 14.7 T per byte), generation cost per effect (29,500--38,100 T), symmetry at copy time, stripes through a cell-code map, the unrolled zoomer; the author's published budgets confirmed. **Chapter 10:** *Down* measured (four phases from two bitmaps and an attribute inversion; 64,000 of 215,000 T per picture). **Chapter 12:** a drum interrupt measured at about 141,000 T (1.97 frames).
+- **Chapter 20:** two emulator notes --- the INT line as a 32 T window plus the one-instruction `EI` delay, exposed by a 1K intro; loading TR-DOS releases by emulating the `$3D13` call contract instead of running the ROM.
+- **Acknowledgements:** new section "Works we learned from". **Glossary:** threaded tile procedure, opcode strip, planar tile catalogue, stream player, pair-addressed chunk output, compiled frame, attribute frame ring, cell-code map, colour by cells, per-scanline screen switching, INT window; seven productions added.
+- **Build:** `make test-appr` runs `appendices/examples/measure.sh`. It needs an `mze` built from MinZ of December 2026 (set `MZE=`); the March 2026 binary reports 0 T for these programs.
+
 ### Advanced tricks re-verified (sjasmplus + `mze --cycles`; 8-bit routines over all 256 inputs, two-input routines over all 65,536 pairs)
 
 Wrong and fixed:
@@ -58,7 +70,7 @@ Correct as printed: SBC A,A mask / conditional zero / CMOV / ABS (8/24/24 T), di
 
 ### Stale translations
 
-ES, RU and UK translations of every file changed above are now stale; see `_stale_v31` in `translations/manifest.json`. Not retranslated.
+ES, RU and UK translations of every file changed above (including Chapters 9, 10, 12 and 20 and the glossary, changed by the demo-teardown additions) are now stale; Appendix R has no translations; see `_stale_v31` in `translations/manifest.json`. Not retranslated.
 
 ### Sources
 
@@ -66,7 +78,7 @@ MinZ repository (github.com/oisee/minz): ADR 0038, 0043, 0044, 0047, 0048--0050,
 
 ### Book stats
 
-23 chapters + 17 appendices (A--Q). English edition.
+23 chapters + 18 appendices (A--R). English edition.
 
 ---
 

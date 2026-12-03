@@ -1,0 +1,19 @@
+    ex   af, af'            ; A = left mask, from a table indexed by x0 & 7
+    or   (hl)
+    ld   (hl), a            ; left end
+    inc  l
+    ld   a, 31
+    sub  e                  ; E = last byte - first byte
+    add  a, a               ; two bytes of code per whole byte
+    ld   (.entry + 1), a
+    ld   a, $FF
+.entry:
+    jr   .sled              ; operand patched above
+.sled:
+    DUP 30
+    ld   (hl), a            ;  7 T
+    inc  l                  ;  4 T
+    EDUP
+    ld   a, d               ; D = right mask
+    or   (hl)
+    ld   (hl), a            ; right end

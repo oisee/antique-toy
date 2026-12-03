@@ -1,0 +1,7 @@
+show_line:
+    ld   sp, $4020          ; end of the pixel line
+    ld   bc, $0A09          ; 10 T  screen bytes 30, 31
+    push bc                 ; 11 T
+    ld   bc, $0807          ; 10 T  screen bytes 28, 29
+    push bc                 ; 11 T
+    ; ... 16 words, rightmost first: 21 T per word

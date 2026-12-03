@@ -1,0 +1,118 @@
+; Appendix R: pair-addressed chunk output.
+; A texel is stored as TEXEL0 + level (0..7). Two neighbouring texels read as
+; one word are the address of a ready screen byte in an 8x8 square: left
+; texel in the high nibble, right texel in the low nibble. One POP and one
+; LDI per screen byte. Measured with mze: 32 bytes in 909 T for the call
+; (26 T per byte).
+
+    ORG $8000
+
+TEXEL0    EQU $C0                         ; square lives at $C0C0..$C7C7
+
+start:
+    di
+    ld   sp, $7FF0
+    call make_square
+  IFNDEF BASE
+    call chunk_line
+  ENDIF
+  IFDEF CHECK
+    call check
+  ELSE
+    xor  a
+  ENDIF
+    di
+    halt
+
+; ------------------------------------------------------------------
+chunk_line:
+    ld   (.restore + 1), sp
+    ld   sp, texels                     ; 64 texels = 32 pairs
+    ld   de, $4000
+    DUP 32
+    pop  hl                             ; 10 T  L = left texel, H = right texel
+    ldi                                 ; 16 T  (HL) is the finished byte
+    EDUP
+.restore:
+    ld   sp, 0
+    ret
+
+texels:                                 ; a ramp up and down, twice
+    DUP 2
+    DB   TEXEL0+0, TEXEL0+0, TEXEL0+1, TEXEL0+1, TEXEL0+2, TEXEL0+2, TEXEL0+3, TEXEL0+3
+    DB   TEXEL0+4, TEXEL0+4, TEXEL0+5, TEXEL0+5, TEXEL0+6, TEXEL0+6, TEXEL0+7, TEXEL0+7
+    DB   TEXEL0+7, TEXEL0+6, TEXEL0+6, TEXEL0+5, TEXEL0+5, TEXEL0+4, TEXEL0+4, TEXEL0+3
+    DB   TEXEL0+3, TEXEL0+2, TEXEL0+2, TEXEL0+1, TEXEL0+1, TEXEL0+0, TEXEL0+0, TEXEL0+0
+    EDUP
+
+nibbles:                                ; one 4-pixel dither pattern per level
+    DB   %0000, %1000, %1010, %1010, %1110, %1110, %1111, %1111
+
+; square[(TEXEL0 + right) * 256 + TEXEL0 + left] = nibbles[left] << 4 | nibbles[right]
+make_square:
+    ld   ix, nibbles
+    ld   h, TEXEL0
+    ld   b, 8                           ; right texel
+.right:
+    ld   iy, nibbles
+    ld   l, TEXEL0
+    ld   c, 8                           ; left texel
+.left:
+    ld   a, (iy + 0)
+    add  a, a
+    add  a, a
+    add  a, a
+    add  a, a
+    or   (ix + 0)
+    ld   (hl), a
+    inc  iy
+    inc  l
+    dec  c
+    jr   nz, .left
+    inc  ix
+    inc  h
+    djnz .right
+    ret
+
+  IFDEF CHECK
+check:
+    ld   ix, texels
+    ld   de, $4000
+    ld   b, 32
+.cmp:
+    ld   a, (ix + 0)                    ; left
+    sub  TEXEL0
+    ld   hl, nibbles
+    add  a, l
+    ld   l, a
+    jr   nc, $+3
+    inc  h
+    ld   a, (hl)
+    add  a, a
+    add  a, a
+    add  a, a
+    add  a, a
+    ld   c, a
+    ld   a, (ix + 1)                    ; right
+    sub  TEXEL0
+    ld   hl, nibbles
+    add  a, l
+    ld   l, a
+    jr   nc, $+3
+    inc  h
+    ld   a, (hl)
+    or   c
+    ex   de, hl
+    cp   (hl)
+    ex   de, hl
+    jr   nz, .bad
+    inc  ix
+    inc  ix
+    inc  de
+    djnz .cmp
+    xor  a
+    ret
+.bad:
+    ld   a, 1
+    ret
+  ENDIF

@@ -253,6 +253,12 @@ The cycle logic itself is trivial. A single variable holds the phase (0-3). Each
 
 Memory: 4 x 768 = 3,072 bytes for the buffers. On a 48K machine that is a significant chunk; on 128K you can place buffers in paged banks. The pixel patterns (A and B) are written once at initialisation and never touched again -- only the attribute RAM changes each frame.
 
+### Down, Measured
+
+Introspec's *Down* (Life On Mars, first place at Sundown 2014) shows the technique at full screen. We profiled it in an emulator model of a Pentagon 128 (71,680 T-states per frame; measured there, not on hardware). A new picture appears every three frames, about 16.7 a second. Per picture the demo does two things. It fills all 768 attributes with a single value by PUSH --- 4,827 T-states, 6.3 per byte --- and the value follows a four-step cycle: one colour pair twice, then the inverse pair twice. And it replaces the bitmap of every second pixel line, 3,072 bytes, by a stack copy: 45,800 T-states, 14.9 per byte. Two bitmaps and one inversion give the four phases; because only alternate lines are rewritten, the copy is half the size it would otherwise be.
+
+Together that is about 64,000 of the 215,000 T-states available in three frames. More than half of the time, 57 %, the demo sits in its wait loop. The effect is not CPU-bound at all --- the three-frame cadence is a choice about how the blend looks, not a limit.
+
 ### Text Overlay
 
 In Eager, scrolling text overlays the colour animation. There are several approaches, each with different trade-offs.

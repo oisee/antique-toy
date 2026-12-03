@@ -1,0 +1,83 @@
+; Appendix R: stack copy of one attribute frame (768 bytes).
+; Eight bytes per step through two register sets; source and destination
+; addresses are literals in the unrolled code.
+; Measured with mze: 10,809 T for the call; 112 T per 8 bytes = 14.0 T per byte.
+
+    ORG $8000
+
+FRAME   EQU $C000                       ; a prepared attribute frame
+ATTRS   EQU $5800
+
+start:
+    di
+    ld   sp, $7FF0
+    call make_frame
+  IFNDEF BASE
+    call stack_copy
+  ENDIF
+  IFDEF CHECK
+    call check
+  ELSE
+    xor  a
+  ENDIF
+    di
+    halt
+
+; ------------------------------------------------------------------
+stack_copy:
+    ld   (.restore + 1), sp
+    DUP 96, N
+    ld   sp, FRAME + N * 8              ; 10 T
+    pop  bc                             ; 10 T
+    pop  de                             ; 10 T
+    exx                                 ;  4 T
+    pop  bc                             ; 10 T
+    pop  de                             ; 10 T
+    ld   sp, ATTRS + N * 8 + 8          ; 10 T
+    push de                             ; 11 T
+    push bc                             ; 11 T
+    exx                                 ;  4 T
+    push de                             ; 11 T
+    push bc                             ; 11 T  = 112 T per 8 bytes
+    EDUP
+.restore:
+    ld   sp, 0
+    ret
+
+; ------------------------------------------------------------------
+make_frame:                             ; any non-trivial content will do
+    ld   hl, FRAME
+    ld   bc, 768
+.fill:
+    ld   a, l
+    xor  h
+    and  $7F
+    ld   (hl), a
+    inc  hl
+    dec  bc
+    ld   a, b
+    or   c
+    jr   nz, .fill
+    ret
+
+  IFDEF CHECK
+check:
+    ld   hl, FRAME
+    ld   de, ATTRS
+    ld   bc, 768
+.cmp:
+    ld   a, (de)
+    cp   (hl)
+    jr   nz, .bad
+    inc  hl
+    inc  de
+    dec  bc
+    ld   a, b
+    or   c
+    jr   nz, .cmp
+    xor  a
+    ret
+.bad:
+    ld   a, 1
+    ret
+  ENDIF

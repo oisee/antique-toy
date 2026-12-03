@@ -1,0 +1,112 @@
+; Appendix R: attribute-only animation through a cell-code map.
+; A prepared map holds one code (0..63) per character cell; a 64-entry
+; colour table turns codes into attributes. Animation = rewriting the small
+; table (or rotating a palette that feeds it); the bitmap is never touched.
+; Measured with mze: 768 cells in 23,258 T for the call (29 T per cell
+; in the unrolled row, 30.3 T with the row loop).
+
+    ORG $8000
+
+MAP     EQU $C000                       ; 768 codes, page-aligned
+COLOURS EQU $C400                       ; 64 attributes, page-aligned
+ATTRS   EQU $5800
+
+start:
+    di
+    ld   sp, $7FF0
+    call make_data
+  IFNDEF BASE
+    call show_cells
+  ENDIF
+  IFDEF CHECK
+    call check
+  ELSE
+    xor  a
+  ENDIF
+    di
+    halt
+
+; ------------------------------------------------------------------
+show_cells:
+    ld   hl, MAP
+    ld   de, ATTRS
+    ld   b, high COLOURS
+    ld   ixl, 24
+.row:
+    DUP 32
+    ld   c, (hl)                        ;  7 T  cell code
+    ld   a, (bc)                        ;  7 T  its colour now
+    ld   (de), a                        ;  7 T
+    inc  l                              ;  4 T
+    inc  e                              ;  4 T  = 29 T per cell
+    EDUP
+    ld   a, l                           ; both pointers cross a page together
+    or   a
+    jr   nz, .same_page
+    inc  h
+    inc  d
+.same_page:
+    dec  ixl
+    jp   nz, .row
+    ret
+
+; ------------------------------------------------------------------
+make_data:
+    ld   hl, MAP                        ; code = (x + y-ish) & 63
+    ld   bc, 768
+.map:
+    ld   a, l
+    add  a, h
+    rrca
+    xor  l
+    and  63
+    ld   (hl), a
+    inc  hl
+    dec  bc
+    ld   a, b
+    or   c
+    jr   nz, .map
+    ld   hl, COLOURS                    ; colour = paper from the code, bright on odd
+    ld   b, 64
+.col:
+    ld   a, l
+    and  7
+    add  a, a
+    add  a, a
+    add  a, a
+    bit  3, l
+    jr   z, .dim
+    or   $40
+.dim:
+    ld   (hl), a
+    inc  l
+    djnz .col
+    ret
+
+  IFDEF CHECK
+check:
+    ld   hl, MAP
+    ld   de, ATTRS
+    ld   bc, 768
+.cmp:
+    push bc
+    ld   c, (hl)
+    ld   b, high COLOURS
+    ld   a, (bc)
+    pop  bc
+    ex   de, hl
+    cp   (hl)
+    ex   de, hl
+    jr   nz, .bad
+    inc  hl
+    inc  de
+    dec  bc
+    ld   a, b
+    or   c
+    jr   nz, .cmp
+    xor  a
+    ret
+.bad:
+    ld   a, 1
+    ret
+  ENDIF

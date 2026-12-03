@@ -1,0 +1,128 @@
+; Appendix R: the map byte is the opcode.
+; A map row holds 16 bytes, each one of PUSH BC / PUSH DE / PUSH HL / PUSH AF.
+; The row is copied into a strip of 16 instructions; the strip then runs once
+; per pixel line with the four register pairs holding that line's four
+; 16-pixel patterns. Measured with mze: 2,972 T for the call
+; (strip build 619 T, then 8 pixel lines x 277 T = 8.7 T per byte).
+
+    ORG $8000
+
+P_EMPTY EQU $C5                         ; push bc
+P_SOLID EQU $D5                         ; push de
+P_LEFT  EQU $E5                         ; push hl
+P_RIGHT EQU $F5                         ; push af
+
+start:
+    di
+    ld   sp, $7FF0
+  IFNDEF BASE
+    call draw_map_row
+  ENDIF
+  IFDEF CHECK
+    call check
+  ELSE
+    xor  a
+  ENDIF
+    di
+    halt
+
+; ------------------------------------------------------------------
+draw_map_row:
+    ld   (.restore + 1), sp
+    ; build the strip: PUSH writes right to left, so copy the row backwards
+    ld   hl, map_row + 15
+    ld   de, .strip
+    ld   b, 16
+.build:
+    ld   a, (hl)
+    ld   (de), a
+    dec  hl
+    inc  de
+    djnz .build
+
+    ld   ix, $4020                      ; end of pixel line 0
+    ld   iyl, 8
+    exx
+    ld   hl, patterns                   ; HL' walks the pattern table
+    ld   bc, 8
+    exx
+.line:
+    exx                                 ;  4 T
+    ld   sp, hl                         ;  6 T
+    add  hl, bc                         ; 11 T  next line's patterns
+    exx                                 ;  4 T
+    pop  bc                             ; 10 T  pattern for P_EMPTY
+    pop  de                             ; 10 T  pattern for P_SOLID
+    pop  hl                             ; 10 T  pattern for P_LEFT
+    pop  af                             ; 10 T  pattern for P_RIGHT
+    ld   sp, ix                         ; 10 T
+.strip:
+    DS   16, 0                          ; 16 x PUSH rr, 176 T
+    inc  ixh                            ;  8 T  next pixel line (after the strip: INC changes F)
+    dec  iyl                            ;  8 T
+    jp   nz, .line                      ; 10 T  = 277 T per pixel line
+.restore:
+    ld   sp, 0
+    ret
+
+map_row:                                ; left to right, 16 tiles of 16 x 8 pixels
+    DB   P_EMPTY, P_LEFT, P_SOLID, P_RIGHT, P_EMPTY, P_EMPTY, P_LEFT, P_RIGHT
+    DB   P_SOLID, P_SOLID, P_RIGHT, P_EMPTY, P_LEFT, P_SOLID, P_SOLID, P_RIGHT
+
+patterns:                               ; per pixel line: empty, solid, left, right
+    DW   $0000, $FFFF, $0100, $0080
+    DW   $0000, $FFFF, $0700, $00E0
+    DW   $0000, $FFFF, $1F00, $00F8
+    DW   $0000, $FFFF, $7F00, $00FE
+    DW   $0000, $FFFF, $FF01, $80FF
+    DW   $0000, $FFFF, $FF07, $E0FF
+    DW   $0000, $FFFF, $FF1F, $F8FF
+    DW   $0000, $FFFF, $FF7F, $FEFF
+
+; ------------------------------------------------------------------
+  IFDEF CHECK
+check:                                  ; word at line r, tile t == patterns[r][(map[t] >> 4) - $C]
+    ld   iy, patterns
+    ld   d, $40
+.line:
+    ld   ix, map_row
+    ld   e, 0
+.tile:
+    ld   a, (ix + 0)
+    rrca
+    rrca
+    rrca
+    and  6                              ; (opcode >> 4 - $C) * 2
+    ld   (.lo + 2), a
+    inc  a
+    ld   (.hi + 2), a
+.lo:
+    ld   a, (iy + 0)
+    ex   de, hl
+    cp   (hl)
+    ex   de, hl
+    jr   nz, .bad
+    inc  e
+.hi:
+    ld   a, (iy + 0)
+    ex   de, hl
+    cp   (hl)
+    ex   de, hl
+    jr   nz, .bad
+    inc  e
+    inc  ix
+    ld   a, e
+    cp   32
+    jr   nz, .tile
+    ld   bc, 8
+    add  iy, bc
+    inc  d
+    ld   a, d
+    cp   $48
+    jr   nz, .line
+    xor  a
+    ret
+.bad:
+    ld   a, 1
+    ret
+  ENDIF
