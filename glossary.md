@@ -159,7 +159,7 @@ Technical vocabulary used throughout *Coding the Impossible*. Terms are grouped 
 
 | Term | Definition | Canonical form | First | Also |
 |------|-----------|----------------|-------|------|
-| Shift-and-add multiply | Classic 8×8 unsigned multiply. Scan multiplier bits, shift-and-add. 196--204 T-states. | "shift-and-add multiply" | Ch04 | Ch05 |
+| Shift-and-add multiply | Classic 8×8 unsigned multiply. Scan multiplier bits, shift-and-add. 339--347 T-states (measured over all 65,536 input pairs). | "shift-and-add multiply" | Ch04 | Ch05 |
 | Square-table multiply | A×B = ((A+B)²−(A−B)²)/4 via lookup. ~61 T-states. Trades 512 bytes of tables for speed. | "square-table multiply" | Ch04 | Ch05, Ch07 |
 | Logarithmic division | log(A/B) = log(A)−log(B). Two table lookups + subtraction. ~50--70 T-states. Low precision. | "logarithmic division" | Ch04 | Ch05 |
 | Parabolic sine approximation | Approximate sine with parabola y = 1−2(x/π)². Max error ~5.6%. 256-byte table, signed. | "parabolic sine approximation" | Ch04 | Ch05, Ch06, Ch09 |
