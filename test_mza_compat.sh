@@ -8,8 +8,8 @@
 set -uo pipefail
 
 SJASMPLUS="${SJASMPLUS:-sjasmplus}"
-MZA="${MZA:-$HOME/dev/minz-ts/minzc/mza}"
-TMPDIR=$(mktemp -d)
+MZA="${MZA:-mza}"
+TMPDIR=$(mktemp -d "${TMPDIR:-/tmp}/mzacompat.XXXXXX")
 trap "rm -rf $TMPDIR" EXIT
 
 OK=0

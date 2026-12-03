@@ -11,7 +11,8 @@
 #   make clean              # remove build artifacts
 
 SJASMPLUS ?= sjasmplus
-MZA_PATH  := $(HOME)/dev/minz-ts/minzc/mza
+MZA       ?= mza
+MZA_PATH  ?= $(MZA)
 BUILD_DIR := build
 
 # sjasmplus flags
@@ -56,7 +57,7 @@ ch%:
 	done
 
 test:
-	@ok=0; fail=0; \
+	@mkdir -p $(BUILD_DIR); ok=0; fail=0; \
 	for f in chapters/ch*/examples/*.a80; do \
 		[ -f "$$f" ] || continue; \
 		if $(SJASMPLUS) $(SJASM_FLAGS) $$f >/dev/null 2>&1; then \
