@@ -26,7 +26,7 @@ All T-state counts assume **Pentagon timing** (no contention). Byte counts are t
 | `LD (nn),A` | 3 | 13 | ------ | Absolute address |
 | `LD r,(IX+d)` | 3 | 19 | ------ | Indexed. Expensive -- avoid in inner loops |
 | `LD (IX+d),r` | 3 | 19 | ------ | Indexed |
-| `LD (IX+d),n` | 4 | 23 | ------ | Indexed immediate |
+| `LD (IX+d),n` | 4 | 19 | ------ | Indexed immediate |
 | `LD A,I` | 2 | 9 | SZ0P0- | P/V = IFF2 |
 | `LD A,R` | 2 | 9 | SZ0P0- | P/V = IFF2; R = refresh counter |
 
@@ -79,7 +79,7 @@ All T-state counts assume **Pentagon timing** (no contention). Byte counts are t
 | `NEG` | 2 | 8 | SZ.V1C | A = 0 - A (two's complement negate) |
 | `DAA` | 1 | 4 | SZ.P-C | BCD adjust -- rarely used in demos |
 | `CPL` | 1 | 4 | --1-1- | A = NOT A (one's complement) |
-| `SCF` | 1 | 4 | --0-00 | Set carry flag. N,H cleared. New behaviour on CMOS |
+| `SCF` | 1 | 4 | --0-01 | Set carry flag. N,H cleared. New behaviour on CMOS |
 | `CCF` | 1 | 4 | --.-0. | Complement carry. H = old C |
 
 ---
@@ -177,7 +177,7 @@ All T-state counts assume **Pentagon timing** (no contention). Byte counts are t
 | `IN r,(C)` | 2 | 12 | SZ0P0- | Port address = BC. Sets flags |
 | `OUTI` | 2 | 16 | .Z..1. | Out (HL) to port (C), inc HL, dec B |
 | `OTIR` | 2 | 21/16 | 01..1. | Repeat OUTI until B=0. 16T on last |
-| `OUTD` | 2 | 16 | .Z..1. | Out (HL) to port (C), inc HL, dec B |
+| `OUTD` | 2 | 16 | .Z..1. | Out (HL) to port (C), dec HL, dec B |
 
 **AY-3-8910 port addresses on ZX Spectrum 128K:**
 
@@ -216,7 +216,7 @@ Typical AY register write sequence (24T + overhead):
 
 | Method | Per byte | 256 bytes | 32 bytes | Savings |
 |--------|----------|-----------|----------|---------|
-| LDIR | 21T (16T last) | 5,371T | 672T | -- |
+| LDIR | 21T (16T last) | 5,371T | 667T | -- |
 | LDI chain | 16T | 4,096T | 512T | 24% faster |
 
 An unrolled LDI chain costs 2 bytes per LDI (`$ED $A0`), but saves 5T per byte -- 24% faster than LDIR. See Chapter 3 for entry-point arithmetic with LDI chains.
@@ -462,13 +462,13 @@ Knowing which instructions set which flags lets you avoid redundant `CP` or `AND
 
 ### Pixel Address Calculation (Screen Address from Y,X)
 
-Convert screen coordinates to ZX Spectrum video memory address. Input: B = Y (0-191), C = X (0-255). Output: HL = screen byte address, A = bit mask.
+Convert screen coordinates to ZX Spectrum video memory address. Input: B = Y (0-191), C = X (0-255). Output: HL = screen byte address (checked for all 192 × 256 coordinates). The bit position within the byte (X AND 7) is not computed; A is left equal to L.
 
 ```z80
 ; pixel_addr: calculate screen address from coordinates
 ; Input:  B = Y (0-191), C = X (0-255)
-; Output: HL = byte address, A = pixel bit position
-; Cost:   ~107 T-states
+; Output: HL = byte address (A = L)
+; Cost:   107 T-states
 ;
 pixel_addr:
     ld   a, b           ; 4T   A = Y
@@ -498,29 +498,29 @@ pixel_addr:
 
 ### DOWN_HL: Move One Pixel Row Down
 
-The most-used graphics primitive on the Spectrum. Common case (within character cell) costs only 20T.
+The most-used graphics primitive on the Spectrum. Common case (within character cell) costs 26T.
 
 ```z80
 ; down_hl: advance HL one pixel row down
 ; Input:  HL = screen address
 ; Output: HL = address one row below
-; Cost:   20T (common), 46T (third boundary), 77T (char boundary)
-;
+; Cost:   26T (common), 46T (third boundary), 65T (char boundary)
+;         (measured, excluding CALL)
 down_hl:
     inc  h              ; 4T   try next scanline
     ld   a, h           ; 4T
     and  7              ; 7T   crossed character boundary?
-    ret  nz             ; 5T   no: done (20T total)
+    ret  nz             ; 11T  no: done (26T total)
 
-    ld   a, l           ; 4T   yes: advance character row
+    ld   a, l           ; 4T   yes: advance character row (RET NZ not taken: 5T)
     add  a, 32          ; 7T   L += 32
     ld   l, a           ; 4T
-    ret  c              ; 5T   carry = crossed third (46T total)
+    ret  c              ; 11T  carry = crossed third (46T total)
 
-    ld   a, h           ; 4T   same third: undo extra H increment
+    ld   a, h           ; 4T   same third: undo extra H increment (RET C not taken: 5T)
     sub  8              ; 7T
     ld   h, a           ; 4T
-    ret                 ; 10T  (77T total)
+    ret                 ; 10T  (65T total)
 ```
 
 ### 8x8 Unsigned Multiply (Shift-and-Add)
@@ -531,7 +531,7 @@ From Dark / X-Trade, Spectrum Expert #01 (1997). Used in rotation matrices and c
 ; mulu112: 8x8 unsigned multiply
 ; Input:  B = multiplicand, C = multiplier
 ; Output: A:C = 16-bit result (A = high, C = low)
-; Cost:   196-204 T-states
+; Cost:   339-347 T-states incl. RET (measured)
 ;
 mulu112:
     ld   a, 0           ; 7T   clear accumulator
@@ -544,9 +544,12 @@ mulu112:
 .noadd:
     rra                 ; 4T   shift result right
     dec  d              ; 4T
-    jr   nz, .loop      ; 12T
+    jr   nz, .loop      ; 12T/7T
+    rr   c              ; 8T   last product bit into C
     ret                 ; 10T
 ```
+
+Without the final `RR C` the result is wrong for 64,256 of the 65,536 input pairs (carry clear on entry); see Chapter 4.
 
 ### AY Register Write
 
@@ -609,7 +612,7 @@ restore_sp:
 
 ### Fast Pixel-Row Iteration (Split Counters)
 
-From Introspec's DOWN_HL analysis (Hype, 2020). Eliminates all conditional branching from the inner loop. Total cost for 192 rows: 2,343T vs 5,922T for naive DOWN_HL calls.
+From Introspec's DOWN_HL analysis (Hype, 2020). Eliminates all conditional branching from the inner loop. Measured overhead for 192 rows (row processing omitted): 1,959T, against 5,825T for 191 steps of the `down_hl` routine above (9,072T including the CALLs).
 
 ```z80
 ; iterate all 192 rows with minimal overhead
@@ -677,7 +680,7 @@ For size-coding and estimating code density:
 | FD | IY-indexed operations | +1 | +4 to +8 |
 | DD CB | Bit/shift/rotate on (IX+d) | +2 | +8 to +12 |
 
-**Size-coding tip:** Avoid IX/IY-indexed instructions when possible. `LD A,(IX+5)` is 3 bytes/19T. `LD L,5 / LD A,(HL)` is 3 bytes/11T if H already holds the page. The index registers are convenient but expensive.
+**Size-coding tip:** Avoid IX/IY-indexed instructions when possible. `LD A,(IX+5)` is 3 bytes/19T. `LD L,5 / LD A,(HL)` is 3 bytes/14T if H already holds the page. The index registers are convenient but expensive.
 
 ---
 

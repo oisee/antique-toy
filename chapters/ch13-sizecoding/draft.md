@@ -76,7 +76,7 @@ A common pattern: the byte `$18` is `JR d` (relative jump). If you need the valu
 The deepest flag trick is `SBC A, A`: if carry is set, A becomes $FF; if carry is clear, A becomes $00. One byte, no branch, a full bitmask from a flag. Compare this to the branching alternative:
 
 ```z80 id:ch13_the_z80_size_coder_s_toolkit_2
-    ; With branching: 6 bytes
+    ; With branching: 7 bytes
     jr   nc, .zero            ; 2
     ld   a, $FF               ; 2
     jr   .done                ; 2
@@ -88,7 +88,7 @@ The deepest flag trick is `SBC A, A`: if carry is set, A becomes $FF; if carry i
     sbc  a, a                 ; 1 — carry -> $FF, no carry -> $00
 ```
 
-Five bytes saved. In a 256-byte intro, that is two percent of the entire program.
+Six bytes saved. In a 256-byte intro, that is more than two percent of the entire program.
 
 ---
 
@@ -134,7 +134,7 @@ When working at 256 bytes, a rough budget helps you plan before writing a single
 
 That leaves 122-165 bytes for the actual creative content -- the visual formula, data tables, extra sound logic, text strings, or anything else that makes the intro *yours*. The framework is expensive. This is why size-coders fight so hard for every byte in the scaffolding: each byte saved in the framework is a byte gained for art.
 
-Look at the companion example `intro256.a80`. Its pixel fill loop uses 18 bytes. The AY setup takes 20 bytes. The main loop framework (HALT, frame counter read, border update) is 8 bytes. The AY tone update is 13 bytes. The visual effect -- a Moire interference pattern computed purely from register arithmetic -- consumes 36 bytes. The frame counter writeback and loop jump take 8 bytes. Total: around 103 bytes of framework and 36 bytes of effect. That ratio -- roughly 3:1 framework to effect -- is typical. The better you compress the framework, the more room you have for creative expression.
+Look at the companion example `intro256.a80` (108 bytes assembled). Its pixel fill loop uses 20 bytes. The AY setup takes 26 bytes. The main loop framework (HALT, frame counter read, border update) is 8 bytes. The AY tone update is 14 bytes. The visual effect -- a Moire interference pattern computed purely from register arithmetic, including its row/column loop setup -- consumes 32 bytes. The frame counter writeback and loop jump take 8 bytes. Total: 76 bytes of framework and 32 bytes of effect. That ratio -- roughly 2.4:1 framework to effect -- is typical. The better you compress the framework, the more room you have for creative expression.
 
 ![Output of a 256-byte intro -- animated Moire interference pattern with colour cycling, generated entirely from register arithmetic](../../build/screenshots/ch13_intro256.png)
 
@@ -225,6 +225,7 @@ next:
     jr   nz, rernd            ; not free → try again
 
     ; Write the CALL argument
+    inc  hl                   ; step past the $CD opcode
     ld   (hl), e              ; low byte of target
     inc  hl
     ld   (hl), d              ; high byte of target
@@ -234,11 +235,11 @@ next:
 
     inc  bc
     ld   a, b
-    cp   $EB                  ; ~60,000 CALLs generated
+    cp   $EB                  ; until B reaches $EB
     jr   nz, newrnd
 ```
 
-The algorithm: write a CALL opcode at the current position, generate a random address in free RAM, write it as the CALL's argument, then move to that address and repeat. The result is a graph of CALL instructions spanning $5B00--$FCFF. The last CALL points back to $5B00, closing the loop.
+The algorithm: write a CALL opcode at the current position, generate a random address in free RAM, write it as the CALL's argument, then move to that address and repeat. (How many CALLs that makes depends on BC's starting value, which the simplified listing does not show; at 3 bytes each, $5B00--$FFFF has room for at most 14,080.) The result is a graph of CALL instructions spanning $5B00--$FCFF. The last CALL points back to $5B00, closing the loop.
 
 ### Execution
 
@@ -251,7 +252,7 @@ The CPU begins executing CALLs. Each one pushes its return address to screen mem
 
 ### The pRNG: CMWC ×253
 
-Hole 17 uses Patrik Rak's Complementary Multiply-With-Carry generator --- a 10-byte state ($i$ + $cy$ + $q[8]$) with period $2^{66}$:
+Hole 17 uses Patrik Rak's Complementary Multiply-With-Carry generator --- a 10-byte state ($i$ + $cy$ + $q[8]$) with period $253 \times 2^{59} \approx 2^{67}$:
 
 ```z80
 prnd:
@@ -271,7 +272,7 @@ The EXX trick is elegant: shadow registers (HL', BC', DE') hold the generator's 
 
 ### Tricks Worth Stealing
 
-**The JR addr-1 trick.** Hole 17 needs `LD SP, HL` ($31) in a critical spot. Instead of spending 1 byte on the instruction, .ded arranges a `JR` that jumps to *one byte before* a label. That byte happens to encode the opcode he needs. The CPU executes the stray byte as an instruction, then falls through to the label. Cost: zero additional bytes. This works because many useful Z80 opcodes share byte values with data that occurs naturally in `JR` targets.
+**The JR addr-1 trick.** Hole 17 needs `LD SP, HL` ($F9) in a critical spot. Instead of spending 1 byte on the instruction, .ded arranges a `JR` that jumps to *one byte before* a label. That byte happens to encode the opcode he needs. The CPU executes the stray byte as an instruction, then falls through to the label. Cost: zero additional bytes. This works because many useful Z80 opcodes share byte values with data that occurs naturally in `JR` targets.
 
 ```z80
 ; .ded's actual code (simplified)
@@ -288,10 +289,10 @@ attr:                         ; ← JR target
     ld   a, h
     cp   $5B
     jr   nz, attr-1           ; jumps to the byte BEFORE attr
-                              ; that byte = $31 = LD SP,HL !
+                              ; that byte = $F9 = LD SP,HL !
 ```
 
-The `JR NZ, attr-1` targets the last byte of the `JR NZ, clear` instruction above, which happens to be $31 --- the opcode for `LD SP,HL`. When the attribute loop exits, it falls through having secretly set SP to point to the screen. One byte saved from a 256-byte budget.
+The `JR NZ, attr-1` targets the last byte of the `JR NZ, clear` instruction above: its displacement, −7 = $F9, which is also the opcode for `LD SP,HL` (assembled: `20 F9`). When the attribute loop exits, it falls through having secretly set SP to point to the screen. One byte saved from a 256-byte budget.
 
 **Self-closing graph.** The last generated CALL points to $5B00 (the start of the graph), creating an infinite loop without any explicit loop instruction. The graph IS the loop.
 
@@ -398,11 +399,11 @@ The image search has a natural extension: video. If each frame can be encoded as
 | Content | Seeds/frame | Bytes/frame | FPS | Bitrate | 3 min |
 |---------|-------------|-------------|-----|---------|-------|
 | Static portrait | 213 | 426 | 1 | 3.4 Kbps | 76 KB |
-| Slow video (5% change) | 2 | 4 | 10 | 320 bps | **8.8 KB** |
+| Slow video (5% change) | 2 | 4 | 10 | 320 bps | **7.2 KB** |
 | Medium video (15% change) | 3 | 6 | 25 | 1.2 Kbps | 27 KB |
 | Scene cut | full keyframe | 426 | --- | --- | --- |
 
-**8.8 KB for 3 minutes of slow video** --- on a machine with 48 KB of RAM. The encoder runs on GPU (minutes per frame); the decoder is 200 bytes of Z80 code using only LFSR + XOR. No multiply, no DCT, no motion compensation. Encode once on a modern machine, play on any Z80 hardware from 1976 onward.
+**7.2 KB for 3 minutes of slow video** (plus one keyframe per scene cut) --- on a machine with 48 KB of RAM. The encoder runs on GPU (minutes per frame); the decoder is 200 bytes of Z80 code using only LFSR + XOR. No multiply, no DCT, no motion compensation. Encode once on a modern machine, play on any Z80 hardware from 1976 onward.
 
 The crossover point: pRNG beats naive pixel coding for the first 50--200 seeds per frame. Beyond that, LZ-family compressors win (they can exploit arbitrary structure, not just LFSR correlations). The practical sweet spot is exactly where demoscene content lives --- low-resolution, high-contrast, stylised imagery with slow motion.
 
