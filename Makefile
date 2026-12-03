@@ -31,7 +31,7 @@ DEMO_TORUS := demo/src/torus.a80
 PYTHON ?= python3
 BUILD_BOOK := $(PYTHON) build_book.py
 
-.PHONY: all clean test test-mza test-compare demo book book-a4 book-a5 book-epub release version-bump verify-listings inject-listings audit-tstates autotag-stats screenshots packbench packbench-budget packbench-timeline packbench-analyze
+.PHONY: all clean test test-mza test-compare demo book book-a4 book-a5 book-epub release version-bump verify-listings inject-listings audit-tstates autotag-stats screenshots figures packbench packbench-budget packbench-timeline packbench-analyze
 
 all: $(patsubst chapters/%.a80,$(BUILD_DIR)/%.bin,$(CHAPTERS))
 
@@ -156,7 +156,9 @@ book-a5:
 book-epub:
 	$(BUILD_BOOK) --epub
 
-release: clean book
+# 'clean' deletes build/, including build/screenshots/: regenerate the figures
+# before building, or the PDF and EPUB show captions instead of images.
+release: clean figures book
 	@mkdir -p release
 	cp $(BUILD_DIR)/book-a4-*.pdf $(BUILD_DIR)/book-a5-*.pdf $(BUILD_DIR)/book-*.epub release/
 	@echo "Release files copied to release/"
@@ -178,6 +180,11 @@ autotag-stats:
 
 screenshots:
 	$(PYTHON) tools/screenshots.py --force
+
+# All generated figures the chapters reference: mzx screenshots + browser prototypes
+figures:
+	$(PYTHON) tools/screenshots.py
+	$(PYTHON) tools/screenshots.py --prototypes
 
 packbench:
 	$(PYTHON) tools/packbench.py bench --list-packers
