@@ -448,9 +448,59 @@ compressed_screen:
 
 Use sjasmplus's DISPLAY directive to print size information during assembly. Always know exactly how large your compressed data is --- the difference between ZX0 and Exomizer on a single loading screen can be 400 bytes, and over 8 scenes that adds up.
 
+### Reorder the screen first: RCS
+
+The loading-screen example above hands ZX0 the screen in memory order. For a Spectrum screen that is almost always the wrong order. Within each third of the bitmap, memory runs one pixel line at a time across all 32 columns: the eight bytes of one character cell sit 256 bytes apart, separated by the same line of every other cell in that third. Most Spectrum art is drawn on the 8x8 grid --- tiles, letters, bricks, dithered fills --- and the repeats an LZ compressor could exploit are repeats of whole cells. In memory order, they are scattered.
+
+Einar Saukas's **RCS** ("Reverse Computer Screen") is a free pre-transform for exactly this case. It reorders the bitmap within each third so that each character cell's eight bytes are consecutive, cells running down one column and then the next; the 768 attribute bytes are left as they are. On the PC side it is one more step in the pipeline: `rcs screen.scr` writes `screen.scr.rcs`, and you compress that file with ZX0 as usual.
+
+We measured it on thirteen loading screens of the games discussed in Chapter 8, taken from their Spectrum Computing catalogue entries (ZX0 v2.2 and RCS built from the official repositories; every result decompressed and decoded back to the original, byte for byte):
+
+| Loading screen | ZX0 | RCS + ZX0 | Saved |
+|----------------|----:|----------:|------:|
+| Bozxle | 4,358 | 3,583 | 775 (17.8%) |
+| MultiDude | 4,530 | 3,764 | 766 (16.9%) |
+| Ringo | 2,647 | 2,061 | 586 (22.1%) |
+| Old Tower | 2,820 | 2,342 | 478 (17.0%) |
+| DreamWalker: Alter Ego 2 | 2,432 | 2,013 | 419 (17.2%) |
+| GLUF | 2,219 | 1,817 | 402 (18.1%) |
+| El Stompo | 2,726 | 2,354 | 372 (13.6%) |
+| Yazzie | 2,146 | 1,779 | 367 (17.1%) |
+| Buzzsaw+ | 1,680 | 1,351 | 329 (19.6%) |
+| Rock, Paper, Scissors, Pudding, Drop! | 1,338 | 1,040 | 298 (22.3%) |
+| Sun Bucket | 1,969 | 1,781 | 188 (9.5%) |
+| Stormfinch | 1,875 | 1,731 | 144 (7.7%) |
+| Sploids | 1,333 | 1,223 | 110 (8.3%) |
+| **Total** | **32,073** | **26,839** | **5,234 (16.3%)** |
+
+Every one of the thirteen gained more than 100 bytes; the median saving is 372 bytes. A screen captured from Eager went from 854 to 629 bytes.
+
+**When it does not help.** We ran the same comparison on the 21 screens this book's own examples leave on the display (fills, stripes, plasma, a wireframe cube, scrolling text). These are generated patterns that ZX0 already squeezes to between 7 and 778 bytes. Nine came out the same size, eight smaller (the wireframe cube by 128 bytes, the dot scroller by 75), and four larger, by 3 to 17 bytes; a screen captured from the Rain demo grew from 193 to 211. The losers were already tiny after ZX0 --- a single line of scrolling text, a repeated fill pattern --- and reordering by cell only breaks up runs that were already long. RCS is for real artwork laid out on the character grid, which is what most loading screens and game screens are. When in doubt, compress both ways in the Makefile and keep the smaller.
+
+**What the decoder costs.** The reordering has to be undone on the Spectrum. The RCS repository offers several decoders; we assembled them with sjasmplus and timed a full screen in `mze`:
+
+| Decoder | Bytes | T-states (full screen) | How it is used |
+|---------|------:|-----------------------:|----------------|
+| Buffered, compact (Arkannoyed & Saukas) | 27 | 727,381 | ZX0 into a 6,912-byte buffer, then decode to `$4000` |
+| Buffered, rapid | 38 | 274,586 | same, about 2.6 times faster |
+| On-screen | 58 | ~2.3 M | ZX0 straight to `$4000`, then fix in place; garbage is visible meanwhile unless the attributes hide it |
+| Integrated RCS+ZX0 "smart" | 112 | 2.32--2.46 M | replaces `dzx0_standard` (68 bytes, 0.32--0.70 M T on the same screens) |
+
+The 27-byte figure is real, but it buys you a buffer the size of the screen; it is the right choice when the program has a shadow screen or a work area anyway. The integrated "smart" decompressor needs no buffer: it costs 44 bytes more than the standard ZX0 decompressor and runs three to seven times slower, but it decodes straight into screen memory and behaves exactly like ordinary ZX0 when the destination is outside the screen, so one routine serves all your data:
+
+```z80 id:ch14_rcs_smart
+    ld   hl, compressed_screen    ; RCS-encoded, then compressed with zx0
+    ld   de, $4000                ; destination: screen memory
+    call dzx0_smartrcs            ; decompress and undo RCS in one pass
+```
+
+Against savings of 110 to 775 bytes per screen, a 44-byte decoder pays for itself with the first screen, and a program with several screens shares one copy. Speed is the only reason to hesitate: a screen decoded in two and a half million T-states takes about 0.7 seconds, which is invisible during a load but not during a scene change.
+
+> **Credit:** This section was added in v31 following a note from Einar Saukas, author of ZX0 and RCS. RCS and its decoders: github.com/einar-saukas/RCS (the compact decoder is by Arkannoyed and Einar Saukas).
+
 ### Choosing the right compressor
 
-Ask in order: (1) Size-coded intro? ZX0/ZX7 --- the 69--70 byte decompressor is non-negotiable. (2) Real-time streaming? LZ4 --- nothing else is fast enough. (3) One-time load? Exomizer --- maximum ratio, speed irrelevant. (4) Need a balance? ApLib or Pletter 5, both on the Pareto frontier. (5) Data full of identical runs? Custom RLE. (6) Sequential animation frames? Delta coding first, then LZ.
+Ask in order: (1) Size-coded intro? ZX0/ZX7 --- the 69--70 byte decompressor is non-negotiable. (2) Real-time streaming? LZ4 --- nothing else is fast enough. (3) One-time load? Exomizer --- maximum ratio, speed irrelevant. (4) Need a balance? ApLib or Pletter 5, both on the Pareto frontier. (5) Data full of identical runs? Custom RLE. (6) Sequential animation frames? Delta coding first, then LZ. (7) A full Spectrum screen drawn on the character grid? RCS first (we measured it with ZX0; RCS's documentation recommends it before any compressor).
 
 ---
 
@@ -510,4 +560,4 @@ The numbers are the answer. Not opinions, not folklore, not "I heard Exomizer is
 
 6. **The quadratic substitution.** Generate a 256-byte sine table and a 256-byte quadratic approximation (fit `ax² + bx + c` to one quarter-wave, mirror for the full cycle). Plot both --- they should be visually identical. Now compute the second derivative of each. The sine's second derivative has entropy ~1.5 bits/byte; the quadratic's is exactly 0. Compress both with ZX0. The quadratic version is smaller, and the animation looks the same.
 
-> **Sources:** Introspec "Data Compression for Modern Z80 Coding" (Hype, 2017); Introspec "Compression on the Spectrum: MegaLZ" (Hype, 2019); Break Space NFO (Thesuper, 2016); Einar Saukas, ZX0 (github.com/einar-saukas/ZX0); Ped7g (Peter Helcmanovsky), self-modifying RLE depacker (contributed with permission, 2026)
+> **Sources:** Introspec "Data Compression for Modern Z80 Coding" (Hype, 2017); Introspec "Compression on the Spectrum: MegaLZ" (Hype, 2019); Break Space NFO (Thesuper, 2016); Einar Saukas, ZX0 (github.com/einar-saukas/ZX0) and RCS (github.com/einar-saukas/RCS); loading screens from the Spectrum Computing catalogue entries listed in Chapter 8; Ped7g (Peter Helcmanovsky), self-modifying RLE depacker (contributed with permission, 2026)

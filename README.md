@@ -181,7 +181,7 @@ The `tools/` directory contains Python utilities developed alongside the book:
 | Tool | Purpose |
 |------|---------|
 | `packbench.py` | Packer benchmark, memory budget, streaming decompression estimator, pre-compression data analysis |
-| `screenshots.py` | Automated screenshot generation for book illustrations (28 examples, headless emulator) |
+| `screenshots.py` | Automated screenshot generation for book illustrations (headless `mzx`; `--prototypes` captures the browser prototypes with headless Chrome). Run `make figures` before building the PDF/EPUB |
 | `manage_listings.py` | Code listing extraction, injection, and verification across chapters |
 | `audit_tstates.py` | T-state annotation auditor — compares inline comments with computed cycle counts |
 | `autotag.py` | Semi-automatic code block classifier and tagger |
@@ -191,7 +191,7 @@ The `tools/` directory contains Python utilities developed alongside the book:
 
 | Version | Date | Highlights |
 |---------|------|------------|
-| **v31** | 2026-12-03 | Re-verification against MinZ/mza/mze of Dec 2026: Ch.23 MinZ case study rewritten (LIR retired, VIR oracle-only, retracted claims removed), Appendix P production allocator, new Appendix Q (compiler-derived idioms + compiler fuzzing), Ch.22 VDP budget and ADL compilation, Ch.11 AY pitch grid / sync-buzz / glides / voice allocation, eZ80 and Z80N timing fixes, wrong listings fixed |
+| **v31** | 2026-12-03 | Re-verification against MinZ/mza/mze of Dec 2026: Ch.23 MinZ case study rewritten (LIR retired, VIR oracle-only, retracted claims removed), Appendix P production allocator, new Appendix Q (compiler-derived idioms + compiler fuzzing), Ch.22 VDP budget and ADL compilation, Ch.11 AY pitch grid / sync-buzz / glides / voice allocation, eZ80 and Z80N timing fixes, wrong listings fixed; reader corrections: Ch.8 multicolor history (engines since 2011), RCS before ZX0 (Ch.14), faster pixel-to-attribute routine (Ch.2), missing PDF/EPUB figures fixed in the build |
 | v30 | 2026-03-29 | Appendix K div8 v3, multi-accumulator, three-level validation; Ch.13 pRNG image/video sections |
 | v29 | 2026-03-28 | RMDA techniques, branchless library, Appendix P (register allocation) |
 | v20 | 2026-02-28 | Russian translation updated to v20 via Translation Memory tool (87% block reuse, 6 new appendices) |
@@ -213,6 +213,7 @@ The `tools/` directory contains Python utilities developed alongside the book:
 **Technical reviewers and contributors:**
 - **Ped7g** (Peter Helcmanovsky) -- sjasmplus maintainer. Signed multiply gap (Ch.4), fix-unsigned technique and Z80N implementation (Ch.4), self-modifying RLE depacker (Ch.14), Z80N T-state audit, shadow register warnings, extensive code review.
 - **Introspec** -- Illusion reverse-engineering (Hype, 2017), compression articles, Eager source discussion. Core narrative source.
+- **Einar Saukas** -- author of the BIFROST* and NIRVANA multicolor engines and of ZX0 and RCS. Corrected the multicolor history and attribution (Ch.8), suggested RCS before ZX0 for screens (Ch.14), supplied the faster pixel-to-attribute routine (Ch.2), reported figures missing from the PDF.
 - **Rombor** -- pixel row bug in Ch.2 screen layout illustration (first external bug report).
 - **Aki** -- relayed SinDiKat Slack feedback: AY chip history corrections (Investronica/8912), PSG terminology.
 - **mborik** -- AY playback frequency clarification, constant-T VGM player concept.

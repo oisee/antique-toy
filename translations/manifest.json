@@ -414,16 +414,21 @@
     }
   },
   "_stale_v31": {
-    "note": "EN sources changed in v31 (2026-12-03) whose translation exists and is now stale; 'also_stale_before_v31' = stale relative to the stamp but not touched by v31; 'missing' = no translation. Not retranslated.",
+    "note": "EN sources changed in v31 (2026-12-03) whose translation exists and is now stale; 'also_stale_before_v31' = stale relative to the stamp but not touched by v31; 'missing' = no translation. Not retranslated. Reader corrections of 3 Dec (ch02 routine, ch03, ch08 history, ch14 RCS, appendix C) added to stale_due_to_v31; acknowledgements.md (new EN front matter) has no translations.",
     "source_commit_base": "7313ecf",
     "es": {
       "stale_due_to_v31": [
+        "chapters/ch02-screen-as-puzzle",
+        "chapters/ch03-demoscene-toolbox",
         "chapters/ch04-maths",
+        "chapters/ch08-multicolor",
         "chapters/ch11-sound",
         "chapters/ch13-sizecoding",
+        "chapters/ch14-compression",
         "chapters/ch22-porting-agon",
         "chapters/ch23-ai-assisted",
         "appendices/appendix-a-z80-reference",
+        "appendices/appendix-c-compression",
         "appendices/appendix-d-dev-setup",
         "appendices/appendix-e-ez80-reference",
         "appendices/appendix-f-z80-variants",
@@ -432,7 +437,6 @@
       ],
       "also_stale_before_v31": [
         "chapters/ch01-thinking-in-cycles",
-        "chapters/ch02-screen-as-puzzle",
         "chapters/ch05-3d",
         "chapters/ch09-tunnels",
         "chapters/ch15-anatomy",
@@ -454,12 +458,17 @@
     },
     "ru": {
       "stale_due_to_v31": [
+        "chapters/ch02-screen-as-puzzle",
+        "chapters/ch03-demoscene-toolbox",
         "chapters/ch04-maths",
+        "chapters/ch08-multicolor",
         "chapters/ch11-sound",
         "chapters/ch13-sizecoding",
+        "chapters/ch14-compression",
         "chapters/ch22-porting-agon",
         "chapters/ch23-ai-assisted",
         "appendices/appendix-a-z80-reference",
+        "appendices/appendix-c-compression",
         "appendices/appendix-d-dev-setup",
         "appendices/appendix-e-ez80-reference",
         "appendices/appendix-f-z80-variants",
@@ -468,7 +477,6 @@
       ],
       "also_stale_before_v31": [
         "chapters/ch01-thinking-in-cycles",
-        "chapters/ch02-screen-as-puzzle",
         "chapters/ch05-3d",
         "chapters/ch09-tunnels",
         "chapters/ch15-anatomy",
@@ -490,12 +498,17 @@
     },
     "uk": {
       "stale_due_to_v31": [
+        "chapters/ch02-screen-as-puzzle",
+        "chapters/ch03-demoscene-toolbox",
         "chapters/ch04-maths",
+        "chapters/ch08-multicolor",
         "chapters/ch11-sound",
         "chapters/ch13-sizecoding",
+        "chapters/ch14-compression",
         "chapters/ch22-porting-agon",
         "chapters/ch23-ai-assisted",
         "appendices/appendix-a-z80-reference",
+        "appendices/appendix-c-compression",
         "appendices/appendix-d-dev-setup",
         "appendices/appendix-e-ez80-reference",
         "appendices/appendix-f-z80-variants",
@@ -504,7 +517,6 @@
       ],
       "also_stale_before_v31": [
         "chapters/ch01-thinking-in-cycles",
-        "chapters/ch02-screen-as-puzzle",
         "chapters/ch05-3d",
         "chapters/ch09-tunnels",
         "chapters/ch15-anatomy",

@@ -148,16 +148,16 @@ A book that bridges two worlds: the hard-won wisdom of ZX Spectrum demoscene cod
 > **Sources:** Introspec "Illusion analysis" (Hype 2017) — rotozoomer section; sq "Chunky effects on ZX Spectrum" (Hype 2022)
 
 ### Chapter 8: Multicolor — Breaking the Attribute Grid
-- **Source:** DenisGrachev's Old Tower and GLUF game engines
-- The LDPUSH technique: `ld de, 2-byte-data : push de` generates executable display code
-- Data written backwards due to stack pointer mechanics, 51 bytes per scanline
-- GLUF: 8×2 multicolor, 24×16 char area, double-buffered, ~70,000 cycles per frame
+- **History (corrected v31):** multicolor effects in games since 1984; game engines ZXodus (2011), BIFROST* (2012), NIRVANA (2013), NIRVANA+ (2015), BIFROST*2 (2016); Buzzsaw+ (2011); DenisGrachev's games on NIRVANA (2014), then Old Tower (2018) and GLUF (2019) with their own routines, Ringo-8 engine (2022). Sources: Spectrum Computing catalogue entries, engine source
+- The LD/PUSH ("ldpush") technique: `ld de, 2-byte-data : push de` generates executable display code; used for attributes by the engines since ZXodus, for pixels in GLUF
+- Data written backwards due to stack pointer mechanics, 51 bytes per scanline (GLUF)
+- GLUF: 8×2 multicolor, 24×16 char area, double-buffered; full-height multicolor ~43,000 of ~70,000 T per frame
 - Two-frame architecture: Frame 1 = attributes + tiles, Frame 2 = remaining tiles + sprites
 - **Ringo Render 64×48**: "11110000b" pattern, screen switching every 4 scanlines, half-character scroll
 - **Sidebar:** Black Crow #05 multicolor article with algorithm and example code (from ZXArt)
 - **Practical:** A multicolor game screen with moving sprites
 
-> **Sources:** DenisGrachev "Multicolor Will Be Conquered" (Hype 2019); DenisGrachev "Ringo Render 64×48" (Hype 2022); Black Crow #05 (ZXArt)
+> **Sources:** DenisGrachev "Multicolor Will Be Conquered" (Hype 2019); DenisGrachev "Ringo Render 64×48" (Hype 2022); Black Crow #05 (ZXArt); Spectrum Computing catalogue (Multicolour group and engine/game entries); ZXodus, BIFROST*, NIRVANA source and documentation
 
 ### Chapter 9: Attribute Tunnels and Chaos Zoomers
 - **Source demo:** Eager by Introspec/Life on Mars (2015)
@@ -234,6 +234,7 @@ A book that bridges two worlds: the hard-won wisdom of ZX Spectrum demoscene cod
   - ZX7: decent ratio, 69-byte decompressor
 - Key insight: "Compression acts as a method to increase effective memory bandwidth"
 - ZX0 on Z80 (~70 bytes decompressor)
+- RCS before ZX0 for Spectrum screens (v31): reorder bitmap bytes by character cell; measured 110--775 bytes saved per loading screen; 27-byte buffered decoder or 112-byte integrated RCS+ZX0 decompressor
 - RLE and delta-coding for tilemaps and sprite animations
 - **Break Space**: 122 frames compressed into 10KB — compression in practice
 - **Practical:** Build compression into your Makefile pipeline: PNG → converter → compress → embed → decompress at load
@@ -434,7 +435,7 @@ A book that bridges two worlds: the hard-won wisdom of ZX Spectrum demoscene cod
 | Dark/X-Trade: 3D graphics + midpoint method | ✅ Fetched | Spectrum Expert #02, ZXArt |
 | Dark/X-Trade: HiSoft C/Pascal review | ✅ Fetched | Spectrum Expert #02, ZXArt |
 | Dark/X-Trade: GS Sound System | ✅ Fetched | Spectrum Expert #01, ZXArt |
-| DenisGrachev: Multicolor / LDPUSH technique | ✅ Fetched | Hype 2019 |
+| DenisGrachev: Multicolor in Old Tower / GLUF (LD/PUSH) | ✅ Fetched | Hype 2019 |
 | DenisGrachev: Ringo Render 64×48 | ✅ Fetched | Hype 2022 |
 | DenisGrachev: Tiles and RET-chaining | ✅ Fetched | Hype 2025 |
 | sq: Chunky pixel optimisation | ✅ Fetched | Hype 2022 |

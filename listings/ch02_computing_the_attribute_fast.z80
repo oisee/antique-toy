@@ -1,0 +1,11 @@
+; Convert pixel address in HL to attribute address in HL (faster)
+; Input:  HL = pixel address ($4000-$57FF)
+; Output: HL = corresponding attribute address ($5800-$5AFF)
+;
+    ld   a, h          ; 4T   010TTSSS
+    or   $87           ; 7T   110TT111  (CY = 0)
+    rra                ; 4T   0110TT11  (CY = 1)
+    rra                ; 4T   10110TT1  (CY = 1)
+    srl  a             ; 8T   010110TT  = $58+TT
+    ld   h, a          ; 4T
+    ; L unchanged       --- Total: 31T, 8 bytes

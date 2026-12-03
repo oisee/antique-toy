@@ -15,11 +15,11 @@ The ULA reads attribute bytes as it draws the screen, one scanline at a time. It
 
 The trick is obvious once you see it: if you change the attribute byte between reads, the ULA will apply a different colour to different pixel rows within the same cell. Instead of two colours for all eight rows, you get two colours per *group of rows*. The 8x8 grid does not break because the hardware was redesigned. It breaks because you rewrote the data faster than the hardware could consume it.
 
-This is multicolor. It has been known since at least the early 2000s, when the Russian ZX magazine Black Crow published an algorithm and example code in its fifth issue. But for years, multicolor remained a curiosity --- impressive in demos, impractical in games, because the CPU spent so many T-states changing attributes that nothing was left for game logic.
+This is multicolor. It is almost as old as the commercial Spectrum games scene: the Spectrum Computing catalogue's "Multicolour (Rainbow Graphics)" group starts with a game from 1984 and lists 105 titles, 43 of them dated before 2000 --- Uridium (1986) and Action Force II (1988) among them. For most of that time it was a demo effect, or an effect confined to part of a game, because the CPU spent so many T-states changing attributes that little was left for game logic.
 
 ![Normal 8x8 attributes vs multicolour 8x2 beam-racing — the right panel shows how rewriting attributes between scanlines multiplies colour resolution](../../build/screenshots/proto_ch08_multicolor.png)
 
-Then DenisGrachev figured out how to make games with it.
+That changed in the 2010s, when coders started packaging multicolor as reusable game engines. The section "A Short History of Multicolor in Games" below gives the dates and the engines; most of this chapter then looks at the techniques those engines share and at one particularly well documented example, the renderers DenisGrachev wrote for his games Old Tower and GLUF.
 
 ---
 
@@ -35,17 +35,44 @@ The "traditional" multicolor approach exploits this directly. After a HALT (whic
 
 The limitation is brutal: counting T-states precisely, changing 32 bytes between scanlines, then waiting for the next opportunity. The CPU spends almost all its time on this bookkeeping. In a typical traditional multicolor engine, you can change attributes every 2 or 4 scanlines, giving 8x2 or 8x4 colour resolution. But the cycle budget consumed by the attribute-changing code itself leaves almost nothing for game logic, sprite rendering, or sound.
 
-This is why multicolor stayed in demos. Demos can afford to spend 100% of the CPU on visual effects. Games cannot.
+This is why, for its first quarter-century, multicolor mostly stayed in demos and in small parts of game screens. Demos can afford to spend 100% of the CPU on visual effects. Games cannot.
 
 ---
 
-## The LDPUSH Insight
+## A Short History of Multicolor in Games
 
-In January 2019, DenisGrachev published an article on Hype titled "Multicolor Will Be Conquered" (Mul'tikolor budet pobezhdon). The title was a statement of intent. He had been developing Old Tower, a game for the ZX Spectrum with 8x2 multicolor --- attributes changing every two pixel rows --- and he wanted to explain how he had solved the cycle budget problem that made multicolor impractical in games.
+Release dates, authors and multicolor dimensions below are taken from the Spectrum Computing catalogue entries (links under Sources); the technical remarks come from the engines' published source code and documentation. "18x18" means 18 character columns by 18 character rows of multicolor area.
 
-The key insight is one of those ideas that seems inevitable in hindsight: the code that outputs pixel data *is* the display buffer.
+| Year | Title | Author | Multicolor | Notes |
+|------|-------|--------|-----------|-------|
+| 1984--1990s | Pi-In'Ere (1984), Uridium (1986), Action Force II (1988), and others | various | effects | Commercial games with multicolor areas or effects; 43 catalogued titles before 2000 |
+| 2011 (Oct) | Buzzsaw+ (Foxton Locks Mix) | Jason J. Railton | in-game | A modern game built around a "multi-colour rainbow generator" (its read-me) |
+| 2011 | ZXodus Engine | Andrew S. Owen | 8x1, 18x18 | The earliest game engine in the catalogue's multicolour group; used by Bozxle (Polomint, 2011) |
+| 2012 | BIFROST* ENGINE | Einar Saukas (catalogue also credits Dave Hughes) | 8x1, 18x18 | Inspired by and compatible with ZXodus; animated tiles, more CPU left for the game; four catalogued games |
+| 2013 | NIRVANA ENGINE | Einar Saukas | 8x2, 30x22 | Nearly full-screen 8x2; ten catalogued programs, the first four from 2014 |
+| 2015 | NIRVANA+ ENGINE | Einar Saukas | 8x2, 32x23 | Full width; 14 catalogued programs as of December 2026, among them Snake Escape (2016) |
+| 2016 | BIFROST*2 ENGINE | Einar Saukas | 8x1, 20x22 | |
+| 2018 (Nov) | Old Tower | DenisGrachev (RetroSouls) | own routine | Multicolor zone 12 characters wide (his 2019 article) |
+| 2019 (Jan) | GLUF | DenisGrachev (RetroSouls) | own routine, 8x2 | 24x16-character game area, 128K |
+| 2022 (Dec) | Ringo-8 | DenisGrachev | 64x48 "pixels" | Engine with a colour per 4x4 block; used by the game Ringo (2022) |
 
-Traditional multicolor separates code and data. You have a buffer of attribute bytes somewhere in memory, and rendering code that copies them to the screen at the right moment. DenisGrachev's technique fuses the two. The "buffer" is a sequence of Z80 instructions --- specifically, `LD DE,nn` followed by `PUSH DE` --- and executing those instructions writes the display data directly to screen memory via the stack pointer.
+The first four NIRVANA games, all from 2014, were DreamWalker: Alter Ego 2 and MultiDude by DenisGrachev's group RetroSouls, and El Stompo and Sun Bucket by Dave Hughes (Stonechat Productions). RetroSouls used NIRVANA again for Yazzie (December 2019). For Old Tower and GLUF, DenisGrachev wrote a dedicated multicolor routine for each game rather than an engine; the one engine he has released is Ringo-8.
+
+So multicolor was practical for games well before 2019: by the end of 2018 there were three engine families (ZXodus, BIFROST*, NIRVANA) and more than a dozen released games built on them.
+
+> **Credit:** This history was corrected in v31 following a note from Einar Saukas, author of the BIFROST* and NIRVANA engines. Earlier versions of this chapter dated multicolor to the early 2000s and presented DenisGrachev's 2019 article as the origin of the code-and-data technique below. Dates and dimensions are taken from the catalogue entries listed under Sources.
+
+---
+
+## Data Inside the Code: LD/PUSH
+
+In January 2019, DenisGrachev published an article on Hype titled "Multicolor Will Be Conquered" (Mul'tikolor budet pobezhdon), about the renderers of his games Old Tower (released November 2018) and GLUF (released January 2019). He does not present the output method as new: he calls it the fastest way to output a buffer, "colloquially known as ldpush", and the article starts from his own 2016 review of the multicolor engines that already existed. It is still one of the clearest descriptions of how a game uses the method, so we will follow it here.
+
+The idea is one of those that seems inevitable in hindsight: the code that outputs the data *is* the buffer.
+
+A straightforward renderer separates code and data. You have a buffer of bytes somewhere in memory, and rendering code that copies them to the screen at the right moment. The LD/PUSH method fuses the two. The "buffer" is a sequence of Z80 instructions --- `LD DE,nn` followed by `PUSH DE` --- and executing those instructions writes the data directly to screen memory via the stack pointer.
+
+The multicolor engines were doing this years before 2019. The published source of the ZXodus Engine (2011) builds its attribute rewrites from unrolled `LD rr,nn` / `PUSH rr` blocks, one per pixel row, and its tile routine writes the tile colours straight into the immediate operands; BIFROST* (2012) and NIRVANA (2013) use the same structure for their 8x1 and 8x2 attribute output. DenisGrachev's GLUF applies the method to the *pixel* data of the playfield as well.
 
 Here is how it works.
 
@@ -69,9 +96,9 @@ This means you build your LDPUSH sequence in reverse display order. The first `L
 
 ### How much fits in a scanline?
 
-DenisGrachev does not fill all 32 bytes. The GLUF engine (which powers Old Tower and other games) uses a 24-character-wide game area, padded with a border on each side. That is 24 bytes per scanline in the game area.
+GLUF does not fill all 32 bytes. Its game area is 24 characters wide, padded with a border on each side. That is 24 bytes per scanline in the game area. (Old Tower, the earlier game, has a multicolor zone only 12 characters wide.)
 
-At 4 bytes of code per 2 bytes of output, you need 48 bytes of code to fill 24 bytes of screen. But there is an additional byte for the initial `LD SP,nn` setup and for the attribute change between scanline groups. DenisGrachev reports 51 bytes per scanline of generated code.
+At 4 bytes of code per 2 bytes of output, you need 48 bytes of code to fill 24 bytes of screen, plus the `LD SP,nn` that points the stack at the scanline. DenisGrachev's article gives 51 bytes of code per screen line.
 
 The beauty of this approach: there is no separate rendering pass. The instructions that populate the screen ARE the executable code. When you need to update a tile or sprite, you patch the immediate operands of the LD instructions. When the display code runs, it outputs the patched data. Code is data. Data is code.
 
@@ -81,13 +108,13 @@ During execution, SP is pointed at the right edge of the current scanline in scr
 
 The fundamental constraint: interrupts must be disabled while SP is hijacked. If an interrupt fired, the CPU would push the return address into screen memory, corrupting the display. This means the multicolor rendering code runs with `DI` and re-enables interrupts with `EI` only after SP is restored to the real stack. The entire rendering pass --- all 192 visible scanlines --- happens in one uninterruptible block.
 
-> **Multicolor and contention (48K/128K Spectrum).** The LDPUSH technique writes directly to screen memory via SP, so every PUSH hits contended addresses ($4000--$5AFF). On a standard 48K or 128K Spectrum, the ULA inserts wait states during the active display period, adding ~1 T per PUSH. More critically, cycle-exact beam racing --- aligning attribute changes to specific scanlines --- becomes unreliable because contention delays shift the timing by variable amounts depending on the ULA's pixel clock phase. DenisGrachev's GLUF engine was developed and tested on Pentagon, where contention does not exist. **On non-Pentagon machines**, the Ringo dual-screen approach (switching pages via port $7FFD between scanline groups) is more robust: it does not require cycle-exact timing because the page switch takes effect at the next scanline boundary regardless of when the OUT instruction executes. Treat LDPUSH multicolor as a Pentagon-targeted technique unless you can verify timing on your target hardware. See Chapter 15.2 for the contention model.
+> **Multicolor and contention (48K/128K Spectrum).** The LDPUSH technique writes directly to screen memory via SP, so every PUSH hits contended addresses ($4000--$5AFF). On a standard 48K or 128K Spectrum, the ULA inserts wait states during the active display period, adding ~1 T per PUSH. More critically, cycle-exact beam racing --- aligning attribute changes to specific scanlines --- has to account for contention delays, which shift the timing depending on the ULA's pixel clock phase, and for the different frame lengths of the 48K, 128K and Pentagon. It can be done: NIRVANA targets the 48K and 128K, and its start-up code reads a ROM byte to tell the two apart and patches its delay loop accordingly; NIRVANA+ ships a separate Pentagon build. The cycle counts in this chapter assume Pentagon timing; verify on each model you target. See Chapter 15.2 for the contention model.
 
 ---
 
-## The GLUF Engine: Multicolor in a Real Game
+## GLUF: Multicolor in a Real Game
 
-Old Tower was a proof of concept. GLUF (DenisGrachev's game framework) was the production engine. Here are the numbers:
+Old Tower (2018) and GLUF (2019) are two separate, complete games by DenisGrachev, each with its own multicolor routine; GLUF's renderer grew out of Old Tower's, switching to 8x2 attributes to make the multicolor area wider. Neither is an engine or framework released for others to use. Here are GLUF's numbers, from his article:
 
 | Parameter | Value |
 |-----------|-------|
@@ -97,7 +124,7 @@ Old Tower was a proof of concept. GLUF (DenisGrachev's game framework) was the p
 | Sprite size | 16x16 pixels |
 | Tile size | 16x16 pixels |
 | Sound | 25 Hz (every other frame) |
-| Cycles per frame | ~70,000 (nearly the entire Pentagon budget) |
+| Frame budget | ~70,000 T; a full-height multicolor area takes ~43,000, leaving ~27,000 |
 
 The 8x2 resolution means the engine changes attributes four times per character row instead of once. Each character row is 8 scanlines tall; changing attributes every 2 scanlines gives four distinct colour bands within a single character cell. A character that would normally be limited to ink-on-paper suddenly has up to eight colours (two per band, four bands). In practice, the effect is striking --- sprites and tiles display far more colour detail than the Spectrum's architecture was designed to allow.
 
@@ -109,7 +136,7 @@ The cost is memory. Each set of display code covers the 24x16 character game are
 
 ### The two-frame architecture
 
-Here is where the engineering gets brutal. GLUF does not render a complete frame every 1/50th of a second. It uses a two-frame architecture:
+Here is where the engineering gets brutal. Of the ~27,000 T-states the multicolor leaves free, GLUF has to fit pixel scrolling, redrawing changed tiles, the hero and all game logic --- which does not fit. So GLUF does not render a complete frame every 1/50th of a second; it splits the work over two frames. In outline:
 
 **Frame 1:** Change attributes for the multicolor effect, then render as many tiles as possible into the display code buffer. The attribute changes are the time-critical part --- they must happen at precisely the right moment relative to the raster beam.
 
@@ -117,7 +144,7 @@ Here is where the engineering gets brutal. GLUF does not render a complete frame
 
 The split is necessary because the workload simply does not fit in one frame. Rendering tiles into the LDPUSH buffer means patching operand bytes inside the display code --- for each tile pixel, you calculate which LD instruction it affects and write the new value into the right byte offset. This is not a simple block copy. The interleaved structure of the display code (opcode-data-data-opcode-data-data...) means tile rendering involves scattered writes, not sequential ones.
 
-The total rendering budget is approximately 70,000 T-states per frame --- nearly the entire Pentagon budget of 71,680. What remains is barely enough for game logic, input handling, and the periodic sound update.
+The multicolor display alone takes about 43,000 of the roughly 70,000 T-states in a frame (DenisGrachev's figures). Spreading everything else over two frames doubles the time available for it.
 
 Sound runs at 25 Hz instead of 50 Hz. Every other frame, the engine skips the sound update entirely to reclaim those T-states for rendering. The player does not notice the halved update rate for simple sound effects. For music, the 25 Hz rate means each note lasts twice as many frames, which requires the music engine to be written specifically for this constraint.
 
@@ -125,7 +152,7 @@ Sound runs at 25 Hz instead of 50 Hz. Every other frame, the engine skips the so
 
 The player does not see any of this. They see a side-scrolling game with more colour than a Spectrum should have. Sprites move over scenery without the usual attribute clash. Tiles display shading, texture, and multi-coloured detail that would be impossible with standard 8x8 attributes. The game feels like it belongs on a more capable platform.
 
-This is the point DenisGrachev's work makes forcefully: multicolor is not a demo trick. It is a game engine technique. The engineering is extreme --- double buffers, two-frame rendering, 25 Hz sound --- but the result is a playable game with visuals that genuinely break the Spectrum's perceived limits.
+The engines of the 2010s had already shown that multicolor games were possible; GLUF shows what a routine written for one game can buy when every trade-off is made for that game. The engineering is extreme --- double buffers, two-frame rendering, 25 Hz sound --- but the result is a playable game with visuals that genuinely break the Spectrum's perceived limits.
 
 ![Multicolour effect — 8x2 attribute resolution gives each character cell up to eight colours instead of two](../../build/screenshots/ch08_multicolor.png)
 
@@ -133,7 +160,7 @@ This is the point DenisGrachev's work makes forcefully: multicolor is not a demo
 
 ## Ringo: A Different Kind of Multicolor
 
-In December 2022, DenisGrachev published a second article on Hype: "Ringo Render 64x48." Where GLUF extended the attribute grid to 8x2, Ringo threw it away entirely and built something closer to a chunky-pixel framebuffer with per-pixel colour.
+In December 2022, DenisGrachev published a second article on Hype: "Ringo Render 64x48." The renderer was released the same month as the engine Ringo-8 and used in his game Ringo. Where GLUF extended the attribute grid to 8x2, Ringo threw it away entirely and built something closer to a chunky-pixel framebuffer with per-pixel colour.
 
 The approach is conceptually simple and technically devious.
 
@@ -193,7 +220,7 @@ For sub-"pixel" scrolling --- smooth movement within a 4-pixel-wide column --- D
 
 ## Traditional Multicolor: The Interrupt-Driven Approach
 
-Before we move to the practical, it is worth understanding the "classic" approach that GLUF and Ringo displaced. Traditional multicolor is conceptually the simplest: change attributes at precisely the right moment, and the ULA will display different colours on different scanlines.
+Before we move to the practical, it is worth understanding the "classic" approach that the engines improved on. Traditional multicolor is conceptually the simplest: change attributes at precisely the right moment, and the ULA will display different colours on different scanlines.
 
 The technique works like this:
 
@@ -238,21 +265,21 @@ sequenceDiagram
     Note over ULA: Display with third colour band
 ```
 
-> **The race:** At 224 T-states per scanline, writing 32 bytes via `LD (HL),A : INC L` costs 352T — more than one scanline. This is why 8×2 resolution (change every 2 scanlines) is the practical limit with CPU-based attribute rewriting, and why LDPUSH merges pixel and attribute output to avoid a separate attribute pass.
+> **The race:** At 224 T-states per scanline, writing 32 bytes via `LD (HL),A : INC L` costs 352T — more than one scanline. This is why engines narrow the multicolor area (18, 20 or 30 columns) or drop to 8×2, and why they write attributes with LD/PUSH, where the data costs no separate fetch.
 
-The practical result: traditional multicolor consumes 80--90% of the CPU on attribute management. In a demo, where the multicolor *is* the effect, this is acceptable. In a game, it is lethal. No T-states remain for game logic, collision detection, or sound.
+The practical result: multicolor consumes most of the CPU on attribute management. In a demo, where the multicolor *is* the effect, this is acceptable. In a game, every T-state spent on it is missing from game logic, collision detection, or sound.
 
-DenisGrachev's LDPUSH technique solves this by merging the attribute output with the pixel output. The same code that writes pixel data also writes attributes, and both are embedded in executable instructions. There is no separate "attribute management" phase eating the budget. The rendering pass handles everything.
+The engines attack the cost from several sides. Writing attributes with LD/PUSH puts the colours in the instructions, so there is no separate load from a buffer. Keeping the code unrolled and positioned by construction removes the counting loops. Narrowing the multicolor area and choosing 8x2 over 8x1 cuts the number of bytes rewritten per frame. And the work that is not tied to the beam --- drawing tiles, which here means patching operands --- is done while the beam is in the border. Even so, NIRVANA's documentation puts the CPU left to the game at about 14,300 T-states per frame with all 22 multicolor rows: the game runs 4.8 times slower than it would without multicolor.
 
 ---
 
 ## Sidebar: Black Crow #05 --- Early Multicolor
 
-The technique of changing attributes between scanlines was documented as early as 2001 in Black Crow #05, a Russian ZX Spectrum scene magazine distributed on TRD disk images. The article presented the basic algorithm --- synchronise with the raster, count T-states, change attributes --- along with working example code.
+The technique of changing attributes between scanlines was explained in 2001 in Black Crow #05, a Russian ZX Spectrum scene magazine distributed on TRD disk images. The article presented the basic algorithm --- synchronise with the raster, count T-states, change attributes --- along with working example code.
 
-Black Crow is significant as a historical marker. By 2001, the ZX Spectrum demoscene had evolved well past the platform's commercial lifespan, and coders were systematically cataloguing tricks that pushed the hardware beyond its design specifications. Multicolor was one of many techniques shared through the scene magazine ecosystem: Spectrum Expert, ZX Format, Born Dead, Black Crow, and later the online platform Hype.
+Black Crow did not introduce the effect --- commercial games had used it since the mid-1980s --- but it is a good marker of how the knowledge travelled. By 2001, the ZX Spectrum demoscene had evolved well past the platform's commercial lifespan, and coders were systematically cataloguing tricks that pushed the hardware beyond its design specifications. Multicolor was one of many techniques shared through the scene magazine ecosystem: Spectrum Expert, ZX Format, Born Dead, Black Crow, and later the online platform Hype.
 
-DenisGrachev's contribution, nearly two decades later, was not inventing multicolor but solving its practical problems for game development. The magazine articles documented what was possible. DenisGrachev showed what was *usable*.
+A decade later the step from documented trick to reusable tool was taken by the engines in the history table above.
 
 ---
 
@@ -395,21 +422,24 @@ This skeleton captures the essential rhythm: two frames per logical game frame, 
 
 ---
 
-## What DenisGrachev's Work Means
+## Who Did What
 
-DenisGrachev's achievement was not inventing multicolor --- the technique was known. It was solving the engineering problem of fitting multicolor rendering, tile engines, sprite overlay, double buffering, sound, and game logic into the same frame budget. The two-frame architecture, the merged code-as-data display buffer, and the 25 Hz sound compromise are game engine decisions, not demo tricks. Ringo pushed further by trading colour resolution (64x48 vs GLUF's 192x128 pixel grid) for a cheaper rendering path via dual-screen switching.
+Multicolor itself is a 1980s effect. Turning it into something a game could be built on took a series of engines: ZXodus (Andrew S. Owen, 2011) showed an 18-column 8x1 playfield with tiles as a reusable package; BIFROST* (Einar Saukas, 2012) kept the format and left more of the CPU to the game; NIRVANA (2013) and NIRVANA+ (2015) widened the area to 30 and then 32 columns by switching to 8x2; BIFROST*2 (2016) reached 20 columns at 8x1. All of them generate their attribute output as LD/PUSH code with the colours in the operands, and the catalogue lists around thirty programs written with ZXodus, BIFROST* and the two NIRVANA engines.
+
+DenisGrachev's games span both approaches: two of the first NIRVANA games, then dedicated routines for Old Tower and GLUF, then Ringo-8. What GLUF adds is a worked example of fitting multicolor rendering, a scrolling tile playfield, sprites, double buffering, sound and game logic into one game's budget --- the two-frame split, the code-as-data playfield and the 25 Hz sound compromise are decisions made for that game. Ringo went a different way, trading colour resolution (64x48 vs GLUF's 192x128 pixel grid) for a cheaper rendering path via dual-screen switching.
 
 ---
 
 ## Summary
 
 - **Attribute clash** (two colours per 8x8 cell) is the Spectrum's defining visual constraint. The ULA reads attributes per scanline, not per frame --- if you change them between reads, you get more colours per cell.
-- The **LDPUSH technique** fuses display data with executable code: `LD DE,nn : PUSH DE` sequences write pixel data to screen memory when executed, and the immediate operands serve as the display buffer. Patching the operands changes what gets drawn.
-- **GLUF** achieves 8x2 multicolor in a 24x16 character game area with double-buffered display code, 16x16 sprites and tiles, and a two-frame architecture that splits rendering across 2/50ths of a second.
-- **Ringo** uses the `11110000b` pixel pattern with dual-screen switching every 4 scanlines to achieve a 64x48 grid with per-pixel colour --- a fundamentally different trade-off that favours colour independence over spatial resolution.
-- **Traditional multicolor** (interrupt-driven attribute changes) is conceptually simpler but consumes 80--90% of the CPU, making it impractical for games.
-- The **Black Crow #05** magazine documented multicolor as early as 2001. DenisGrachev's contribution was making it practical for game development.
-- DenisGrachev's work demonstrates that demoscene techniques are engineering tools, not just demo tricks. The distinction between "possible in a demo" and "usable in a game" is the engineering challenge.
+- Multicolor appears in Spectrum games from 1984 on; the catalogue lists over a hundred titles with some multicolor effect, about 40% of them from before 2000.
+- The **game engines** came in the 2010s: ZXodus (2011, 8x1), BIFROST* (2012, 8x1), NIRVANA (2013, 8x2, 30 columns), NIRVANA+ (2015, 32 columns), BIFROST*2 (2016, 8x1, 20 columns). The first NIRVANA games appeared in 2014.
+- The **LD/PUSH method** fuses data with executable code: `LD rr,nn : PUSH rr` sequences write to screen memory when executed, and the immediate operands serve as the buffer. Patching the operands changes what gets drawn. The engines above use it for their attribute output; GLUF also uses it for pixels.
+- **GLUF** (DenisGrachev, 2019) has its own 8x2 routine for a 24x16 character game area with double-buffered display code, 16x16 sprites and tiles, and a two-frame architecture that splits the work across 2/50ths of a second. Old Tower (2018) is a separate game with its own, narrower routine.
+- **Ringo** uses the `11110000b` pixel pattern with dual-screen switching every 4 scanlines to achieve a 64x48 grid with per-pixel colour --- a fundamentally different trade-off that favours colour independence over spatial resolution. DenisGrachev released it as the Ringo-8 engine.
+- **Traditional multicolor** (counted attribute changes after HALT) is conceptually simpler but leaves very little CPU for anything else.
+- The distinction between "possible in a demo" and "usable in a game" is an engineering problem, and the engines show it can be solved for a whole genre, not just one game.
 
 ---
 
@@ -423,8 +453,8 @@ DenisGrachev's achievement was not inventing multicolor --- the technique was kn
 
 4. **Move a sprite.** Implement save/restore background patching: before drawing the sprite, save the operand bytes it will overwrite. After displaying the frame, restore the saved bytes. Move the sprite one character per frame and verify it moves cleanly without leaving trails.
 
-5. **Measure the budget.** Use the border-colour timing harness from Chapter 1 to measure how much of the frame your display code consumes. On Pentagon, the red stripe should nearly fill the border --- GLUF uses ~70,000 of the available 71,680 T-states. See how much room remains for game logic.
+5. **Measure the budget.** Use the border-colour timing harness from Chapter 1 to measure how much of the frame your display code consumes. In DenisGrachev's figures, a full-height multicolor area takes about 43,000 of the roughly 70,000 T-states in a frame; NIRVANA's documentation gives about 14,300 T-states per frame left to the game. See how much room remains for game logic in yours.
 
 ---
 
-> **Sources:** DenisGrachev, "Multicolor Will Be Conquered" (Hype, 2019); DenisGrachev, "Ringo Render 64x48" (Hype, 2022); Black Crow #05 (ZXArt, 2001). Game engines: Old Tower, GLUF, Ringo by DenisGrachev.
+> **Sources:** DenisGrachev, "Multicolor Will Be Conquered" (Hype, 2019, hype.retroscene.org/blog/dev/768.html); DenisGrachev, "Ringo Render 64x48" (Hype, 2022); Black Crow #05 (ZXArt, 2001). Spectrum Computing catalogue: "Multicolour (Rainbow Graphics)" group (spectrumcomputing.co.uk/list?group_id=1019, 105 titles on 3 December 2026); entries for Buzzsaw+ (Foxton Locks Mix) (/entry/27057), ZXodus Engine (/entry/26639), Bozxle (/entry/27065), BIFROST* ENGINE (/entry/27405), BIFROST*2 ENGINE (/entry/30003), NIRVANA ENGINE (/entry/30001), NIRVANA+ ENGINE (/entry/30002), Old Tower (/entry/34458), GLUF (/entry/34649), Ringo-8 (/entry/39007), Ringo (/entry/38916), and the NIRVANA games' entries. Engine source code and documentation as published on those entries (ZXodus `zxodus.asm`, BIFROST* `BIFROST_H.asm`, NIRVANA `nirvana.asm` and `NIRVANAENGINE.txt`). Buzzsaw+ read-me.

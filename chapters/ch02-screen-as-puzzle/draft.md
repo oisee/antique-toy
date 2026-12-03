@@ -596,9 +596,52 @@ If HL points to a byte in the pixel area, the corresponding attribute address ca
     ; L unchanged       --- Total: 34T
 ```
 
-This works because L already contains `LLL CCCCC` -- the character row within the third (0--7) combined with the column (0--31) -- and that is exactly the low byte of the attribute address. The high byte just needs the third number added to `$58`. Elegant.
+This works because L already contains `LLL CCCCC` -- the character row within the third (0--7) combined with the column (0--31) -- and that is exactly the low byte of the attribute address. The high byte just needs the third number added to `$58`. That version is 9 bytes and 34 T-states, and it shows the structure plainly: rotate TT down, mask, add the base.
 
-**Special case: when H has scanline bits = 111.** If you are iterating through a character cell top-to-bottom and have just processed the last scanline (scanline 7), the low 3 bits of H are `111`. In this case there is a faster 4-instruction conversion, contributed by Art-top:
+It can be done in 31 T-states and 8 bytes. Instead of masking the unwanted bits away and then adding `$58`, force them to known values and let the shifts build `$58` for you:
+
+```z80 id:ch02_computing_the_attribute_fast
+; Convert pixel address in HL to attribute address in HL (faster)
+; Input:  HL = pixel address ($4000-$57FF)
+; Output: HL = corresponding attribute address ($5800-$5AFF)
+;
+    ld   a, h          ; 4T   010TTSSS
+    or   $87           ; 7T   110TT111  (CY = 0)
+    rra                ; 4T   0110TT11  (CY = 1)
+    rra                ; 4T   10110TT1  (CY = 1)
+    srl  a             ; 8T   010110TT  = $58+TT
+    ld   h, a          ; 4T
+    ; L unchanged       --- Total: 31T, 8 bytes
+```
+
+`OR $87` sets bit 7 and the three scanline bits, so whatever SSS was, A is now `110TT111`, and OR has cleared the carry. The two `RRA`s rotate through the carry: the first brings in the 0, the second brings in the 1 that fell out of bit 0. `SRL` then shifts a 0 into the top, and the bits that end up above TT are exactly `01011` --- the high part of `$58`. We checked it against the straightforward version for every pixel address from `$4000` to `$57FF`: identical results.
+
+> **Credit:** This routine replaced the 34T version as the recommended one in v31, following a note from Einar Saukas, whose routine it is. It was posted, with the comparison to this book's version, by ParadigmShifter on the Spectrum Computing forum: spectrumcomputing.co.uk/forums/viewtopic.php?p=204669#p204669. The two 27T special cases below were posted in the same thread by J. Pirés.
+
+**Special cases: when the scanline bits are known.** If you are iterating through a character cell, you know SSS at the start (`000`) and at the end (`111`) of the cell, and then you do not need the masking trick at all. Three `RRCA`s bring TT to the bottom and the known scanline bits to the top; one logical operation turns that into `$58`:
+
+```z80 id:ch02_computing_the_attribute_sss
+; Pixel-to-attribute when the scanline bits of H are known
+; Last scanline of a cell: H = 010TT111
+    ld   a, h          ; 4T   010TT111
+    rrca               ; 4T
+    rrca               ; 4T
+    rrca               ; 4T   111010TT
+    xor  $B0           ; 7T   010110TT = $58+TT
+    ld   h, a          ; 4T   --- 27T, 7 bytes
+
+; First scanline of a cell: H = 010TT000
+    ld   a, h          ; 4T   010TT000
+    rrca               ; 4T
+    rrca               ; 4T
+    rrca               ; 4T   000010TT
+    or   $58           ; 7T   010110TT
+    ld   h, a          ; 4T   --- 27T, 7 bytes
+```
+
+With any other scanline these two return the wrong address; use the 31T routine for unaligned positions. Both were checked on all 768 addresses of their kind.
+
+All the versions so far pass through A. If A holds something you still need, Art-top's version for the last scanline works on H alone:
 
 ```z80 id:ch02_computing_the_attribute_2
 ; Pixel-to-attribute when H low bits are %111
@@ -613,7 +656,17 @@ This works because L already contains `LLL CCCCC` -- the character row within th
     ; L unchanged.     --- Total: 32T, 4 instructions
 ```
 
-This is 2 T-states faster than the general method and avoids the `AND / OR` sequence. The trade-off is that it only works when the scanline bits are `111` -- but that is exactly the situation after a top-to-bottom character cell render loop, which is one of the most common use cases.
+At 32T and 8 bytes it is slower than the A-based versions, but it leaves A untouched, which is cheaper than saving and restoring A around them (`PUSH AF`/`POP AF` alone costs 21T). Like the 27T version, it only works when the scanline bits are `111` -- which is exactly the situation after a top-to-bottom character cell render loop.
+
+| Routine | Works for | Bytes | T-states | Uses A |
+|---------|-----------|------:|---------:|--------|
+| `RRCA`×3 / `AND 3` / `OR $58` | any pixel address | 9 | 34 | yes |
+| `OR $87` / `RRA` / `RRA` / `SRL A` | any pixel address | 8 | 31 | yes |
+| `RRCA`×3 / `XOR $B0` | scanline 7 only | 7 | 27 | yes |
+| `RRCA`×3 / `OR $58` | scanline 0 only | 7 | 27 | yes |
+| `SRL H` / `RRC H` / `SRL H` / `SET 4,H` | scanline 7 only | 8 | 32 | no |
+
+All five were assembled with sjasmplus, timed with `mze --cycles` and checked against independently computed addresses for every valid input.
 
 ---
 
@@ -675,6 +728,6 @@ Every technique in the rest of this book is shaped by the screen layout describe
 
 ---
 
-> **Sources:** Introspec "Eshchyo raz pro DOWN_HL" (Hype, 2020); Introspec "GO WEST Part 1" (Hype, 2015) for contended memory effects at screen addresses; Introspec "Making of Eager" (Hype, 2015) for attribute-based effect design; the Spectrum's ULA documentation for memory layout rationale; Art-top (personal communication, 2026) for the optimised UP_HL and fast pixel-to-attribute conversion.
+> **Sources:** Introspec "Eshchyo raz pro DOWN_HL" (Hype, 2020); Introspec "GO WEST Part 1" (Hype, 2015) for contended memory effects at screen addresses; Introspec "Making of Eager" (Hype, 2015) for attribute-based effect design; the Spectrum's ULA documentation for memory layout rationale; Art-top (personal communication, 2026) for the optimised UP_HL and the A-preserving pixel-to-attribute conversion; Einar Saukas for the 31T pixel-to-attribute routine and J. Pirés for the 27T known-scanline variants (Spectrum Computing forum thread "Coding the Impossible", October 2026).
 
 *Next: Chapter 3 -- The Demoscener's Toolbox. Unrolled loops, self-modifying code, the stack as a data pipe, and the techniques that let you do the impossible within the budget.*

@@ -36,6 +36,24 @@ Legend: **T** still true (how verified) · **O** outdated → fixed (source) · 
 | 23 | 23.5c mir2gpu "1,284 LOC, 256/256 on 3 vendors", "pipeline that produced the 501 sequences", SQL-on-ZX with Z3 registers, PFCCO "post-function call continuation", `puts()`→RET, `swap()`→0 | **O/U**: GPU emit exists (`mz --emit cuda/opencl/vulkan/metal`, `--gpu-run`); provenance of Appendix K tables not confirmable; SQL demo relied on retired Z3 backend; PFCCO = per-function calling-convention optimisation; examples removed |
 | 23 | 18-month timeline, AI-helped/human split | **T** (kept); added the 2026 correctness campaign and benchmark (report 141) |
 
+## Reader corrections (3 December 2026)
+
+Checked against the Spectrum Computing catalogue entries (fetched 3 Dec 2026), the engines' published source and documentation (ZXodus `zxodus.asm`, BIFROST* `BIFROST_H.asm`, NIRVANA `nirvana.asm` / `NIRVANAENGINE.txt`), DenisGrachev's Hype article 768 (2019), the RCS and ZX0 repositories (built from source), and the Spectrum Computing forum post p=204669.
+
+| Where | Statement | Verdict |
+|---|---|---|
+| 08 | Multicolor "known since at least the early 2000s" (Black Crow #05) | **W**: in games since 1984; catalogue group 1019 lists 105 titles, 43 before 2000 |
+| 08 | Multicolor impractical in games until DenisGrachev (2019) | **W**: ZXodus 2011, BIFROST* 2012, NIRVANA 2013, NIRVANA+ 2015, BIFROST*2 2016; first NIRVANA games 2014 (two by RetroSouls); more than 12 released engine games by end of 2018 |
+| 08 | DenisGrachev worked out code/data fusion (LDPUSH) in 2019 | **W**: his article calls it a known method; ZXodus (2011), BIFROST* and NIRVANA source already use LD/PUSH with attribute data in the immediates |
+| 08 | "Old Tower was a proof of concept. GLUF ... the production engine/framework" | **W**: two complete games (Nov 2018, Jan 2019) with their own routines; his released engine is Ringo-8 (Dec 2022) |
+| 08 | GLUF "~70,000 cycles per frame" for rendering | **W**: ~70,000 is the frame; full-height multicolor ~43,000, ~27,000 left (article) |
+| 08 | GLUF "developed and tested on Pentagon" | **U**: not in the source article; removed |
+| 08 | GLUF 8x2, 24x16, double buffer, 51 bytes/line, 25 Hz sound | **T** (article) |
+| 14 | ZX0 on screens without reordering | **O**: RCS section added, measured (13 loading screens: 110--775 B saved each; 21 generated screens: -17..+128 B) |
+| 14 | "Smallest RCS decoder is 27 bytes" (correction) | **T** (assembled: 27 B; needs a 6,912-byte buffer) |
+| 02 | Pixel-to-attribute 34 T | **O**: 31 T / 8 B routine (exhaustive check $4000--$57FF); 32 T special case beaten by 27 T / 7 B variants, kept as the A-preserving version |
+| build | Figures missing in PDF | **W**: `make release` cleaned `build/` first; prototypes never generated; `../../illustrations/` not rewritten. Fixed in the build; PDF itself not rebuilt here (no LuaLaTeX) |
+
 ## Appendices
 
 | App | Statement | Verdict |
@@ -85,4 +103,5 @@ Full per-listing results are in the v31 CHANGELOG entry ("Advanced tricks re-ver
 | `test_mza_compat.sh` | 19 OK (15 files + 4 regressions), 14 FAIL, 1 SKIP | 31 OK (27 files + 4 regressions), 2 FAIL (rotozoomer, hscroll), 1 SKIP; every assembling file byte-identical to sjasmplus (rle_intro skipped because sjasmplus SAVESNAs to a relative build/ path) |
 | `manage_listings.py verify` | 284 tagged: 259 ok, 18 stale, 7 missing | 304 tagged, all ok (after `extract`) |
 | `build_book.py --epub` | -- | builds (v31 EPUB, 3.6 MB); PDF not built here (no LuaLaTeX installed) |
+| Images in PDF/EPUB (reader corrections, 3 Dec) | release v27: 18 of 47 referenced images present | EPUB: 58 of 58 referenced images (after `make figures`); 8 mermaid diagrams still render as code where `mermaid-filter` is not installed (as here); PDF not rebuilt (no LuaLaTeX) |
 | `tools/screenshots.py` with fresh mzx | -- | 22 OK, 0 failed, 7 skipped |
