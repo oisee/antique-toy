@@ -12,6 +12,7 @@
 
 SJASMPLUS ?= sjasmplus
 MZA       ?= mza
+MZE       ?= mze
 MZA_PATH  ?= $(MZA)
 BUILD_DIR := build
 
@@ -31,7 +32,7 @@ DEMO_TORUS := demo/src/torus.a80
 PYTHON ?= python3
 BUILD_BOOK := $(PYTHON) build_book.py
 
-.PHONY: all clean test test-mza test-compare demo book book-a4 book-a5 book-epub release version-bump verify-listings inject-listings audit-tstates autotag-stats screenshots figures packbench packbench-budget packbench-timeline packbench-analyze
+.PHONY: all clean test test-appr test-mza test-compare demo book book-a4 book-a5 book-epub release version-bump verify-listings inject-listings audit-tstates autotag-stats screenshots figures packbench packbench-budget packbench-timeline packbench-analyze
 
 all: $(patsubst chapters/%.a80,$(BUILD_DIR)/%.bin,$(CHAPTERS))
 
@@ -165,6 +166,11 @@ release: clean figures book
 
 version-bump:
 	$(BUILD_BOOK) --bump
+
+# Appendix R examples: assemble, measure with mze, run self-checks.
+# Needs an mze from MinZ of December 2026 or later: make test-appr MZE=/path/to/mze
+test-appr:
+	@MZE="$(MZE)" sh appendices/examples/measure.sh
 
 verify-listings:
 	$(PYTHON) tools/manage_listings.py verify

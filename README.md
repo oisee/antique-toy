@@ -90,6 +90,7 @@ Platform tags: **Z80** = pure Z80, any platform. **ZX** = ZX Spectrum specific. 
 | O: Meta-Analysis | Done | 21-instruction thesis, disjoint worlds, rotation dominance, Z flag write-only proof |
 | P: Register Allocation | Revised v31 | 83.6M-shape feasibility tables (z80-optimizer research), phase transition, what the production MinZ allocator actually does |
 | Q: Compiler Idioms & Compiler Fuzzing | New v31 | Byte-wise compares, range tests, byte fractions, pointer walks, store sinking, eZ80 LEA/MLT/upper bytes, differential fuzzing with mutation checks |
+| R: Output Routines, Measured | New v31 | Ten families of screen output found in about thirty demos (POP/PUSH rows, stack copies, LDI chains, compiled frames, threaded tiles, opcode strips, planar catalogues, pair-addressed chunks, attribute fields, stroke fills), T per screen byte, eleven original measured examples |
 
 ## Building the book
 
@@ -191,7 +192,7 @@ The `tools/` directory contains Python utilities developed alongside the book:
 
 | Version | Date | Highlights |
 |---------|------|------------|
-| **v31** | 2026-12-03 | Re-verification against MinZ/mza/mze of Dec 2026: Ch.23 MinZ case study rewritten (LIR retired, VIR oracle-only, retracted claims removed), Appendix P production allocator, new Appendix Q (compiler-derived idioms + compiler fuzzing), Ch.22 VDP budget and ADL compilation, Ch.11 AY pitch grid / sync-buzz / glides / voice allocation, eZ80 and Z80N timing fixes, wrong listings fixed; reader corrections: Ch.8 multicolor history (engines since 2011), RCS before ZX0 (Ch.14), faster pixel-to-attribute routine (Ch.2), missing PDF/EPUB figures fixed in the build |
+| **v31** | 2026-12-03 | Re-verification against MinZ/mza/mze of Dec 2026: Ch.23 MinZ case study rewritten (LIR retired, VIR oracle-only, retracted claims removed), Appendix P production allocator, new Appendix Q (compiler-derived idioms + compiler fuzzing), Ch.22 VDP budget and ADL compilation, Ch.11 AY pitch grid / sync-buzz / glides / voice allocation, eZ80 and Z80N timing fixes, wrong listings fixed; reader corrections: Ch.8 multicolor history (engines since 2011), RCS before ZX0 (Ch.14), faster pixel-to-attribute routine (Ch.2), missing PDF/EPUB figures fixed in the build; demo teardowns: new Appendix R (measured catalogue of output routines), colour by cells (Ch.8), 4K lessons (Ch.13), Eager/Down measured (Ch.9, 10, 12), emulator notes (Ch.20) |
 | v30 | 2026-03-29 | Appendix K div8 v3, multi-accumulator, three-level validation; Ch.13 pRNG image/video sections |
 | v29 | 2026-03-28 | RMDA techniques, branchless library, Appendix P (register allocation) |
 | v20 | 2026-02-28 | Russian translation updated to v20 via Translation Memory tool (87% block reuse, 6 new appendices) |

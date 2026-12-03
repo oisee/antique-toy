@@ -1,0 +1,11 @@
+    ld   d, high REV        ; REV[b] = b with its bits reversed
+    pop  hl                 ; 10 T  one source word
+    ld   ($4700), hl        ; 16 T  vertical mirror, same order
+    ld   e, l
+    ld   a, (de)            ; reversed left byte ...
+    ld   e, h
+    ld   h, a               ; ... becomes the right one
+    ld   a, (de)
+    ld   l, a
+    ld   ($401E), hl        ; 16 T  horizontal mirror
+    ld   ($471E), hl        ; 16 T  both  = 88 T for six bytes written

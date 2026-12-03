@@ -1,0 +1,11 @@
+    ld   sp, pattern        ; 10 T  this line's 8 bytes
+    pop  bc                 ; 10 T
+    pop  de                 ; 10 T
+    pop  hl                 ; 10 T
+    pop  af                 ; 10 T  F is just data here
+    ld   sp, $4020          ; 10 T  end of the pixel line
+    push af                 ; 11 T  \
+    push hl                 ; 11 T   | four times:
+    push de                 ; 11 T   | 16 PUSHes, 32 bytes
+    push bc                 ; 11 T  /
+    ; ... three more groups of four

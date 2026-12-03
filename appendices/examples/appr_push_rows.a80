@@ -1,0 +1,88 @@
+; Appendix R: periodic rows by POP/PUSH.
+; One character row (8 pixel lines x 32 bytes) from an 8-byte pattern per
+; pixel line: four POPs read the pattern, sixteen PUSHes write it four times.
+; Measured with mze: 1,945 T for the call; 236 T per pixel line = 7.4 T per byte.
+;
+; Build variants (see measure.sh): -DBASE = setup only, -DCHECK = compare
+; against a plain loop and exit with A = 0 when the screen matches.
+
+    ORG $8000
+
+start:
+    di
+    ld   sp, $7FF0
+  IFNDEF BASE
+    call push_rows
+  ENDIF
+  IFDEF CHECK
+    call check
+  ELSE
+    xor  a
+  ENDIF
+    di
+    halt
+
+; ------------------------------------------------------------------
+push_rows:
+    ld   (.restore + 1), sp
+    DUP 8, LINE
+    ld   sp, pattern + LINE * 8         ; 10 T
+    pop  bc                             ; 10 T  bytes 0,1
+    pop  de                             ; 10 T  bytes 2,3
+    pop  hl                             ; 10 T  bytes 4,5
+    pop  af                             ; 10 T  bytes 6,7 (F is just data here)
+    ld   sp, $4000 + LINE * 256 + 32    ; 10 T  end of this pixel line
+      DUP 4
+    push af                             ; 11 T
+    push hl                             ; 11 T
+    push de                             ; 11 T
+    push bc                             ; 11 T
+      EDUP
+    EDUP
+.restore:
+    ld   sp, 0
+    ret
+
+pattern:                                ; 8 pixel lines x 8 bytes
+    DB $FF,$80,$80,$80,$FF,$08,$08,$08
+    DB $FF,$80,$80,$80,$FF,$08,$08,$08
+    DB $FF,$80,$80,$80,$FF,$08,$08,$08
+    DB $FF,$80,$80,$80,$FF,$08,$08,$08
+    DB $FF,$08,$08,$08,$FF,$80,$80,$80
+    DB $FF,$08,$08,$08,$FF,$80,$80,$80
+    DB $FF,$08,$08,$08,$FF,$80,$80,$80
+    DB $FF,$08,$08,$08,$FF,$80,$80,$80
+
+; ------------------------------------------------------------------
+  IFDEF CHECK
+check:                                  ; screen[line][x] == pattern[line][x & 7] ?
+    ld   de, $4000
+    ld   ix, pattern
+.line:
+    ld   c, 0
+.byte:
+    ld   a, c
+    and  7
+    ld   (.idx + 2), a
+.idx:
+    ld   a, (ix + 0)
+    ld   l, c
+    ld   h, d
+    cp   (hl)
+    jr   nz, .bad
+    inc  c
+    ld   a, c
+    cp   32
+    jr   nz, .byte
+    ld   bc, 8
+    add  ix, bc
+    inc  d
+    ld   a, d
+    cp   $48
+    jr   nz, .line
+    xor  a
+    ret
+.bad:
+    ld   a, 1
+    ret
+  ENDIF

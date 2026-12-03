@@ -70,7 +70,18 @@ Technical vocabulary used throughout *Coding the Impossible*. Terms are grouped 
 | LDI chain | Sequence of individual LDI instructions; 24% faster than LDIR for known-size copies. Combined with entry-point arithmetic for variable-length copies. | "LDI chain" | Ch03 | Ch07, Ch09 |
 | LDPUSH | Fusing display data into `LD rr,nn : PUSH rr` executable code (21T per 2 bytes); the immediates are the buffer. Used for attribute output by the ZXodus (2011), BIFROST* (2012) and NIRVANA (2013) multicolor engines, and for pixels in GLUF (2019). | "LDPUSH" or "LD/PUSH" | Ch08 | -- |
 | DOWN_HL | Classic routine to advance HL one pixel row down in the Spectrum's interleaved screen memory. 20T common case, 77T worst case (third boundary). | "DOWN_HL" | Ch02 | Ch16, Ch17, Ch23 |
-| RET-chaining | Set SP to a table of addresses; each routine ends with RET, dispatching to the next. 10T per dispatch vs 17T for CALL. | "RET-chaining" | Ch03 | -- |
+| RET-chaining | Set SP to a table of addresses; each routine ends with RET, dispatching to the next. 10T per dispatch vs 17T for CALL. | "RET-chaining" | Ch03 | App. R |
+| Threaded tile procedure | A tile stored as code (eight `LD (HL),n` plus `RET`) and drawn by RET-chaining; 126 T per literal 8x8 cell, 102 T solid, 14 T skip. | "threaded tile procedure" | App. R | Ch03 |
+| Opcode strip | A row of instructions filled from a tile map whose bytes are PUSH opcodes ($C5/$D5/$E5/$F5); run once per pixel line with the four pairs holding that line's patterns. | "map byte is the opcode" | App. R | -- |
+| Planar tile catalogue | Tile storage by row: row r of tile c at base + r*256 + c, so INC of the high byte steps both the tile row and the screen line. | "planar tile catalogue" | App. R | -- |
+| Stream player | Animation as a byte stream of tile numbers with skip and run codes over a fixed list of screen addresses. | "stream player" | App. R | -- |
+| Pair-addressed chunk output | Chunky-to-screen conversion where two texels popped as one word are the address of the finished screen byte; `POP HL : LDI`, 26 T per byte. | "pair-addressed" | App. R | Ch13 |
+| Compiled frame | A picture stored as `LD rr,nn : PUSH rr` code; shown by executing it, changed by patching operands. Delta variant writes only bytes that change. | "compiled frame" | App. R | Ch08 |
+| Attribute frame ring | Ring of ready 768-byte attribute frames generated ahead of display and copied by the interrupt handler (Eager: eight frames). | "ring of ready frames" | Ch09 | Ch12, App. R |
+| Cell-code map | Prepared map of one code per attribute cell, turned into colours through a small table; palette animation rewrites only the table. 29 T per cell. | "cell-code map" | App. R | Ch09 |
+| Colour by cells | One paper colour per 8x8 cell with black strokes at least 12 px wide over every colour boundary, so the cell grid is never visible (kkolor). | "colour by cells" | Ch08 | App. R |
+| Per-scanline screen switching | Writing port $7FFD once per scanline to alternate the two 128K screens; mixes two attribute cells per position, costs nearly the whole frame, model-specific. | "per-scanline screen switching" | Ch13 | Ch08 |
+| INT window | The roughly 32 T-states at the start of a frame during which the ULA holds INT low; an interrupt is accepted at the end of any instruction finishing inside it. | "INT window" | Ch20 | -- |
 | Code generation | Writing machine code into a buffer at runtime, then executing it. Eliminates branches and loop counters from inner loops. | "code generation" | Ch03 | Ch06, Ch07, Ch09 |
 | Compiled sprites | Sprites compiled into a sequence of PUSH/LD instructions with pre-loaded register pairs. Fixed image, maximum speed. | "compiled sprites" | Ch03 | Ch16 |
 | Double buffering | Maintaining two display pages to avoid tearing. On 128K: Screen 0 ($4000) and Screen 1 ($C000), switched via port $7FFD. | "double buffering" | Ch05 | Ch08, Ch10, Ch12 |
@@ -144,6 +155,13 @@ Technical vocabulary used throughout *Coding the Impossible*. Terms are grouped 
 | WAYHACK | Robus | -- | Ch12 |
 | Old Tower | DenisGrachev / RetroSouls (game) | 2018 | Ch08 |
 | GLUF | DenisGrachev / RetroSouls (game) | 2019 | Ch08 |
+| kkolor | Triebkraft & 4th Dimension | 2005 | Ch08, App. R |
+| Goa 4k | Exploder / Extreme Entertainment | 1998 | Ch13, App. R |
+| Sabotage | Triebkraft & 4th Dimension (4K) | 2001 | Ch13, App. R |
+| Down | Introspec / Life on Mars | 2014 | Ch09, Ch10, App. R |
+| Wonderball | Triebkraft and introspec | 2014 | Ch09, App. R |
+| Break Space | Thesuper | 2016 | App. R |
+| Elysium State | Stardust | 2022 | App. R |
 | Lo-Fi Motion | -- | -- | Ch20 |
 
 ### Key Publications

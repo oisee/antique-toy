@@ -299,11 +299,38 @@ This is the lesson Introspec drew from building Eager, and it applies far beyond
 
 ---
 
+## Eager by the Numbers
+
+Introspec's making-of gives budgets for Eager: 30--35 thousand T-states to generate an attribute frame, a frame copy under 15 T-states per byte, and about 110 thousand for a digital drum hit. In December 2026 we ran the final version in an emulator model of a Pentagon 128 (71,680 T-states per frame) and profiled it part by part. The published figures hold up, and the profile shows how the pieces fit. Everything below is measured in that model unless marked as counted from code; nothing was checked on real hardware. The descriptions are ours, and no code from the demo is reproduced.
+
+**A ring of ready frames.** The effects do not draw to the screen. They draw 768-byte attribute frames into a ring of eight buffers (6,144 bytes), ahead of time; the interrupt handler takes the oldest ready frame and copies it to `$5800`. Chapter 12 explains why --- the drums --- but the ring also decouples the cost of *showing* a frame from the cost of *making* one:
+
+| Work | T-states | Share of a frame |
+|---|---|---|
+| Interrupt handler, including music and the copy | about 12,500 | 17 % |
+| ... of which the stack copy of 768 bytes | 11,274 | 14.7 T per byte |
+| Generating one frame: tunnel | 29,500 | 41 % |
+| Generating one frame: stripes | 31,500 | 44 % |
+| Generating one frame: chaos zoomer | 30,200 | 42 % |
+| Generating one frame: stars and text | 38,100 | 53 % |
+
+Showing plus making comes to 60--70 % of a frame. About a quarter of the CPU is idle on average, and that slack is exactly what lets the generator get ahead and refill the ring after a drum hit has stopped it for two frames. Over a stretch of 200 displayed frames we counted 200 generated frames: the demo does run at 50 Hz, with nothing dropped.
+
+**Symmetry belongs in the copy.** The tunnel generator computes one quarter of the screen: 192 cells at about 119 T-states each. The other three quarters are produced by a mirroring variant of the frame copy, which costs about 11,500 T-states --- practically the same as the plain copy. So the four-fold symmetry described above cuts the generation cost by four and adds nothing to the output cost. Appendix R (R.11) has a routine of our own that shows why: in a stack copy, storing a word a second time is 16 T-states, and for attributes a horizontal mirror is only a byte swap.
+
+**Stripes are a map and a small table.** The striped parts never compute a colour per cell. A prepared map holds one *code* per cell; a 64-entry table turns codes into attribute bytes; the frame is one pass of "read code, look up, store" at 29 T-states per cell (counted). The 64-entry table is itself rebuilt from a row of eight colours, and shifting that row on every fourth frame is the whole animation. Appendix R (R.10) shows the pattern.
+
+**The zoomer is unrolled, in four phases.** The chaos zoomer's 30,200 T-states split in two. About half, 15,600 T-states, is the unrolled feedback code described above: 896 cells at 17.4 T-states each on average --- less than the 26 T of a bare `ld hl,nn : ldi` pair, so not every cell pays for an address load of its own. The code is about 8.3 KB, in four phase variants that are used in rotation, and roughly twenty fresh "seed" cells are planted per frame to keep the feedback from dying out.
+
+**Two more tricks from the same author's demos.** In *Down* (Life On Mars, 2014) a full-screen picture is refreshed every three frames, and the four-phase colour animation of Chapter 10 is produced with two bitmaps and an attribute fill that alternates between a value and its inverse. In *Wonderball* (Triebkraft and introspec, 2014) the two 128K screens are shown alternately, and each is redrawn while the other is on display: the picture changes every frame, yet no screen is ever written while it is visible.
+
 ## Sources
 
 - Introspec, "Making of Eager," Hype, 2015 (hype.retroscene.org/blog/demo/261.html)
 - Introspec, file_id.diz from Eager (to live) party version, 3BM Open Air 2015
 - Introspec, "Код мёртв" (Code is Dead), Hype, 2015
 - Introspec, "За дизайн" (For Design), Hype, 2015
+- Introspec, file_id.diz from Down (Sundown 2014) and Wonderball (2014)
+- Our own measurements of Eager (to live), final version, in an emulator model of a Pentagon 128 (December 2026); see Appendix R for the method
 
 > **Next:** Chapter 10 takes us to Illusion's dotfield scroller and Eager's four-phase colour animation -- where two normal frames and two inverted frames create the illusion of a palette the Spectrum does not have.

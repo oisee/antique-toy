@@ -1,0 +1,154 @@
+; Appendix R: one pixel line of a thick stroke.
+; Pixels x0..x1 of a line are set: a masked byte at each end and whole bytes
+; between them through a computed entry into an unrolled LD (HL),A sled.
+; This is the bare inner unit; a renderer adds edge stepping and the line
+; address on top of it.
+; Measured with mze: a 13-pixel span (three bytes) in 256 T for the call,
+; a 196-pixel span (26 bytes) in 509 T (build with -DLONG to see it).
+
+    ORG $8000
+
+start:
+    di
+    ld   sp, $7FF0
+    ld   hl, $4000
+    ld   bc, 13 * 256 + 25              ; x0 = 13, x1 = 25
+  IFNDEF BASE
+    call span
+  ENDIF
+  IFDEF LONG
+    ld   hl, $4100
+    ld   bc, 5 * 256 + 200
+    call span
+  ENDIF
+  IFDEF CHECK
+    ld   hl, $4100
+    ld   bc, 5 * 256 + 200
+    call span
+    ld   hl, $4200                      ; a span inside one byte
+    ld   bc, 34 * 256 + 37
+    call span
+    call check
+  ELSE
+    xor  a
+  ENDIF
+    di
+    halt
+
+; ------------------------------------------------------------------
+; H = high byte of the line address (L is ignored: lines start at L = 0),
+; B = first pixel, C = last pixel, B <= C. Changes AF, AF', DE, L.
+span:
+    ld   d, high masks                  ;  7 T
+    ld   a, b
+    and  7
+    ld   e, a
+    ld   a, (de)                        ; left mask: $FF >> (x0 & 7)
+    ex   af, af'
+    ld   a, c
+    and  7
+    or   8
+    ld   e, a
+    ld   a, (de)                        ; right mask: $FF << (7 - (x1 & 7))
+    ld   d, a
+    ld   a, b
+    rrca
+    rrca
+    rrca
+    and  31
+    ld   l, a                           ; first byte
+    ld   a, c
+    rrca
+    rrca
+    rrca
+    and  31
+    sub  l                              ; A = last byte - first byte
+    jr   z, .one_byte
+    ld   e, a
+    ex   af, af'
+    or   (hl)
+    ld   (hl), a                        ; left end
+    inc  l
+    ld   a, 31
+    sub  e                              ; whole bytes to skip: 30 - (E - 1)
+    add  a, a                           ; two bytes of code each
+    ld   (.entry + 1), a
+    ld   a, $FF
+.entry:
+    jr   .sled                          ; operand patched above
+.sled:
+    DUP 30
+    ld   (hl), a                        ;  7 T
+    inc  l                              ;  4 T  11 T per whole byte
+    EDUP
+    ld   a, d
+    or   (hl)
+    ld   (hl), a                        ; right end
+    ret
+.one_byte:
+    ex   af, af'
+    and  d
+    or   (hl)
+    ld   (hl), a
+    ret
+
+    ALIGN 256
+masks:
+    DB   $FF, $7F, $3F, $1F, $0F, $07, $03, $01     ; left end
+    DB   $80, $C0, $E0, $F0, $F8, $FC, $FE, $FF     ; right end
+
+; ------------------------------------------------------------------
+  IFDEF CHECK
+check:                                  ; redraw each span pixel by pixel on lines 8..10
+    ld   h, $48
+    ld   bc, 13 * 256 + 25
+    call plot_span
+    ld   h, $49
+    ld   bc, 5 * 256 + 200
+    call plot_span
+    ld   h, $4A
+    ld   bc, 34 * 256 + 37
+    call plot_span
+    ld   hl, $4000                      ; lines 0..2 against lines 8..10
+    ld   de, $4800
+.cmp:
+    ld   a, (de)
+    cp   (hl)
+    jr   nz, .bad
+    inc  de
+    inc  hl
+    ld   a, h
+    cp   $43
+    jr   nz, .cmp
+    xor  a
+    ret
+.bad:
+    ld   a, 1
+    ret
+
+plot_span:                              ; the obvious way
+    ld   a, b
+    rrca
+    rrca
+    rrca
+    and  31
+    ld   l, a
+    ld   a, b
+    and  7
+    ld   e, a
+    ld   a, $80
+    inc  e
+.shift:
+    dec  e
+    jr   z, .got
+    rrca
+    jr   .shift
+.got:
+    or   (hl)
+    ld   (hl), a
+    ld   a, b
+    cp   c
+    ret  z
+    inc  b
+    jr   plot_span
+  ENDIF

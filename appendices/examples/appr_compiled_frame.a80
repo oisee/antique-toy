@@ -1,0 +1,85 @@
+; Appendix R: a compiled screen line.
+; The picture is the operands of LD BC,nn; PUSH BC writes them. Changing the
+; picture means patching operands (set_word), not copying a buffer.
+; Measured with mze: 403 T for the call; 21 T per word = 10.5 T per byte.
+
+    ORG $8000
+
+start:
+    di
+    ld   sp, $7FF0
+  IFNDEF BASE
+    call show_line
+  ENDIF
+  IFDEF CHECK
+    call check
+  ELSE
+    xor  a
+  ENDIF
+    di
+    halt
+
+; ------------------------------------------------------------------
+show_line:
+    ld   (.restore + 1), sp
+    ld   sp, $4020                      ; end of the first pixel line
+    DUP 16, K                           ; rightmost word first
+    ld   bc, ((15 - K) * 8 + 2) * 256 + (15 - K) * 8 + 1   ; 10 T  two screen bytes
+    push bc                             ; 11 T
+    EDUP
+.restore:
+    ld   sp, 0
+    ret
+show_line_words EQU show_line + 7      ; first LD BC: 4 bytes per word
+
+; Patch word N (0 = leftmost) with DE: the next show_line draws it.
+; A = N. Not on the measured path.
+set_word:
+    cpl
+    add  a, 16                          ; 15 - N
+    add  a, a
+    add  a, a                           ; * 4 bytes of code per word
+    ld   l, a
+    ld   h, 0
+    ld   bc, show_line_words + 1        ; operand of the first LD BC
+    add  hl, bc
+    ld   (hl), e
+    inc  hl
+    ld   (hl), d
+    ret
+
+  IFDEF CHECK
+check:                                  ; byte 2N = N*8+1, byte 2N+1 = N*8+2
+    ld   hl, $4000
+    ld   b, 16
+    ld   c, 1
+.cmp:
+    ld   a, (hl)
+    cp   c
+    jr   nz, .bad
+    inc  hl
+    inc  c
+    ld   a, (hl)
+    cp   c
+    jr   nz, .bad
+    inc  hl
+    ld   a, c
+    add  a, 7
+    ld   c, a
+    djnz .cmp
+    ; patch word 3 and draw again
+    ld   a, 3
+    ld   de, $A55A
+    call set_word
+    call show_line
+    ld   hl, ($4006)
+    ld   de, $A55A
+    or   a
+    sbc  hl, de
+    jr   nz, .bad
+    xor  a
+    ret
+.bad:
+    ld   a, 1
+    ret
+  ENDIF

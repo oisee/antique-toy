@@ -597,6 +597,31 @@ ls -l build/intro4k.zx0    # this is the number that must be <= 4096
 
 The decompressor stub prepended to the final file must also fit within the 4096-byte limit. Total file = decompressor stub + compressed payload. A typical ZX0 decompressor is about 70 bytes in its smallest form, leaving roughly 4026 bytes for compressed data.
 
+### Four Lessons from Taking 4K Intros Apart
+
+We ran two classic 4K intros in an emulator model of a Pentagon 128 (71,680 T-states per frame) and profiled them: *Goa 4k* (Extreme Entertainment, first place at Funtop 1998, code by Exploder), whose source is public in the Open Source ZX archive (opensourcezx.untergrund.net), and *Sabotage* (Triebkraft & 4th Dimension, third place at Chaos Constructions 2001). Figures below are measured in that model unless marked as read from code; nothing was checked on real hardware. The methods are described in our own words.
+
+**1. One output path; effects are tables.** *Goa 4k* shows ten effects, but it contains one way of putting a picture on the screen. Every effect draws into the same 64x38 byte buffer --- one byte per chunky texel --- and a single shared routine turns that buffer into 256x152 pixels (Appendix R.9 describes the trick it uses: two texels read as one word are the address of the finished screen byte). The conversion costs 70,288 T per picture, almost exactly one frame, and each effect adds one to three frames of its own, so the intro runs at 12--25 pictures a second. The lesson is in what this does to the size budget: an effect is no longer a renderer, it is a small loop that fills a byte buffer, usually by walking a table. Even the shared routine is not stored at full length --- its two-instruction inner step is replicated 64 times in memory when a part is installed.
+
+**2. Generate the tables; do not store them.** Three examples from the same intro, with sizes read from the source:
+
+- *A polar map without square roots or arctangents.* The tunnel and its relatives need, for each point of a grid, an angle and a depth. Instead of computing those from x and y, the generator walks 63 concentric rings; for each ring it builds a small scaling table by repeated addition and pushes 256 sine and cosine values through it, writing "angle, depth" at each point it lands on. That is 142 bytes of code. It is also slow --- 6 to 7 million T-states per call, called five times --- which is where the nine seconds before the titles go.
+- *A texture made from the intro's own output.* The 64x64 texture is not data and not a noise formula: the intro runs one extra frame of one of its own effects, takes a 32x32 corner of the result, and mirrors it twice so that it tiles without a seam. 123 bytes.
+- *Half a sine, and an oscillator.* The file holds 128 bytes of a half wave; the other half is mirrored at start-up. Smooth movement of angles and scales does not use the table at all: a 31-byte routine keeps position, velocity and acceleration for each moving quantity and lets the velocity be pulled back towards the centre, which swings like a sine with no lookup.
+
+**3. Precalculation can hide behind "decrunching".** *Sabotage* opens with a decrunching message that stays for well over half a minute. The actual decompression --- 3,944 bytes into a 10,498-byte image --- takes 12 frames, a quarter of a second. The remaining 37 seconds or so are table generation, running under the same message. This is stagecraft: an audience expects a 4K to unpack, and a message buys patience that a black screen would not. When you plan a 4K, plan what the screen says during precalculation as carefully as the effects.
+
+**4. Per-scanline screen switching, and its limits.** *Sabotage* shows a field of 770 colour cells with more colours than attributes allow, at 50 Hz. It does this by writing the same field into *both* 128K screens, with complementary bitmaps, and switching the displayed screen on every scanline through port `$7FFD`: 192 writes per frame, one per line, each landing between T-state 150 and 214 of its line --- in the border or the retrace, so that the switch itself is not visible. The parity is swapped every frame. Line by line, the eye mixes two attribute cells and two patterns into more apparent colours per cell.
+
+The price is the entire machine. The generated code that writes the cells and performs the switches takes 66,254 of the 71,680 T-states of every frame, and every cell is written twice, once per screen. The limits follow directly:
+
+- It is timed to one machine's line length and frame layout. On a model with a different line (224 T on a Pentagon, 228 on a 128K) or with contended memory, the writes drift into the visible part of the line.
+- It needs both screens, so it is 128K-only, and bank 7 is occupied.
+- Nothing else can happen in the frame; music has to be squeezed into what is left.
+- An emulator must apply a `$7FFD` write at the exact T-state within the line to show it correctly. Many do; a frame-accurate one will show flicker instead.
+
+Ringo (Chapter 8) switches screens every four scanlines for a game. This is the same idea taken to its end, and it shows why it stays a demo technique.
+
 ### Competition Categories
 
 Demoscene parties offer various size-limited categories beyond the classic 256. Common competition tiers include 4K, 8K, and sometimes 16K, alongside the smaller 256 and 512. The specific categories vary by party -- Chaos Constructions, DiHalt, and Forever have all hosted 4K compos for the Spectrum. Some parties combine platforms (a "4K intro" compo accepting entries for any 8-bit platform), while others are Spectrum-specific. Check the party rules before starting -- the measurement method (raw file size vs. loaded memory image) and the exact byte limit matter.

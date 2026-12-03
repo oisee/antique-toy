@@ -422,6 +422,67 @@ This skeleton captures the essential rhythm: two frames per logical game frame, 
 
 ---
 
+## Hiding the Grid Instead of Breaking It
+
+Everything so far in this chapter spends CPU time to beat the 8x8 attribute cell. There is an opposite answer that spends none: keep one colour per cell, and draw the picture so that nobody can see where the cells are.
+
+*kkolor* (Triebkraft & 4th Dimension, first place at Chaos Constructions 2005; code by psndcj, 2D/3D and design by prof4d, diver and G.D., music by C-jeff and fatalsnipe) is the cleanest example we know. Its screens are large flat-coloured polygons with heavy black outlines, rotating in what looks like real-time 3D, with no attribute clash anywhere. We ran it in an emulator model of a Pentagon 128 (71,680 T-states per frame) and took its display apart by watching what it writes where. What follows is our description of the method; the numbers are marked as measured in that model or as geometry, and none of it was checked on real hardware.
+
+### Two layers
+
+The picture is two independent layers.
+
+- **Colour is paper, one value per 8x8 cell.** Ink is black everywhere. A face of the object is simply a region of cells set to that face's paper colour. The coloured area is 30x22 cells and a scene shows up to 15 distinct attribute values.
+- **Black is bitmap.** Every edge between two faces is drawn as a thick black stroke, about 14 pixels wide, with a filled disc of about 16 pixels at each vertex so that the joints are round.
+
+The rule that makes it work: **two colours never meet inside a cell; there is always black between them.** The stroke is not decoration. It is exactly as wide as the mistake the colour layer makes.
+
+How wide is that? A cell can only have one paper colour, so a cell cut by an edge is coloured wholly as one side or the other. The worst-placed wrongly coloured pixel sits in the far corner of such a cell, and the far corner is at most half a cell diagonal from the true edge: 4 x sqrt(2), about 5.7 pixels (geometry, not a measurement). A black stroke that extends 6 pixels to either side of the edge --- 12 pixels wide --- covers every such pixel. *kkolor* uses about 14 and has a margin. Thinner than 12 and the staircase of cell boundaries starts to show at the edges of the stroke; that is the whole constraint.
+
+The cost in style is obvious: a quarter to nearly half of the screen is black (28--42 % in the scenes we measured). The demo turns that into its look.
+
+### The 3D is a loop of prepared pictures
+
+The objects are not transformed at run time. Each scene is a loop of 28--32 prepared pictures, and a picture is stored as very little:
+
+- the vertices, already in screen coordinates (15--80 bytes per picture in the scenes we looked at);
+- the cell colours as runs --- colour and run length --- over the 30x22 cell grid (52--111 bytes per picture).
+
+So a whole rotating solid costs a few kilobytes, and the run-time work is purely *output*: clear, stroke, colour. This is the precalculation philosophy of Chapter 9 applied to vector graphics, and it is why the demo can afford 14-pixel strokes at all.
+
+### What a picture costs
+
+Measured per picture, in T-states (m):
+
+| Stage | Simple scene (6 edges) | Busy scene (20 edges) |
+|---|---|---|
+| Clear the bitmap by PUSH | 36,350 | 36,350 |
+| Prepare the edges | 51,000 | 130,000 |
+| Fill the stroke spans | 40,000 | 127,000 |
+| Vertex discs | 15,000 | 56,000 |
+| Colour runs into attributes | 21,000 | 21,000 |
+| **Total** | **about 171,000** | **about 376,000** |
+
+Music takes about 4,700 T per frame on top of that, and 20--31 % of the time is idle. The demo draws into the hidden screen and flips every 4 to 8 frames, which gives between 5.6 and 12.5 pictures a second. The strokes are the expensive part --- 64--84 T-states per bitmap byte written, the costliest output routine in the catalogue of Appendix R --- and the colour, the part that carries the picture, is nearly free.
+
+### Palette rules
+
+Reading the scenes for what they have in common:
+
+- Black is the outline and the separator, never a face colour.
+- Colour lives only in paper. Ink stays black, so a cell never shows two colours.
+- Light and shadow are the BRIGHT and normal versions of the same hue.
+- One hue family per scene, plus at most one accent colour.
+- No gradients and no dithering inside a face.
+
+These are observations about one demo, not laws; but each of them removes a way for the cell grid to become visible, and together they are a usable recipe for flat-shaded graphics on this machine.
+
+### When to use it
+
+Colour-by-cell with covering strokes is the right tool when you want large moving colour areas at several pictures a second and have no frame time for multicolor: it needs no cycle-exact code, works on every model, and leaves the attribute file as an ordinary frame buffer. It is the wrong tool for fine detail --- nothing thinner than the stroke can carry a colour boundary --- and for anything that must run at 50 Hz with exact geometry. Our own renderer in this style, measured in the same model, is discussed in Appendix R (R.12--R.13), including two estimates we got wrong.
+
+---
+
 ## Who Did What
 
 Multicolor itself is a 1980s effect. Turning it into something a game could be built on took a series of engines: ZXodus (Andrew S. Owen, 2011) showed an 18-column 8x1 playfield with tiles as a reusable package; BIFROST* (Einar Saukas, 2012) kept the format and left more of the CPU to the game; NIRVANA (2013) and NIRVANA+ (2015) widened the area to 30 and then 32 columns by switching to 8x2; BIFROST*2 (2016) reached 20 columns at 8x1. All of them generate their attribute output as LD/PUSH code with the colours in the operands, and the catalogue lists around thirty programs written with ZXodus, BIFROST* and the two NIRVANA engines.

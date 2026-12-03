@@ -1,0 +1,13 @@
+    ld   c, a               ; tile number from the stream
+    ld   b, high CATALOGUE  ; row 0
+    ld   e, (hl)            ; next screen address from the fixed list
+    inc  hl
+    ld   d, (hl)
+    inc  hl
+    ld   a, (bc)            ;  7 T
+    ld   (de), a            ;  7 T
+    inc  b                  ;  4 T  next row of the tile
+    inc  d                  ;  4 T  next pixel line
+    ld   a, (bc)
+    ld   (de), a
+    ; ... eight rows: 22 T each after the first
