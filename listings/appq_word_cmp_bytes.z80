@@ -1,0 +1,5 @@
+; Byte-wise: carry set if HL < DE (unsigned). Writes only A and F.
+    ld   a, l           ; 4T
+    sub  e              ; 4T   borrow from the low bytes
+    ld   a, h           ; 4T
+    sbc  a, d           ; 4T   carry = HL < DE

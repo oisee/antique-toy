@@ -1,6 +1,8 @@
 # Appendix P: Register Allocation as a Solved Game
 
-> *83.6 million shapes. 37.6 million enriched. O(1) lookup replaces NP-complete search.*
+> *83.6 million shapes enumerated. What a table can tell you, and what it cannot.*
+
+> **Revised in v31 (December 2026).** Earlier editions presented the tables below as the register allocator of the MinZ compiler, with "O(1) allocation for 91% of functions". That was never true of the production compiler and has been withdrawn by the MinZ project itself (its prior-art audit, report 116): the 91% was the share of functions small enough to be *eligible* for a lookup, not a hit rate, and the tables do not drive production code generation. Sections P.1--P.5 and P.8--P.11 describe z80-optimizer's research results, attributed as such; P.6, P.7 and P.12 have been rewritten, and P.13 describes what the production allocator actually does.
 
 ---
 
@@ -41,17 +43,17 @@ Two variables **interfere** if they're alive at the same time. If x and y are bo
 
 ---
 
-## P.3 What We Built: Exhaustive Tables
+## P.3 The Exhaustive Tables (z80-optimizer)
 
-Instead of solving graph coloring at compile time, we **pre-computed every answer**.
+Instead of solving graph coloring at compile time, the z80-optimizer project tried to **pre-compute every answer** for small functions.
 
-For each variable count (2--6), we enumerate all possible interference graph shapes, try all 7^N register assignments, check feasibility, and score cost. The result: a lookup table.
+The figures in this section are z80-optimizer's (its README and project notes, March 2026); they were not re-derived for this edition. For each variable count (2--6), the project enumerated all possible interference graph shapes, try all 7^N register assignments, check feasibility, and score cost. The result: a lookup table.
 
 | Variables | Shapes | Feasible | Time |
 |-----------|--------|----------|------|
 | ≤4 | 156,506 | 123,453 (78.9%) | 40 seconds |
 | ≤5 | 17,366,874 | 11,762,983 (67.7%) | 20 minutes |
-| 6 (dense) | 66,118,738 | 25,772,093 (38.9%) | ~6 hours |
+| 6 (dense, treewidth ≥ 4) | 66,118,738 | 25,772,093 (38.9%) | ~6 hours |
 | **Total** | **83,642,118** | **37,658,529** | |
 
 ### The Feasibility Cliff
@@ -111,55 +113,34 @@ The compiler that picks a random feasible assignment pays up to **60% overhead**
 
 ---
 
-## P.6 The O(1) Lookup Architecture
+## P.6 From Table to Compiler: What a Lookup Can Do
 
-Every function has a computable **signature**: `(interference_graph_shape, operation_bag)`.
+Every function has a computable **signature**: `(interference_graph_shape, operation_bag)`. The operation bag is order-independent --- `ADD A,B` costs 4T whether it is the first or last instruction --- and the order of liveness is already captured in the interference graph. So for a function small enough to fall inside the table, the best assignment *for the cost model the table was built with* is a hash lookup.
 
-The operation bag is order-independent --- ADD A,B costs 4T whether it's the first or last instruction. The order of liveness is already captured in the interference graph.
+The research design proposed a five-level pipeline: split large functions at cut vertices, look up each ≤6-variable piece, use the EXX shadow bank for overflow, search partitions on the GPU, and fall back to an SMT solver. The numbers that went with it need care:
 
-### Five-Level Pipeline
+- **"91% of functions"** was the share of a corpus whose functions had few enough variables to be *eligible* for a lookup. It was never measured as the share that a compiler actually allocated from the table, and it should not be read as one.
+- **The cost model is not the whole cost.** A table built from operation costs does not see the calling convention, the moves at block boundaries, or the instruction-selection choices that depend on which register a value is in. The MinZ allocator that does see them (P.13) is the one that ships.
+- **The corpus.** The "820 functions, move = 34%, multiply = 0%, 3.8 live variables" statistics came from the now-retired VIR backend's corpus. They describe that corpus, not Z80 code in general.
 
-1. **Cut vertex decomposition**: split functions with 7+ variables at graph cut points into ≤6-variable subproblems --- always lossless
-2. **Enriched table lookup** (91%): O(1) result from pre-computed table --- assignment + cost + flags
-3. **EXX shadow bank**: functions that exceed 7 registers get a second register file via `EXX` (4T context switch)
-4. **GPU partition optimizer**: for 7--14 variable functions, find the optimal split into ≤6-variable subgraphs on GPU
-5. **Z3 SAT solver** (fallback): provably optimal, <10 seconds
-
-**91% of functions** resolve in O(1) --- a hash table lookup. The remaining 9% fall through to increasingly powerful solvers. No function is unsolvable --- decomposition always finds a way.
-
-### VIR Corpus Validation
-
-Analysis of 820 real functions from the VIR compiler corpus confirms the table's coverage:
-
-- **Move instructions = 34%** of all operations --- the single largest category, and the primary target for register allocation optimization
-- **Multiply = 0%** --- no function in the corpus uses hardware multiply (confirming that mul8 conflict, while theoretically affecting 93% of shapes, rarely matters in practice)
-- **Average live variables: 3.8** --- well within the ≤6 sweet spot of the enriched tables
+The tables remain a useful research instrument: they show exactly where the feasibility cliff lies (P.3) and why hand-written Z80 code looks the way it does (P.11). MinZ keeps one narrow, opt-in use: with `--Osize --checked-local-table`, a small checked table can supply assignments for leaf functions, and every entry is checked before it is used.
 
 ---
 
 ## P.7 How Other Compilers Do It
 
-|  | SDCC | GCC/LLVM | Z3 (MinZ) | **Ours** |
-|--|------|----------|-----------|----------|
-| Quality | Heuristic | Good | Optimal | **Optimal** |
-| Speed | Fast | Fast | 36s/645fn | **O(1)** |
-| Offline cost | None | None | None | **10 min GPU** |
-| Table size | None | None | None | **78MB** |
+| | SDCC | GCC/LLVM | MinZ (2026) | Exhaustive tables |
+|--|------|----------|-------------|-------------------|
+| Method | Tree-decomposition based, heuristic costs | Graph colouring / greedy with coalescing | PBQP with per-function calling conventions | Lookup by shape |
+| Scope | Whole function | Whole function | Whole function, interprocedural contracts | ≤6 virtual registers |
+| Offline cost | None | None | None | GPU hours |
+| Used in production | Yes | Yes (llvm-z80) | Yes | No (research; opt-in checked leaf table only) |
 
-**SDCC** uses a greedy allocator with heuristic spilling. Result: correct but often suboptimal. Our comparison (SDCC 4.5.0 vs optimal):
+**SDCC** allocates per function with heuristic costs and spilling. Earlier editions compared four tiny functions (abs\_diff, mul3, div10, gray\_encode) between SDCC 4.5.0 and "optimal" by instruction count. Those rows were not re-measured for this edition and have been removed; instruction counts on four hand-picked functions say little about an allocator. For a measured comparison of whole kernels see P.13.
 
-| Function | SDCC | Optimal | Overhead |
-|----------|------|---------|----------|
-| abs\_diff | 7 instr | 4 instr | +75% |
-| mul3 | 4 instr | 3 instr | +33% |
-| div10 | CALL library | 3 instr inline | --- |
-| gray\_encode | 4 instr | 3 instr | +33% |
+**GCC/LLVM** use graph colouring with coalescing or greedy allocation (llvm-z80 is the LLVM-based Z80 compiler). These work well with 16+ registers; with the Z80's few, irregular registers the spill and move costs dominate.
 
-**GCC/LLVM** use graph coloring with coalescing (Chaitin-Briggs). Good for 16+ registers but struggles with Z80's 7 --- spill costs dominate.
-
-**MinZ** uses Z3 SMT solver for exact optimal allocation. Optimal but slow: 645 functions in 36 seconds (sequential).
-
-We trade 78MB of pre-computed data for O(1) optimal allocation at compile time.
+**MinZ** used a Z3 SMT solver for allocation during 2026's experiments. That backend was removed from the compiler in August 2026 after it miscompiled an assert-checked `gcd` and lost to the existing allocator on the C test corpus; the solver survives as an offline oracle that reports what an optimal allocation *would* be, for comparison. The "645 functions in 36 seconds" figure quoted here earlier counted leaf functions only and has been withdrawn.
 
 ---
 
@@ -203,6 +184,8 @@ WFC (Wave Function Collapse) is a constraint propagation technique from procedur
 
 Constraint: input in B → position 0 collapses to `{LD A,B}`. Constraint: preserve DE → eliminates all DE-clobbering instructions. After propagation, the search space is reduced 90--99% before brute force begins.
 
+Note: this is constraint propagation in the sense of arc consistency, applied to superoptimiser search. It is not a register allocator; an earlier "WFC register allocator" in MinZ's retired LIR backend was a renaming of the same idea and is gone with that backend.
+
 **GPU-friendly:** reindexing (regenerate thread-to-candidate mapping) instead of runtime pruning (which causes warp divergence).
 
 ---
@@ -226,14 +209,30 @@ Instruction frequencies across real Z80 programs:
 
 ---
 
-## P.12 What This Enables
+## P.12 What the Tables Are Good For
 
-For the **MinZ compiler**: O(1) register allocation for 90% of functions, early infeasibility detection, width-aware constraints, idiom compatibility (which mul8/div8 sequences work without save/restore), and pre-computed CALL save costs.
+For **research**: 83.6M enumerated shapes are an empirical map of register-allocation feasibility on the Z80, including the phase transition at 6--7 live variables (P.3) and the hidden infeasibility of assignments that lack A or HL (P.5).
 
-For **research**: 37.6M data points on register allocation feasibility, empirical measurement of the phase transition at 6--7 variables, and a new approach combining graph coloring with instruction selection.
+For **retro computing**: the same tables explain *why* hand-written Z80 code looks the way it does. The Hobbit's 11% IX/IY usage isn't arbitrary --- it's the natural response to register pressure in functions with 5+ live variables.
 
-For **retro computing**: the same tables that optimize a compiler also explain *why* hand-written Z80 code looks the way it does. The Hobbit's 11% IX/IY usage isn't arbitrary --- it's the natural response to register pressure in functions with 5+ live variables.
+For **compilers**: an upper bound and a sanity check. A production allocator can be compared against the table on the functions the table covers; it should not be replaced by it.
 
 ---
 
-*83.6M shapes enumerated, 37.6M enriched with 15 operation-aware metrics. Tables available at [github.com/oisee/z80-optimizer](https://github.com/oisee/z80-optimizer).*
+## P.13 What a Production Z80 Allocator Does (MinZ, December 2026)
+
+The register allocator that MinZ ships is less exotic than the tables above, and better measured:
+
+1. **Per-function calling conventions (PFCCO).** Before allocation, each function gets a contract: which registers carry its parameters and results, which it clobbers. Callers and callees are fitted to each other, so values arrive where the callee's body wants them.
+2. **PBQP allocation.** Each value gets a vector of costs (one per register or register pair, from the instruction-selection consequences of placing it there) and each pair of interfering or connected values gets a cost matrix. A partitioned Boolean quadratic problem solver picks the assignment. Spills go to memory, to the stack, or --- in non-recursive Z80 code only --- into the immediate operand of the instruction that reloads them (the narrow form of TSMC, Chapter 23).
+3. **Exact clobbers and save-free sequences.** Caller saves are narrowed to the registers a callee's emitted body actually writes, and saves of A and F are dropped where they are dead (Appendix Q.7).
+4. **Per-function variant search.** Several code-generation variants of each function are produced and the cheapest by final Z80 cost is kept.
+5. **eZ80 ADL.** The same allocator serves the eZ80, with one more fact per register pair: whether its upper byte is known zero, known sign-extended, or dead (Appendix Q.12).
+
+Measured result, on the project's frozen set of 26 C leaf kernels (MinZ report 141, November 2026): MinZ's default output used 0.55 of the T-states of SDCC 4.6.0 with its speed flags and 0.76 of llvm-z80 at `-O2` (geometric means), at 0.91 of llvm's code size. The report warns that several changes were tuned on that same set, so the means are not an estimate for unseen programs, and llvm-z80 is still faster on 6 of the 26 kernels.
+
+The register allocator is where the correctness campaign found most of its bugs: a spilled byte moved through an A that was still live, a saved value overwritten when its destination register was reused, a flag result that did not survive a branch, a carry lost across `EX AF,AF'`. Appendix Q describes the fuzzing method that found them.
+
+---
+
+*Tables: z80-optimizer project (github.com/oisee/z80-optimizer), figures as reported by the project. Production allocator: MinZ (github.com/oisee/minz), ADR 0043, 0047 and 0054, report 116 (prior-art and novelty audit), report 141 (benchmark).*

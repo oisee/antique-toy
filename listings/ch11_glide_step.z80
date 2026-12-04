@@ -1,0 +1,22 @@
+; One glide update on channel A: period += step, write R0/R1.
+; Call it 6 times per 50 Hz frame (300 Hz) for smooth slides.
+; 31 bytes; 160 T-states including RET.
+glide_step:
+    ld   hl,(period)     ; 16T
+    ld   de,(step)       ; 20T
+    add  hl,de           ; 11T
+    ld   (period),hl     ; 16T
+    ld   bc,$FFFD
+    xor  a               ; R0: tone A low
+    out  (c),a
+    ld   b,$BF
+    out  (c),l
+    ld   b,$FF
+    inc  a               ; R1: tone A high
+    out  (c),a
+    ld   b,$BF
+    out  (c),h
+    ret
+
+period: dw 417           ; middle C at 1.75 MHz
+step:   dw 4             ; about +16 cents per update at this pitch

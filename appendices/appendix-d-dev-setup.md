@@ -352,17 +352,18 @@ The project Makefile handles everything. All compiled output goes to `build/`, w
 | `make ch01` | Compile only Chapter 1 examples |
 | `make ch04` | Compile only Chapter 4 examples |
 | `make demo` | Build the "Antique Toy" companion demo |
+| `make test-mza` | Assemble all examples with MinZ's `mza` (set `MZA=/path/to/mza`) |
 | `make clean` | Remove all build artifacts |
 
-A successful `make test` run looks like this:
+A successful `make test` run looks like this (v31: 29 chapter examples plus the two demo sources):
 
 ```
-  OK  chapters/ch01-thinking-in-cycles/examples/timing.a80
-  OK  chapters/ch04-maths/examples/multiply.a80
-  OK  chapters/ch05-wireframe-3d/examples/cube.a80
+  OK  chapters/ch01-thinking-in-cycles/examples/timing_harness.a80
+  OK  chapters/ch02-screen-as-puzzle/examples/fill_screen.a80
+  OK  chapters/ch02-screen-as-puzzle/examples/pixel_demo.a80
   ...
 ---
-12 passed, 0 failed
+31 passed, 0 failed
 ```
 
 If any example fails, the output shows `FAIL` with the filename. Run the failing file manually with sjasmplus to see the detailed error:
@@ -480,7 +481,33 @@ This book uses sjasmplus because it is the most capable Z80 assembler for demosc
 | **RASM** | By Roudoudou. Fast, supports CPC and Spectrum. Popular in the Amstrad CPC scene. |
 | **pasmo** | Simple, portable, limited features. Suitable for small standalone programs but lacks macros and advanced features needed for larger projects. |
 
-The book's examples use sjasmplus-specific features (local labels with `.`, negative DB values, `$` hex prefix) that may not work unmodified in other assemblers. If you want to port an example to a different assembler, the changes are usually minor: label syntax, hex notation, and directive names.
+The book's examples use sjasmplus-specific features (local labels with `.`, negative DB values, `$` hex prefix) that may not work unmodified in other assemblers.
+
+### mza and the MinZ Test Tools
+
+`mza`, the assembler of the MinZ toolchain (Chapter 23), assembles Z80, Z80N (`-t next`) and eZ80 (`-t agon`) code and writes raw binaries, `.sna`, `.tap`, CP/M `.com` and Agon executables. The book's `make test-mza` and `test_mza_compat.sh` assemble every example with it; the second also compares the bytes with sjasmplus's output.
+
+With `mza` built from MinZ main of 3 December 2026 (after MinZ pull request #387), 27 of the 30 examples (the 29 chapter examples plus the demo's `main.a80`) assemble, and every one of them is byte-identical to sjasmplus's output; `make test-mza` reports 27 passed, 3 failed (an earlier build of 2 December: 15 of 30). Since that pull request `mza` accepts what used to stop most of the examples: expression and symbolic index displacements (`(ix+ENT_X)`, `(ix + 0)`), `LOW` and `HIGH`, unary minus on a symbol (`ld a,-SPHERE_R`), comparisons in expressions, several statements on one line separated by `:`, `DISPLAY`, `ASSERT`, and a minimal `DEVICE` / `SAVESNA`. It also encodes the undocumented index-copy forms (`RL (IX+d),r`, `SET b,(IY+d),r`, Chapter 17) as one instruction, as sjasmplus does, and `mzd` prints the copy register when it disassembles them.
+
+Three examples still do not assemble, each for a reason that is deliberate or outside `mza`'s scope:
+
+| Example | What stops `mza` | Why |
+|---|---|---|
+| ch07 rotozoomer | a `LUA` block generates the sine table | `mza` has no embedded Lua; it refuses `LUA` with a message that suggests generating the data with a script and including it with `INCBIN`, or writing it as `DB`/`DUP` |
+| ch14 rle_intro | the dot-repeat syntax `.(4*3) db ...` and `SAVEBIN` | repeat blocks written with a leading dot are not implemented; `mza` writes a single output file, chosen on the command line, so `SAVEBIN` (like `SAVETAP`) is refused with an explanation. |
+| ch17 hscroll | `ATTR_BASE EQU $5980` | the `zxspectrum` target predefines `ATTR_BASE` as `$5800`; redefining it with a different value is an error that names both values (the same value would be accepted). Renaming the symbol, or assembling with `--target generic`, avoids it |
+
+The examples are written for sjasmplus and were left as they are. If you write for both assemblers, avoid `LUA`, `SAVEBIN`/`SAVETAP` and dot-repeat, and do not reuse the names of target-predefined symbols with other values.
+
+**Measuring a routine with `mze`.** `mze`, the MinZ headless emulator, loads a raw binary at `$8000`, runs it until `DI : HALT`, and with `--cycles` prints the T-states of the whole run (the `DI`+`HALT` pair itself costs 8 T, and A becomes the exit code). To measure a routine, assemble it twice --- with and without the routine --- and subtract:
+
+```bash
+sjasmplus --nologo --raw=build/t.bin t.a80
+mze build/t.bin --cycles          # Total execution: 26 T-states
+mzd build/t.bin -o 0x8000 --cycles --linear   # per-instruction T-states
+```
+
+`mze --cpu z80n` runs Z80N code, `mze --model 128k` gives banked memory, and `mze80` does the same for eZ80 code (`-stats` prints cycles; `OUT ($00),A` exits). Every new cycle count in the v31 edition was measured this way. `mze` does not model ULA contention: its counts are Pentagon-style uncontended timings, which is what the book uses throughout. If you want to port an example to a different assembler, the changes are usually minor: label syntax, hex notation, and directive names.
 
 ### Other VS Code Extensions
 
@@ -547,6 +574,7 @@ Check that your source file has an `ORG` directive and at least one instruction.
 | **ZX0** | Optimal LZ compressor | https://github.com/einar-saukas/ZX0 | Chapter 14, Appendix C |
 | **Exomizer** | Best-ratio compressor | https://github.com/bitmanipulators/exomizer | Chapter 14, Appendix C |
 | **Vortex Tracker II** | AY music tracker | https://github.com/ivanpirog/vortextracker | Chapter 11 |
+| **MinZ toolchain** (`mz`, `mza`, `mze`, `mze80`, `mzd`, `mzx`) | Compiler, assembler, headless emulators, disassembler, Spectrum emulator | https://github.com/oisee/minz | Chapter 23, Appendix Q |
 
 ---
 

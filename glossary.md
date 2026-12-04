@@ -57,6 +57,8 @@ Technical vocabulary used throughout *Coding the Impossible*. Terms are grouped 
 | VDP | Video Display Processor. ESP32 microcontroller running FabGL library. Handles display, sprites, tilemaps, sound synthesis. Communicates with eZ80 over serial at 1,152,000 baud. | "VDP" | Ch02 | Ch11, Ch15, Ch18, Ch22 |
 | ADL mode | 24-bit addressing mode on the eZ80. Flat 512KB address space, no banking. | "ADL mode" | Ch15 | Ch22 |
 | MOS | Operating system on the Agon. Provides API calls for VDP commands, keyboard, filesystem. `waitvblank` replaces Spectrum's HALT for frame sync. | "MOS" | Ch18 | Ch22 |
+| VDP link budget | Command bytes the eZ80-to-VDP UART can carry per frame: 115,200 bytes/s at 1,152,000 baud, about 2,304 bytes per 50 Hz frame. Usually the real limit on the Agon. | "VDP link budget" | Ch22 | AppE |
+| Upper byte (ADL) | Bits 16--23 of a register pair in ADL mode; unspecified when the pair holds a 16-bit value, so it must be extended before the pair is used as a 24-bit address or `LDIR` count. | "upper byte" | Ch22 | AppE, AppQ |
 
 ## E. Techniques
 
@@ -66,20 +68,25 @@ Technical vocabulary used throughout *Coding the Impossible*. Terms are grouped 
 | Unrolled loop | Trade code size for speed by repeating the loop body N times, eliminating loop counter overhead. Partial unrolling keeps DJNZ for the outer count. | "unrolled loop" | Ch02 | Ch03, Ch07, Ch10, Ch16, Ch17 |
 | PUSH trick | Hijack SP to use PUSH for fast memory writes (5.5 T-states/byte vs 21 for LDIR). Must DI first to protect against interrupts using the stack. | "PUSH trick" or "stack-based output" | Ch03 | Ch07, Ch08, Ch10, Ch16 |
 | LDI chain | Sequence of individual LDI instructions; 24% faster than LDIR for known-size copies. Combined with entry-point arithmetic for variable-length copies. | "LDI chain" | Ch03 | Ch07, Ch09 |
-| LDPUSH | Fusing display data into `LD DE,nn : PUSH DE` executable code (21T per 2 bytes). Used in multicolor engines. | "LDPUSH" | Ch08 | -- |
+| LDPUSH | Fusing display data into `LD rr,nn : PUSH rr` executable code (21T per 2 bytes); the immediates are the buffer. Used for attribute output by the ZXodus (2011), BIFROST* (2012) and NIRVANA (2013) multicolor engines, and for pixels in GLUF (2019). | "LDPUSH" or "LD/PUSH" | Ch08 | -- |
 | DOWN_HL | Classic routine to advance HL one pixel row down in the Spectrum's interleaved screen memory. 20T common case, 77T worst case (third boundary). | "DOWN_HL" | Ch02 | Ch16, Ch17, Ch23 |
 | RET-chaining | Set SP to a table of addresses; each routine ends with RET, dispatching to the next. 10T per dispatch vs 17T for CALL. | "RET-chaining" | Ch03 | -- |
 | Code generation | Writing machine code into a buffer at runtime, then executing it. Eliminates branches and loop counters from inner loops. | "code generation" | Ch03 | Ch06, Ch07, Ch09 |
 | Compiled sprites | Sprites compiled into a sequence of PUSH/LD instructions with pre-loaded register pairs. Fixed image, maximum speed. | "compiled sprites" | Ch03 | Ch16 |
 | Double buffering | Maintaining two display pages to avoid tearing. On 128K: Screen 0 ($4000) and Screen 1 ($C000), switched via port $7FFD. | "double buffering" | Ch05 | Ch08, Ch10, Ch12 |
 | Dirty rectangles | Save/restore background under sprites before/after drawing. Avoid full-screen clears. | "dirty rectangles" | Ch08 | Ch16, Ch21 |
-| Multicolor | Changing attribute values between ULA scanline reads to display more than 2 colours per 8x8 cell. Consumes 80--90% of CPU. | "multicolor" | Ch08 | -- |
+| Multicolor | Changing attribute values between ULA scanline reads to display more than 2 colours per 8x8 cell (8x1, 8x2...). In games since 1984; reusable game engines from 2011 (ZXodus, BIFROST*, NIRVANA). Leaves the game a small fraction of the CPU. | "multicolor" | Ch08 | -- |
 | Page-aligned table | 256-byte lookup table placed at an $xx00 address so H holds the base and L is the index. Single-register indexing with zero overhead. | "page-aligned table" | Ch04 | Ch06, Ch07, Ch09, Ch10 |
 | Lookup table | Pre-computed table of values for fast runtime access. Avoids expensive calculations in inner loops. | "lookup table" | Ch03 | Ch04, Ch07, Ch09, Ch17, Ch19, Ch20, Ch22 |
 | Split counters | Restructure screen iteration to match the three-level hierarchy (third/char row/scanline), eliminating branching. 60% faster than naive DOWN_HL traversal. | "split counters" | Ch02 | -- |
 | 4-phase colour | 4-frame cycle (2 normal + 2 inverted attributes) at 50 Hz. Persistence of vision averages the colours, creating additional perceived colours per cell. | "4-phase colour" | Ch10 | -- |
 | Digital drums | Digital PCM sample played through AY volume register as 4-bit DAC (attack phase), transitioning to AY envelope (decay phase). Consumes ~2 frames of CPU per hit. | "digital drums" or "hybrid drums" | Ch12 | -- |
 | Asynchronous frame generation | Decoupling visual frame production from display via a ring buffer. Generator writes frames ahead; display reads at steady 50 Hz. Absorbs CPU bursts from drum playback. | "asynchronous frame generation" | Ch12 | -- |
+| Sync-buzz | AY technique: envelope-volume mode with the channel's tone enabled, the tone period an exact fraction of the sawtooth envelope period, so the tone gates the saw and adds a fixed spectral peak. | "sync-buzz" | Ch11 | -- |
+| Pointer walk | Replacing `base[i]` in a loop with a pointer stepped each iteration; exact when the index steps by ±1 and never wraps. | "pointer walk" | AppQ | Ch22 |
+| PBQP | Partitioned Boolean Quadratic Problem: register allocation as a cost vector per value plus a cost matrix per pair of related values. The production allocator of MinZ. | "PBQP allocation" | AppP | Ch23 |
+| Differential fuzzing | Testing a compiler by generating random programs, computing expected results with an independent oracle, and comparing them with the compiled code run on an emulator. | "differential fuzzing" | AppQ | Ch23 |
+| Mutation check | Deliberately breaking the compiler or the checker to confirm that the tests fail. | "mutation check" | AppQ | -- |
 
 ## F. Assembly Notation & Directives
 
@@ -118,7 +125,9 @@ Technical vocabulary used throughout *Coding the Impossible*. Terms are grouped 
 | Introspec (spke) | Coder, Life on Mars. Reverse-engineered Illusion. Authored Hype articles (technical analyses, GO WEST series, DOWN_HL). Coded Eager demo. | Ch01--Ch12, Ch15, Ch23 |
 | n1k-o | Musician, Skrju. Composed Eager soundtrack. Developed hybrid drum technique with Introspec. | Ch09, Ch12 |
 | diver4d | Coder, 4D+TBK (Triebkraft). GABBA demo (CAFe 2019). Pioneered video-editor sync workflow (Luma Fusion). | Ch09, Ch12 |
-| DenisGrachev | Coder. Old Tower, GLUF engine, Ringo engine, Dice Legends. RET-chaining technique. | Ch03, Ch08 |
+| DenisGrachev | Coder, RetroSouls. Games DreamWalker: Alter Ego 2 and MultiDude (NIRVANA, 2014), Old Tower (2018) and GLUF (2019) with their own multicolor routines, Ringo with his Ringo-8 engine (2022), Dice Legends. RET-chaining technique. | Ch03, Ch08 |
+| Einar Saukas | Coder. BIFROST* and NIRVANA multicolor engines; ZX0, ZX7 and RCS compression tools; ZXDB. | Ch08, Ch14, App C |
+| Andrew S. Owen | Coder. ZXodus Engine (2011), the first catalogued multicolor game engine. | Ch08 |
 | Robus | Coder. Z80 threading system, WAYHACK demo. | Ch12 |
 | psndcj (cyberjack) | Coder, 4D+TBK (Triebkraft). AY/TurboSound expertise. Break Space demo (Magen Fractal effect). | Ch01, Ch07, Ch14 |
 | Screamer (sq) | Coder, Skrju. Chunky pixel optimisation research (Born Dead #05, Hype). Development environment guide. | Ch01, Ch07 |
@@ -133,7 +142,8 @@ Technical vocabulary used throughout *Coding the Impossible*. Terms are grouped 
 | Eager (to live) | Introspec / Life on Mars | 2015 | Ch02, Ch03, Ch09, Ch10, Ch12 |
 | GABBA | diver4d / 4D+TBK | 2019 | Ch12 |
 | WAYHACK | Robus | -- | Ch12 |
-| Old Tower | DenisGrachev | -- | Ch08 |
+| Old Tower | DenisGrachev / RetroSouls (game) | 2018 | Ch08 |
+| GLUF | DenisGrachev / RetroSouls (game) | 2019 | Ch08 |
 | Lo-Fi Motion | -- | -- | Ch20 |
 
 ### Key Publications
@@ -143,13 +153,13 @@ Technical vocabulary used throughout *Coding the Impossible*. Terms are grouped 
 | Spectrum Expert (#01--#02) | Russian ZX disk magazine (1997--98). Dark's programming tutorials. | Ch01, Ch04, Ch05, Ch06, Ch10, Ch11 |
 | Hype | Russian online demoscene platform (hype.retroscene.org). Technical articles, making-ofs, debates. | Ch01--Ch12, Ch23 |
 | Born Dead | Russian demoscene newspaper. sq's chunky pixel research (#05, ~2001). | Ch07 |
-| Black Crow | Russian ZX scene magazine. Early multicolor documentation (#05, ~2001). | Ch08 |
+| Black Crow | Russian ZX scene magazine. Multicolor algorithm and example code (#05, ~2001). | Ch08 |
 
 ## H. Algorithms & Compression
 
 | Term | Definition | Canonical form | First | Also |
 |------|-----------|----------------|-------|------|
-| Shift-and-add multiply | Classic 8×8 unsigned multiply. Scan multiplier bits, shift-and-add. 196--204 T-states. | "shift-and-add multiply" | Ch04 | Ch05 |
+| Shift-and-add multiply | Classic 8×8 unsigned multiply. Scan multiplier bits, shift-and-add. 339--347 T-states (measured over all 65,536 input pairs). | "shift-and-add multiply" | Ch04 | Ch05 |
 | Square-table multiply | A×B = ((A+B)²−(A−B)²)/4 via lookup. ~61 T-states. Trades 512 bytes of tables for speed. | "square-table multiply" | Ch04 | Ch05, Ch07 |
 | Logarithmic division | log(A/B) = log(A)−log(B). Two table lookups + subtraction. ~50--70 T-states. Low precision. | "logarithmic division" | Ch04 | Ch05 |
 | Parabolic sine approximation | Approximate sine with parabola y = 1−2(x/π)². Max error ~5.6%. 256-byte table, signed. | "parabolic sine approximation" | Ch04 | Ch05, Ch06, Ch09 |
@@ -159,6 +169,7 @@ Technical vocabulary used throughout *Coding the Impossible*. Terms are grouped 
 | AABB collision | Axis-Aligned Bounding Box overlap test. Four comparisons: left-right and top-bottom for two rectangles. ~70--156 T-states. | "AABB" | Ch19 | Ch21 |
 | Backface culling | Skip back-facing polygons using cross-product normal Z-component test. ~500 T-states per face. | "backface culling" | Ch05 | -- |
 | ZX0 | Compression format by Einar Saukas. Excellent ratio, moderate decompression speed. | "ZX0" | Ch14 | Ch20 |
+| RCS | "Reverse Computer Screen" (Einar Saukas): reorders the bitmap bytes of a Spectrum screen column by column before compression, so a compressor sees each character cell's 8 bytes together. 110--775 bytes saved per loading screen with ZX0 in our measurements; decoders from 27 bytes. | "RCS" | Ch14 | App C |
 | LZ4 | Fast decompression (~34 T-states/byte). The choice for real-time streaming. | "LZ4" | Ch14 | -- |
 | Exomizer | High-ratio compressor for 8-bit platforms. Slow decompression. | "Exomizer" | Ch14 | -- |
 | MegaLZ | Compression format. Good ratio/speed balance. | "MegaLZ" | Ch14 | -- |

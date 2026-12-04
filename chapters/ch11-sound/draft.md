@@ -337,7 +337,7 @@ The resulting periods, computed for a *non-standard* AY clock of 1,520,640 Hz:
 ; 96 notes (8 octaves), C major / A minor
 ; Ivan Roshin (concept, 2001), oisee/siril (VTi implementation, 2009)
 natural_note_table:
-    ; Octave 1: every period divisible by 16!
+    ; Octave 1: C D E G A B divisible by 16 (not the sharps, not F)
     DW 2880, 2700, 2560, 2400, 2304, 2160
     DW 2025, 1920, 1800, 1728, 1620, 1536
     ; Octave 2
@@ -380,7 +380,7 @@ The key insight is that most main-scale periods are now divisible by 16. Here is
 | A#2  |  810   | 10     | 50.6 → 51            | No  |
 | B2   |  768   | 0      | 48                   | Yes |
 
-Seven of twelve notes divide cleanly -- all the natural notes of C major. Compare to the equal-tempered table where *none* do. On those seven notes the envelope and tone generators lock in phase, and the buzz-bass sounds pure.
+Seven of twelve notes divide cleanly: C, D, E, G, A and B -- six of the seven natural notes of C major; F is the exception (1080 = 16 × 67.5) -- plus D#. Compare to the equal-tempered table where *none* do. (Earlier editions said all seven natural notes divide; F does not.) On those seven notes the envelope and tone generators lock in phase, and the buzz-bass sounds pure.
 
 **The tradeoff:** this table is only correct for C major / A minor. To play in other keys, you change the AY clock frequency:
 
@@ -478,6 +478,114 @@ kick_period:  DW 0
 
 **Hi-hat:** Very short noise burst, high noise frequency (low R6 value), immediate volume cut after 1-2 frames.
 
+### How Fine Is the Pitch Grid?
+
+The tone period is an integer, so the AY can only play the frequencies `clock / (16 × N)`. The step between neighbouring periods N and N+1 is `1200 × log2((N+1)/N)` cents, and it grows as the pitch rises. With a 1.75 MHz AY clock (Pentagon; the 128K's 1.7734 MHz gives almost the same figures):
+
+| Pitch | Period N | Step to N+1 | Nearest period's error |
+|---|---|---|---|
+| 65 Hz (C2) | 1672 | 1.0 cents | 0.2 c |
+| 131 Hz (C3) | 835 | 2.1 c | 0.2 c |
+| 262 Hz (C4) | 417 | 4.1 c | 1.9 c |
+| 523 Hz (C5) | 209 | 8.3 c | 1.1 c |
+| 1 kHz | 109 | 15.8 c | 5.9 c |
+| 2 kHz | 55 | 31.2 c | 9.9 c |
+
+A trained ear notices a few cents in a sustained interval. So bass and middle registers are effectively continuous, while melodies above about 1 kHz are audibly quantised, and vibrato or slides up there move in visible steps.
+
+This decides when just intonation is worth the trouble. A just fifth (3:2) is 702.0 cents, an equal-tempered fifth 700.0: a 2-cent difference, below the period step from middle C upwards, so above about 260 Hz the two tunings of a fifth usually round to the *same* period. A just major third (5:4, 386.3 c) is 13.7 c flatter than the equal one, and a minor third 15.6 c sharper: those differences survive the rounding up to roughly 1 kHz and then drown in the grid.
+
+**Natural tone tables.** Integer periods have one property no other tuning method gives you on the AY: the ratio of two frequencies is exactly the inverse ratio of their periods. Periods 480, 384 and 320 sound at exactly 4:5:6 (227.9, 284.8 and 341.8 Hz at 1.75 MHz), a pure major triad with no beating at all, at whatever absolute pitch those numbers happen to give. A "natural" table chooses periods with small common factors for the chords a piece actually uses, rather than rounding equal-tempered frequencies. Table #5 below is the systematic version of this idea for buzz-bass; for tone chords alone, any set of periods in small integer ratios works, provided the absolute pitch is acceptable.
+
+### The Envelope as a Voice
+
+The buzz-bass above uses the envelope as an oscillator. Two refinements are worth knowing.
+
+**Its pitch grid is coarse.** The envelope period counts in units 16 times larger than the tone period, so its steps are 16 times wider at the same pitch. At 55 Hz the envelope period is 124 (1,750,000 / (256 × 124) = 55.1 Hz) and the step to 125 is 13.9 cents; at 82 Hz (E2) it is already 20.7 c. A saw-envelope bass line that sounds in tune on the low notes drifts audibly on the higher ones. Keep envelope bass in the lowest octave or two, or pick the key so that the bass notes land near integer envelope periods.
+
+**Sync-buzz: a tone as a crude formant.** With the channel's volume in envelope mode *and* its tone enabled in the mixer, the output is the envelope's sawtooth switched on and off by the tone's square wave. If the tone period is the envelope period divided exactly by an integer ratio --- tone period `N = 16 × E / k` --- the square wave runs at exactly k times the saw's frequency, locks to it, and imposes a burst of energy around k × f on the bass note. Change k (or slide N) and the "vowel" of the bass changes while its pitch stays put. It is a long way from a real formant filter, but on three channels it is a free second timbre:
+
+```z80 id:ch11_sync_buzz
+; Sync-buzz: sawtooth envelope at f, channel A tone at 8f gating it.
+; In: DE = envelope period E. Tone period = 2E, so 16*2E = 256*E/8.
+; 54 bytes; 573 T-states including all seven register writes and RET.
+sync_buzz:
+    push de
+    ld   a,11            ; R11: envelope period low
+    call ay_out
+    ld   e,d
+    ld   a,12            ; R12: envelope period high
+    call ay_out
+    pop  hl
+    add  hl,hl           ; HL = 2E
+    ld   e,l
+    ld   a,0             ; R0: tone A low
+    call ay_out
+    ld   e,h
+    ld   a,1             ; R1: tone A high
+    call ay_out
+    ld   e,$10
+    ld   a,8             ; R8: channel A volume from envelope
+    call ay_out
+    ld   e,%00111110
+    ld   a,7             ; R7: tone A on, everything else off
+    call ay_out
+    ld   e,$08
+    ld   a,13            ; R13: repeating saw; writing it restarts the envelope
+                         ; fall through
+ay_out:                  ; A = register, E = value
+    ld   bc,$FFFD
+    out  (c),a
+    ld   b,$BF
+    out  (c),e
+    ret
+```
+
+With E = 124, the saw sits at 55.1 Hz and the tone at 441 Hz. The ratio is exact only when 16E is divisible by k; for k = 8, any E works.
+
+### Drums Without a DAC
+
+Sampled drums (Appendix G) cost CPU time every sample. The synthesised kit costs a few register writes per frame:
+
+- **Kick:** a tone sweep from a short period to a long one (high to low pitch) over 3--5 frames, on a channel whose volume follows a single-decay envelope (shape $00). The envelope supplies the amplitude decay for free, so the per-frame work is only the period update.
+- **Snare:** noise plus a short tone at a mid pitch on the same channel, envelope decay, 2--4 frames; the tone gives the body, the noise the rattle.
+- **Hi-hat:** noise only, low R6, volume cut after one or two frames.
+
+All three need the mixer bit for their channel, and noise is shared by all channels of a chip: a hi-hat on one channel and a snare on another play the same noise pitch. With TurboSound each chip has its own noise generator, which is the main practical reason to put drums on the second chip.
+
+### Update Rate: 50 Hz Is Coarse for Glides
+
+A player called from the frame interrupt changes the registers 50 times a second. For steady notes that is plenty. For slides it is not: a one-octave glide lasting 100 ms has 5 updates at 50 Hz, steps of 240 cents each --- a staircase, clearly audible as such. At 300 Hz the same glide has 30 steps of 40 cents and sounds continuous, and kick-drum sweeps gain the same smoothness.
+
+The Spectrum has no timer interrupt besides the frame interrupt, so a faster rate means calling a small update routine at fixed points in the main loop (or in a timed effect's loop, where you know the T-state position anyway). The update itself is cheap:
+
+```z80 id:ch11_glide_step
+; One glide update on channel A: period += step, write R0/R1.
+; Call it 6 times per 50 Hz frame (300 Hz) for smooth slides.
+; 31 bytes; 160 T-states including RET.
+glide_step:
+    ld   hl,(period)     ; 16T
+    ld   de,(step)       ; 20T
+    add  hl,de           ; 11T
+    ld   (period),hl     ; 16T
+    ld   bc,$FFFD
+    xor  a               ; R0: tone A low
+    out  (c),a
+    ld   b,$BF
+    out  (c),l
+    ld   b,$FF
+    inc  a               ; R1: tone A high
+    out  (c),a
+    ld   b,$BF
+    out  (c),h
+    ret
+
+period: dw 417           ; middle C at 1.75 MHz
+step:   dw 4             ; about +16 cents per update at this pitch
+```
+
+Six calls per frame cost 960 T, 1.3% of a Pentagon frame. A constant period step is not a constant musical step (cents per step shrink as the period grows), so for long slides either scale the step with the period or step through a table of periods.
+
 ### Ornaments: Per-Frame Modulation
 
 An ornament is a table of per-frame offsets applied to the pitch or volume of a note. Ornaments give life to otherwise static square waves: vibrato, pitch slides, tremolo, attack/decay envelopes -- all accomplished by table lookup.
@@ -530,6 +638,17 @@ Or mix them for a wide stereo field:
 - Lead on chip 0 (left)
 - Counter-melody on chip 1 (right)
 - Drums split: kick on chip 0, snare/hi-hat on chip 1
+
+### Allocating Voices by Measured Weight
+
+When music is converted rather than composed for the chips (from MIDI or from a multi-channel source), there are often more simultaneous voices than channels, and something has to decide who plays. Assigning by source track ("track 1 to A0, track 2 to B0...") wastes channels on voices that are silent or nearly inaudible. A better rule allocates by *measured weight*:
+
+1. For each source voice and each frame, compute a weight: its loudness (the AY volume it would get) times a factor for its role --- bass and lead above pads, a note's attack above its tail.
+2. Each frame, sort the active voices by weight and give the channels to the heaviest ones.
+3. Add hysteresis: a voice that already owns a channel keeps it unless a newcomer outweighs it by a margin (say 25%), and a voice keeps the same channel, and preferably the same chip, from frame to frame. Without this, two voices of similar weight swap channels every frame and both sound chopped.
+4. Put voices that need the noise generator or the envelope on different chips, since each chip has only one of each.
+
+The weights are computed offline in the converter, not on the Spectrum; the player only plays the result. The same scheme scales unchanged to the Next's 3 × AY.
 
 What TurboSound changes musically is significant: on a single AY, the composer is constantly making sacrifices. You cannot have a sustained bass note, a lead melody, and a drum hit at the same time without channel-stealing. With TurboSound, you have room. Dedicated bass channel, dedicated drums, and four remaining voices for melody and harmony. The compromise era ends.
 

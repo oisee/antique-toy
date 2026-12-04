@@ -1,0 +1,4 @@
+; eZ80 ADL: copy IX to HL, all 24 bits, flags unchanged
+    push ix             ; \  9 cycles, 3 bytes
+    pop  hl             ; /
+    lea  hl, ix+0       ;    3 cycles, 3 bytes

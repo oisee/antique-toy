@@ -99,6 +99,8 @@ These techniques improve compression ratio by restructuring data before feeding 
 
 **Separate pixels from attributes.** A full 6,912-byte screen stored as one block forces the compressor to handle a transition from pixel data to attribute data at byte 6,144. Compress the 6,144-byte pixel block and the 768-byte attribute block separately. The attribute block, being highly repetitive, often compresses to under 200 bytes.
 
+**Reorder a screen by character cell (RCS).** Einar Saukas's RCS tool rewrites each third of the bitmap so that the eight bytes of every character cell are adjacent. On thirteen game loading screens it saved 110--775 bytes per screen with ZX0 (16% in total); generated patterns that already compress to a few dozen bytes gain nothing and can lose a few. Decoders range from 27 bytes (needs a 6,912-byte buffer) to a 112-byte integrated RCS+ZX0 decompressor. Measurements and decoder costs in Chapter 14.
+
 **Delta-encode animation frames.** Store the first frame in full. For each subsequent frame, store only the bytes that differ from the previous frame as (offset, value) pairs. Apply LZ compression to the delta stream. psndcj compressed 122 frames (843,264 bytes raw) into 10,512 bytes using this technique in Break Space.
 
 **Reorder data for locality.** Tile maps stored in row-major order may compress better if reordered so that similar tiles are adjacent. Sort sprite frames by visual similarity. Group repeated sub-patterns together.
@@ -397,8 +399,8 @@ Example: 8 loading screens with Exomizer at 48.3% ratio save 8 * 6912 * 0.517 = 
 
 ## See Also
 
-- **Chapter 14:** Full discussion of compression theory, Introspec's benchmark, ZX0 internals, and the delta + LZ pipeline.
+- **Chapter 14:** Full discussion of compression theory, Introspec's benchmark, ZX0 internals, RCS screen reordering, and the delta + LZ pipeline.
 - **Appendix B:** Sine table generation --- when tables are small enough, consider generating instead of compressing.
 - **Appendix A:** Z80 instruction reference --- LDIR, PUSH/POP, and other instructions used in decompressors.
 
-> **Sources:** Introspec "Data Compression for Modern Z80 Coding" (Hype, 2017); Introspec "Compression on the Spectrum: MegaLZ" (Hype, 2019); Einar Saukas, ZX0/ZX7/ZX1/ZX2 (github.com/einar-saukas); Break Space NFO (Thesuper, 2016)
+> **Sources:** Introspec "Data Compression for Modern Z80 Coding" (Hype, 2017); Introspec "Compression on the Spectrum: MegaLZ" (Hype, 2019); Einar Saukas, ZX0/ZX7/ZX1/ZX2 and RCS (github.com/einar-saukas); Break Space NFO (Thesuper, 2016)

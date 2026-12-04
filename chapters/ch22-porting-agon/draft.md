@@ -354,7 +354,7 @@ move_sprite:
     ret
 ```
 
-Each `RST $10` sends one byte to the VDP through MOS. The total CPU cost of moving a sprite is approximately 13 bytes sent x ~30 T-states per RST call = ~390 T-states. Compare that to the Spectrum's ~2,400 T-states for a full masked sprite draw. And the Agon version does not need background save/restore --- the VDP composites sprites over the background automatically.
+Each `RST $10` sends one byte to the VDP through MOS. The CPU-side cost per byte is a MOS call plus a UART write, a few dozen cycles when the UART can take the byte at once. But this routine sends 14 bytes, and the serial link to the VDP carries about 115,200 bytes per second (see "VDP Time Is the Budget" below): 14 bytes are about 122 microseconds of wire time, some 2,240 eZ80 cycles. Earlier editions put the cost at ~390 T-states by counting only the CPU side. Compare that to the Spectrum's ~2,400 T-states for a full masked sprite draw: the Agon still wins, because the VDP draws the sprite for you, but the win is in what the CPU no longer does, not in how quickly the command gets there. And the Agon version does not need background save/restore --- the VDP composites sprites over the background automatically.
 
 The trade-off: latency. The VDP processes commands asynchronously. Between sending the "move sprite" command and the sprite actually appearing at the new position, there is a serial transfer delay and a VDP processing delay. For smooth animation, you need to send all sprite updates early in the frame and trust that the VDP will process them before the next screen refresh.
 
@@ -630,6 +630,35 @@ On the Spectrum, abusing the stack pointer for fast screen fills (DI, set SP to 
 
 ---
 
+## VDP Time Is the Budget
+
+Porters arrive expecting the eZ80 to be the limit, because on the Spectrum the CPU always is. On the Agon it rarely is. The usual limit is the VDP: how many bytes the link can carry, and how much work the ESP32 must do to parse and execute them. Everything in this section follows from that, and none of it depends on the eZ80's cycle counts.
+
+**The link.** The eZ80 talks to the VDP over a UART at 1,152,000 baud (Appendix E). With 8 data bits, a start bit and a stop bit, that is 115,200 bytes per second at most:
+
+```text
+115,200 bytes/s / 50 frames/s = 2,304 bytes per 50 Hz frame
+115,200 bytes/s / 60 frames/s = 1,920 bytes per 60 Hz frame
+```
+
+That is the whole per-frame command budget, before the VDP has spent any time executing what it received. A 14-byte sprite move is 0.6% of a 50 Hz frame's link time; 100 sprite moves are 61%. A full-screen redraw by individual plot commands is out of the question. Count bytes the way you count T-states on the Spectrum.
+
+**Cost per parsed byte.** The VDP reads the stream one byte at a time and dispatches on it. A command with many parameter bytes costs link time for every byte and parse time for every byte, so the useful metric is *work per byte sent*. Commands that draw a large primitive from a few bytes (a filled rectangle, a bitmap blit, a tilemap scroll) are cheap; anything that sends per-pixel data every frame is expensive.
+
+**Buffered commands.** Current VDP firmware can store a command sequence in a VDP-side buffer and run it later from a short "call buffer" command. Upload the long, unchanging part of a frame's drawing once; each frame, send only the call and the few bytes that changed (positions, colours). This is the single largest saving available, because it moves bytes off the link entirely. Check the buffered-command section of the VDP documentation for your firmware version; the protocol has grown over time.
+
+**Fixed-size lists.** When the VDP holds a list that the CPU rewrites every frame --- per-scanline colour changes, a list of sprite positions, a table of signals for a raster effect --- keep its size fixed and overwrite entries in place, padding unused entries with no-ops. Each frame then sends the same number of bytes, the cost is predictable, and the VDP never has to free and reallocate memory in the middle of a frame.
+
+**Do not split a primitive across a stall.** If you stream a large drawing in chunks, end each chunk at a primitive boundary. A chunk that ends in the middle of an open primitive (a fill path that has been started but not closed) leaves the VDP waiting for the rest before it can draw anything, and the wait lands wherever the next chunk does. Close the primitive, then yield.
+
+**Prerecorded command streams.** For effects that are expensive to compute but cheap to draw, record the VDP command bytes for each frame to a file, then play the file back from the SD card: read a frame's bytes, send them, repeat. Two rules make this robust. Keep an index of frame start offsets, so playback can skip ahead when it falls behind instead of drifting out of sync with the music. And make every frame self-contained --- start it by setting every piece of VDP state it relies on (colours, graphics origin, current bitmap) --- so that skipping a frame can never leave the next one drawing with stale state.
+
+**Measure on the VDP side.** The eZ80 finishing its frame work early tells you nothing about when the VDP finishes drawing. Send a command that makes the VDP reply (a general poll or a read-back) at the end of a frame and time the reply: that measures the whole round trip. If the reply comes later than the frame, you are VDP-bound, and no eZ80 optimisation will help.
+
+These are practice lessons rather than benchmarks; the only numbers in this section are the link arithmetic, which you can check against your own board.
+
+---
+
 ## The Comparison Table
 
 Here is the side-by-side comparison of the same game on both platforms. These numbers are representative of the platformer built in Chapters 21--22.
@@ -644,7 +673,7 @@ Here is the side-by-side comparison of the same game on both platforms. These nu
 | **Music + SFX** | ~16 KB (PT3 + SFX tables) | ~20 KB (converted format + waveform data) |
 | **Total data** | ~76 KB (fits in 128 KB with banking) | ~160 KB (fits in 512 KB easily) |
 | **Compression needed?** | Yes, mandatory | No, optional |
-| **Sprite draw cost** | ~2,400 T/sprite (software) | ~400 T/sprite (VDP commands) |
+| **Sprite draw cost** | ~2,400 T/sprite (software) | ~14 link bytes/sprite move (~2,240 cycles of link time) |
 | **Scroll cost per frame** | ~15,000--30,000 T (software shift) | ~240 T (VDP offset command) |
 | **Frame budget** | ~71,680 T | ~368,640 T |
 | **Achievable fps** | 25--50 (depends on entity count) | 60 (VDP-limited, not CPU-limited) |
@@ -742,7 +771,7 @@ The eZ80 adds several instructions that Z80 programmers will appreciate. The mos
     LEA  IX,IY+ENT_SIZE    ; IX points to next entity
 ```
 
-On the Z80, this requires `PUSH IY` / `POP IX` / `LD DE,ENT_SIZE` / `ADD IX,DE` --- four instructions and 40+ T-states. LEA does it in one instruction.
+On the Z80, this requires `PUSH IY` / `POP IX` / `LD DE,ENT_SIZE` / `ADD IX,DE` --- four instructions, 54 T-states, and DE is clobbered. LEA does it in one instruction and 3 cycles (Appendix E).
 
 **TST (Test Immediate).** AND the accumulator with an immediate value and set flags, without modifying A:
 
@@ -769,6 +798,36 @@ On the Z80, multiplication requires a loop or a lookup table. MLT is a single in
 
 ---
 
+## Compiling for the Agon: What ADL Asks of a Compiler
+
+Everything above assumed you port by hand. A compiler for ADL mode has to get the same details right, and the MinZ compiler's eZ80 backend (Chapter 23; `mz -b ez80`, output is a MOS executable) is a useful catalogue of them, because each rule exists to prevent a wrong-code bug that its tests actually found:
+
+- **Pointers are 24 bits; integers stay narrow.** A `u16` in a register pair has an *unspecified* upper byte. Where a narrow value becomes part of an address (an array index added to a pointer), it must be zero- or sign-extended first: `OR A / SBC HL,HL` clears all 24 bits of HL in 3 cycles.
+- **Word arithmetic that is not address arithmetic uses `.S`.** `ADD.S HL,DE` computes the same low 16 bits and flags as the Z80 instruction. Its bits 16--23 are undefined, so the result is never used as an address.
+- **`LD (nn),HL` writes three bytes.** A 16-bit variable in memory cannot be stored with it without trampling the next byte; and `LD.SIL (nn),HL` is no fix, because it writes into the MBASE bank, not to the 24-bit address you meant. 16-bit stores go byte by byte.
+- **`LD H,D / LD L,E` copies 16 bits.** A full pointer copy needs `PUSH DE / POP HL` (8 cycles) or, from an index register, `LEA HL,IX+0` (3 cycles).
+- **`LDIR` and `CPIR` count with all 24 bits of BC.** A 16-bit count must be zero-extended first, or the loop runs for megabytes.
+- **Upper bytes are tracked.** After the conservative rules above produce correct code, a pass over the final assembly tracks, for each register pair, whether its upper byte is known zero, known sign extension, or dead, and deletes the widenings and saves it can prove unnecessary (Appendix Q.12).
+
+The payoff of `MLT` in compiled code is larger than in hand code, because without it a compiler falls back to a generic 32-bit multiply. MinZ's rotate-and-project micro-benchmark (two 16×8 products and a reciprocal multiply per vertex, written naturally in Nanz with 32-bit intermediate casts) ran at 22,548 cycles per vertex with generic 32-bit code; recognising the multiply shapes and emitting `MLT` sequences brought it to 631 cycles per vertex (667 for the same code in C), measured on `mze80` for this edition.
+
+The remaining gap to hand-written assembly is tracked with small "natural source" examples, each with a hand-written version of the same loop:
+
+| Example (MinZ test suite) | Compiled, cycles | Hand-written, cycles | Ratio |
+|---|---|---|---|
+| leaf loop, register allocation | 6,745 | 3,664 | 1.84 |
+| bounded index walk | 7,573 | 2,792 | 2.71 |
+| loop invariants, strength reduction | 9,319 | 3,233* | 2.88 |
+| loop around a call | 14,983 | 10,322 | 1.45 |
+| inlined multiply helper | 4,206 | 3,608* | 1.17 |
+| guarded range, narrow product | 4,276 | 3,894 | 1.10 |
+
+\* For these two, the "hand" figure is the compiler's output for the source after the wanted transformation was applied by hand.
+
+Measured on `mze80` (zero wait states, poisoned registers) with MinZ main of 2 December 2026. When these examples were introduced in late November the first four stood at 11,502, 10,769, 10,577 and 19,242 cycles (as recorded in the MinZ pull requests); register allocation in loops, pointer walks, byte-wise compares, carry-based fractions and store sinking (Appendix Q) closed part of the distance. The rest is still open: the compiler is between 1.1 and 2.9 times slower than hand code on these loops. If your Agon inner loop matters, it is still worth writing by hand --- and the techniques in Appendix Q are what to write.
+
+---
+
 ## Summary
 
 - The Agon Light 2 runs the same Z80 instruction set as the Spectrum, but with 24-bit addressing (ADL mode), 512 KB flat RAM, hardware sprites and tilemaps via the VDP coprocessor, and a ~5x larger frame budget.
@@ -781,6 +840,8 @@ On the Z80, multiplication requires a loop or a lookup table. MLT is a single in
 - **Spectrum tricks that still matter on Agon**: tight inner loops, register-efficient code, data-oriented struct layout, precomputed lookup tables.
 - **Each platform teaches different skills**: the Spectrum teaches cycle-level efficiency and creative constraint-solving; the Agon teaches system architecture, coprocessor communication, and data pipeline management.
 - **The eZ80 adds useful instructions**: LEA for address computation, MLT for hardware multiply, TST for non-destructive bit testing --- all simplifications that eliminate multi-instruction Z80 patterns.
+- **The VDP link is the real budget**: about 2,304 bytes per 50 Hz frame at 1,152,000 baud. Count bytes, buffer repeated command sequences on the VDP side, keep per-frame lists fixed-size, and make prerecorded frames self-contained so they can be skipped.
+- **Compiled ADL code** must respect 24-bit pointers, unspecified upper bytes, three-byte `LD (nn),rr` stores and 24-bit `LDIR` counts. A compiler that does (MinZ `-b ez80`) is within 1.1--2.9x of hand-written loops on its own gap examples, and `MLT` recognition was worth a factor of more than 30 on one multiply-heavy micro-benchmark.
 
 ---
 

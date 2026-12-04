@@ -1,0 +1,9 @@
+; Pointer walk: same stores, same order.
+    ld   hl, buf
+    ld   b, 16
+    xor  a
+.loop:
+    ld   (hl), a
+    inc  hl
+    inc  a
+    djnz .loop          ; 496T, 11 bytes

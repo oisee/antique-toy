@@ -1,0 +1,16 @@
+; Pixel-to-attribute when the scanline bits of H are known
+; Last scanline of a cell: H = 010TT111
+    ld   a, h          ; 4T   010TT111
+    rrca               ; 4T
+    rrca               ; 4T
+    rrca               ; 4T   111010TT
+    xor  $B0           ; 7T   010110TT = $58+TT
+    ld   h, a          ; 4T   --- 27T, 7 bytes
+
+; First scanline of a cell: H = 010TT000
+    ld   a, h          ; 4T   010TT000
+    rrca               ; 4T
+    rrca               ; 4T
+    rrca               ; 4T   000010TT
+    or   $58           ; 7T   010110TT
+    ld   h, a          ; 4T   --- 27T, 7 bytes

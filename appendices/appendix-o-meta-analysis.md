@@ -117,14 +117,14 @@ This is counterintuitive: a concrete ISA should be more verbose than an abstract
 
 ## O.12 The Z Flag Is Write-Only
 
-A surprising result from exhaustive GPU search: **no branchless Z→CY conversion exists on Z80**. The Z (zero) flag cannot be materialized into a register without a conditional branch.
+A result from exhaustive GPU search: **within the search pools, no branchless Z→CY conversion exists**. No ALU instruction reads the Z (zero) flag, so register-only code cannot move it into CY.
 
-This was verified by searching all instruction sequences up to length 8 with pools of 21--37 operations: no sequence maps Z=1→CY=1, Z=0→CY=0 without using a branch instruction.
+This was verified by searching all instruction sequences up to length 8 with pools of 21--37 register operations: no sequence maps Z=1→CY=1, Z=0→CY=0 without using a branch instruction. The pools contain no stack operations, and the stack is the way out: `PUSH AF : POP BC : LD A,C : RLCA : RLCA` (5 instructions, 33T) leaves CY = Z, checked in an emulator over all 65,536 `CP B` cases.
 
 **Why it matters:** The CY flag has `SBC A,A` (carry-to-mask, 4T). The Z flag has no equivalent. This makes CY the **only viable flag for branchless conditionals** on Z80:
 
 - CY → mask: `SBC A,A` (1 instruction, 4T) --- available
-- Z → mask: impossible branchlessly --- must use `JR Z/NZ`
+- Z → mask: only through the stack (`PUSH AF : POP BC : LD A,C : RLCA : RLCA : SBC A,A`, 37T), so in practice `JR Z/NZ`, or recompute equality as a carry: `SUB B : SUB 1 : SBC A,A` (15T) gives $FF iff A = B
 
 **Practical consequence:** Prefer `CP` (which sets CY for less-than) over `AND`/`OR`/`SUB` (which set Z for equality) when designing branchless logic. The carry flag is strictly more powerful than the zero flag for branchless programming.
 

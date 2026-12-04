@@ -452,7 +452,7 @@ The common thread: every technique eliminates something from the inner loop. Unr
 
 The Z80 runs at 3.5 MHz. You have 71,680 T-states per frame. Every T-state you save in the inner loop is a T-state you can spend on more pixels, more colours, more motion. The toolbox in this chapter is how you get there.
 
-In the chapters that follow, you will see each of these techniques at work in real demos --- the textured sphere of Illusion, the attribute tunnel of Eager, the multicolor engine of Old Tower. The goal of this chapter was to give you the vocabulary. Now let us see what the masters built with it.
+In the chapters that follow, you will see each of these techniques at work in real demos --- the textured sphere of Illusion, the attribute tunnel of Eager, the multicolor engines of Chapter 8. The goal of this chapter was to give you the vocabulary. Now let us see what the masters built with it.
 
 ---
 

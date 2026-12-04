@@ -28,7 +28,7 @@ The Z80 and its clones share an identical instruction set. The R800, eZ80, and Z
 
 ## 2. Z80N --- The Demoscener's Wish List
 
-The Z80N is the CPU in the ZX Spectrum Next. It was designed by Victor Trucco, Fabio Belavenuto, and the Next team --- people who had spent decades writing Z80 code and knew exactly where it hurt. Every new instruction addresses a specific, documented pain point from thirty years of Spectrum programming. The Z80N runs at 28 MHz (8x the original Spectrum clock) and adds roughly 40 new instructions, all encoded in previously-unused `$ED xx` opcode space.
+The Z80N is the CPU in the ZX Spectrum Next. It was designed by Victor Trucco, Fabio Belavenuto, and the Next team --- people who had spent decades writing Z80 code and knew exactly where it hurt. Every new instruction addresses a specific, documented pain point from thirty years of Spectrum programming. The Z80N runs at 28 MHz (8x the original Spectrum clock) and adds about thirty new instructions (29 entries in the table MinZ checks against the Next documentation, counting each `NEXTREG` and `ADD rr` form separately), all encoded in previously-unused `$ED xx` opcode space.
 
 The best way to understand the Z80N extensions is by the problem each instruction solves.
 
@@ -59,9 +59,10 @@ The single most CPU-intensive operation in any Spectrum game or demo is the mask
 | Instruction | Bytes | T | What it replaces |
 |-------------|-------|---|------------------|
 | `LDIX` | 2 | 16 | `LDI` but skips the copy if `(HL) == A`. One-instruction transparent copy: load A with the transparent colour, point HL at source, DE at destination, and each byte is copied only if it is not the transparent value. |
-| `LDDX` | 2 | 16 | Same as LDIX but decrementing (like `LDD`). |
+| `LDDX` | 2 | 16 | Like LDIX, but HL is *decremented* while DE is still *incremented* --- a mirrored copy, not a backwards one. |
 | `LDIRX` | 2 | 21/16 | Repeating LDIX. Hardware masked sprite blit in a single instruction. Copies BC bytes from (HL) to (DE), skipping any byte equal to A. 21T per byte while BC>0, 16T on the final iteration. |
-| `LDDRX` | 2 | 21/16 | Repeating LDDX. |
+| `LDDRX` | 2 | 21/16 | Repeating LDDX (HL down, DE up). |
+| `LDWS` | 2 | 14 | `(DE) = (HL)`, then `INC L` and `INC D`: copy one byte and step down a Layer 2 / screen column. |
 | `LDPIRX` | 2 | 21/16 | Pattern fill with transparency from an 8-byte aligned source. Reads from `(HL & $FFF8) + (E & 7)`, copies to (DE) if not equal to A, increments DE, decrements BC. Hardware tiled background renderer. 21T per byte while BC>0, 16T on the final iteration. |
 
 `LDIRX` alone replaces the most heavily optimised inner loop in decades of Spectrum game code. `LDPIRX` is even more exotic --- it treats the source as a repeating 8-byte pattern, effectively giving you a hardware tile renderer with transparency. Combined with the Next's Layer 2 and tilemap hardware, these instructions make the Spectrum Next a qualitatively different platform for sprite-heavy games.
@@ -108,9 +109,14 @@ These are enormously useful in fixed-point arithmetic, pixel sub-positioning, an
 | `ADD HL,A` | 2 | 8 | Add A to HL. Replaces the 5-instruction, 23T sequence: `ADD A,L : LD L,A : ADC A,H : SUB L : LD H,A` (or the equivalent using a spare register). |
 | `ADD DE,A` | 2 | 8 | Same as ADD HL,A but for DE. |
 | `ADD BC,A` | 2 | 8 | Same for BC. |
+| `ADD HL/DE/BC,nn` | 4 | 16 | Add a 16-bit immediate to a pair, flags unchanged. |
 | `NEXTREG reg,val` | 4 | 20 | Direct write to a Next hardware register. No I/O port setup needed. Replaces `LD BC,$243B : OUT (C),reg : LD BC,$253B : OUT (C),val` --- four instructions, 8 bytes, ~48T. |
 | `NEXTREG reg,A` | 3 | 17 | Write A to a Next hardware register. |
 | `OUTINB` | 2 | 16 | `OUT (C),(HL) : INC HL` combined. Useful for streaming data to I/O ports. |
+
+### Tool Support
+
+Since late 2026 the MinZ tools speak Z80N (the tables above were cross-checked against the T-states in MinZ's instruction table, which follows the Next documentation): `mza -t next` assembles the extended instructions (and refuses them on the plain Z80 target with a message that names the right one), `mzd --z80n` disassembles them, `mze --cpu z80n` runs them with their table T-states and models the MMU slot registers, and the compiler's `-b z80n` backend chooses `MUL D,E`, the barrel shifts, `ADD rr,A` and `TEST n` when they are cheaper than the Z80 sequence. sjasmplus has supported Z80N for longer (`--zxnext`). `mzx --model next` goes one step further and runs a headless ZX Spectrum Next subset (Z80N, MMU, CPU speeds, Layer 2, palettes, TurboSound, `.nex` loading); its sprites, copper, tilemap and esxDOS traps are documented in MinZ as not yet verified against the hardware documentation, so do not use them to settle a timing or register question.
 
 ### The Big Picture
 
@@ -194,7 +200,7 @@ The historical significance is immense. Without these clones, the ZX Spectrum ec
 | 24-bit mode | No | No | ADL mode | No |
 | Push immediate | No | `PUSH nn` (23T) | No | No |
 | Add 8-bit to 16-bit | No | `ADD HL/DE/BC, A` (8T) | No | No |
-| Test (non-destructive AND) | No | `TEST nn` (11T) | `TST` (7T) | No |
+| Test (non-destructive AND) | No | `TEST nn` (11T) | `TST A,n` (3 cycles) | No |
 | Hardware register I/O | No | `NEXTREG` (17-20T) | `IN0`/`OUT0` | No |
 | Designed for | General computing | ZX Spectrum Next | Embedded systems | MSX turboR |
 

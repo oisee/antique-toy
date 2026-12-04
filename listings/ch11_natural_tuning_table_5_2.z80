@@ -2,7 +2,7 @@
 ; 96 notes (8 octaves), C major / A minor
 ; Ivan Roshin (concept, 2001), oisee/siril (VTi implementation, 2009)
 natural_note_table:
-    ; Octave 1: every period divisible by 16!
+    ; Octave 1: C D E G A B divisible by 16 (not the sharps, not F)
     DW 2880, 2700, 2560, 2400, 2304, 2160
     DW 2025, 1920, 1800, 1728, 1620, 1536
     ; Octave 2

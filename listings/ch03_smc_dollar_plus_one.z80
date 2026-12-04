@@ -1,0 +1,4 @@
+.smc_counter:
+    ld   a, 0                    ; 7T — this 0 is the "variable"
+    inc  a                       ; 4T
+    ld   (.smc_counter + 1), a   ; 13T — write back to the operand byte

@@ -68,13 +68,15 @@ Each compound operation is a macro that expands to 1--3 Z80 instructions:
 | `XOR_B` | `XOR B` | 4T |
 | `ADD_B` | `ADD A,B` | 4T |
 | `SUB_B` | `SUB B` | 4T |
-| `MUL3` | `LD B,A : ADD A,A : ADD A,B` | 12T |
-| `MUL5` | `LD B,A : ADD A,A : ADD A,A : ADD A,B` | 16T |
-| `MUL7` | `LD B,A : ADD A,A : ADD A,B : ADD A,A : ADD A,B` | 20T |
+| `MUL3` | `LD C,A : ADD A,A : ADD A,C` | 12T |
+| `MUL5` | `LD C,A : ADD A,A : ADD A,A : ADD A,C` | 16T |
+| `MUL7` | `LD C,A : ADD A,A : ADD A,C : ADD A,A : ADD A,C` | 20T |
 | `SAVE` | `LD B,A` | 4T |
 | `NEG` | `NEG` | 8T |
 | `SBC_MASK` | `SBC A,A` | 4T |
 | `AND_F0` | `AND $F0` | 7T |
+
+In the search kernel (`cuda/z80_multitarget.cu`) B starts at 0 and only `SAVE` writes it; `MUL3/5/7` leave B alone. The expansions therefore use C as scratch --- an expansion through B (as printed in earlier versions) changes what a later `XOR_B`, `ADD_B` or `SUB_B` sees.
 
 The search enumerates all sequences of compound ops up to depth N, executes each on all 256 inputs, and compares against the target table. QuickCheck (4 inputs) rejects 99.99% instantly; survivors get full 256-input verification.
 
@@ -93,8 +95,11 @@ The rotation-addition pair is the minimal nonlinear basis for bit-level computat
 ## N.5 Practical Use: Runtime Table Generation
 
 ```z80
-; Generate 256-byte sqrt table (f4.4 format) at startup
-; Approximation: sqrt(f4.4) via MUL5 RLCA XOR_B — ±21, 91.8%
+; Generate a 256-byte table at startup (loop skeleton)
+; NOTE: "MUL5 RLCA XOR_B" is only the key part of the 5-op sqrt
+; sequence; the full sequence is not reproduced here. As printed,
+; this body is NOT a sqrt: max error 247 against sqrt(x)*16.
+; Put the complete search output between the markers.
 ; Table at sqrt_lut (256 bytes)
 generate_sqrt:
     LD   HL, sqrt_lut
@@ -114,11 +119,11 @@ generate_sqrt:
     POP  AF
     INC  A
     JR   NZ, .loop
-    RET                   ; 256 iterations, ~20 bytes code
+    RET                   ; 256 iterations, 18 bytes code
                           ; replaces 256 bytes ROM table
 ```
 
-**Trade-off:** ~6,000 T-states startup cost (256 iterations × ~24T each) to save 256 bytes of ROM. For a demo that runs millions of frames, this is negligible.
+**Trade-off:** 18,963 T-states startup cost as measured (256 iterations × 74T, most of it loop overhead: `PUSH AF`/`POP AF`, `LD (HL),A`, `INC HL`, `INC A`, `JR`) to save 256 bytes of ROM. For a demo that runs millions of frames, this is negligible.
 
 ---
 

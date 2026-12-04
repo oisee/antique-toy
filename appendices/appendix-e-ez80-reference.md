@@ -41,18 +41,22 @@ The eZ80 has two operating modes that control register width and address generat
 
 Individual instructions can override the current mode using suffix prefixes:
 
-| Suffix | Meaning | Register width | Address width |
-|--------|---------|----------------|---------------|
-| `.SIS` | Short Immediate, Short | 16-bit | 16-bit |
-| `.LIS` | Long Immediate, Short | 24-bit | 16-bit |
-| `.SIL` | Short Immediate, Long | 16-bit | 24-bit |
-| `.LIL` | Long Immediate, Long | 24-bit | 24-bit |
+| Suffix | Data/operation mode | Immediate field fetched |
+|--------|---------------------|-------------------------|
+| `.SIS` | Short (Z80: 16-bit registers, MBASE-based addresses) | 2 bytes |
+| `.LIS` | Long (ADL: 24-bit registers and addresses) | 2 bytes |
+| `.SIL` | Short | 3 bytes |
+| `.LIL` | Long | 3 bytes |
 
-The first letter (S/L) controls register width for that instruction. The third letter (S/L) controls address width. In ADL mode, `.SIS` forces an instruction to behave as standard Z80. In Z80 mode, `.LIL` forces an instruction to behave as full 24-bit.
+The first part (`.S`/`.L`) sets the mode the instruction executes in: register width, stack width, and how a memory address is formed. The second part (`IS`/`IL`) says how many bytes of immediate data or address follow the opcode. Assemblers accept the short forms `.S` and `.L` and add the immediate size the current mode implies. In ADL mode, `.SIS` makes an instruction behave as standard Z80; in Z80 mode, `.LIL` makes it behave as full 24-bit.
+
+Two traps found the hard way by compiler writers. A `.S` arithmetic instruction (`ADD.S HL,DE`) leaves bits 16--23 of the result undefined, so a 16-bit result must not later be used as a 24-bit address. And a `.SIL` store, `LD.SIL (Mmn),HL`, writes to the address {MBASE, mn}, not to the 24-bit address you wrote --- with MBASE = 0 that is bank 0, which on the Agon is flash, so the store simply disappears (UM0077, "Risks with Using the .SIL Suffix").
 
 ### Mode-Switching Calls and Jumps
 
 Calls and jumps can switch the processor mode at the target:
+
+The mode-switching forms depend on the mixed-memory flag MADL (set with `STMIX`); with MADL set, a mode-switching CALL also pushes a byte recording the caller's mode, so RET can switch back. The table summarises the common cases; for the exact stack frames see UM0077's "Mixed-Memory Mode Applications".
 
 | Instruction | Current mode | Target mode | Return address size |
 |-------------|-------------|-------------|---------------------|
@@ -82,6 +86,8 @@ Rule: if you must use Z80 mode, set MBASE once at startup and leave it alone. Be
 
 These instructions exist on the eZ80 but not on the standard Z80. They are the reason the eZ80 is more than just a Z80 with wider registers.
 
+Cycle counts are eZ80 CPU cycles in ADL mode with zero memory wait states, as listed in Zilog's eZ80 CPU user manual (UM0077) and re-measured for this edition on the `mze80` emulator. Earlier editions gave several counts that were too high (LEA 4, PEA 7, TST 4/7, IN0/OUT0 7, TSTIO 12, STMIX/RSMIX 4). Every eZ80 opcode fetch and memory access costs one cycle plus whatever wait states the memory system adds; on real hardware, measure.
+
 ### Arithmetic and Test
 
 | Instruction | Bytes | Cycles | Description |
@@ -90,36 +96,37 @@ These instructions exist on the eZ80 but not on the standard Z80. They are the r
 | `MLT DE` | 2 | 6 | 8x8 unsigned multiply: D * E -> DE |
 | `MLT HL` | 2 | 6 | 8x8 unsigned multiply: H * L -> HL |
 | `MLT SP` | 2 | 6 | 8x8 unsigned multiply: SPH * SPL -> SP (rarely useful) |
-| `TST A, n` | 3 | 7 | Test: A AND n, set flags, A unchanged |
-| `TST A, r` | 2 | 4 | Test: A AND r, set flags, A unchanged |
-| `TSTIO n` | 3 | 12 | Test I/O: (C) AND n, set flags |
+| `TST A, n` | 3 | 3 | Test: A AND n, set flags, A unchanged |
+| `TST A, r` | 2 | 2 | Test: A AND r, set flags, A unchanged |
+| `TST A, (HL)` | 2 | 3 | Test: A AND (HL), set flags, A unchanged |
+| `TSTIO n` | 3 | 4 | Test I/O: (C) AND n, set flags |
 
 ### Address Computation
 
 | Instruction | Bytes | Cycles | Description |
 |-------------|-------|--------|-------------|
-| `LEA BC, IX+d` | 3 | 4 | BC = IX + signed displacement d |
-| `LEA DE, IX+d` | 3 | 4 | DE = IX + d |
-| `LEA HL, IX+d` | 3 | 4 | HL = IX + d |
-| `LEA IX, IX+d` | 3 | 4 | IX = IX + d (add displacement to IX) |
-| `LEA BC, IY+d` | 3 | 4 | BC = IY + d |
-| `LEA DE, IY+d` | 3 | 4 | DE = IY + d |
-| `LEA HL, IY+d` | 3 | 4 | HL = IY + d |
-| `LEA IY, IY+d` | 3 | 4 | IY = IY + d (add displacement to IY) |
-| `PEA IX+d` | 3 | 7 | Push (IX + d) onto stack |
-| `PEA IY+d` | 3 | 7 | Push (IY + d) onto stack |
+| `LEA BC, IX+d` | 3 | 3 | BC = IX + signed displacement d |
+| `LEA DE, IX+d` | 3 | 3 | DE = IX + d |
+| `LEA HL, IX+d` | 3 | 3 | HL = IX + d |
+| `LEA IX, IX+d` | 3 | 3 | IX = IX + d (add displacement to IX) |
+| `LEA BC, IY+d` | 3 | 3 | BC = IY + d |
+| `LEA DE, IY+d` | 3 | 3 | DE = IY + d |
+| `LEA HL, IY+d` | 3 | 3 | HL = IY + d |
+| `LEA IY, IY+d` | 3 | 3 | IY = IY + d (add displacement to IY) |
+| `PEA IX+d` | 3 | 6 | Push (IX + d) onto stack (3 bytes in ADL) |
+| `PEA IY+d` | 3 | 6 | Push (IY + d) onto stack (3 bytes in ADL) |
 
-LEA computes an effective address without performing a memory access --- it is pure register arithmetic. On the standard Z80, computing `HL = IX + 5` requires a multi-instruction sequence (`PUSH IX / POP HL / LD DE,5 / ADD HL,DE`). LEA does it in a single instruction at 4 cycles.
+LEA computes an effective address without performing a memory access --- it is pure register arithmetic. On the standard Z80, computing `HL = IX + 5` requires a multi-instruction sequence (`PUSH IX / POP HL / LD DE,5 / ADD HL,DE`). LEA does it in a single instruction at 3 cycles. `LEA HL,IX+0` is also the cheapest exact 24-bit copy of an index register: `PUSH IX / POP HL` costs 9 cycles (Appendix Q.10).
 
 ### I/O and System
 
 | Instruction | Bytes | Cycles | Description |
 |-------------|-------|--------|-------------|
-| `IN0 r, (n)` | 3 | 7 | Read from internal I/O port (8-bit address) |
-| `OUT0 (n), r` | 3 | 7 | Write to internal I/O port (8-bit address) |
+| `IN0 r, (n)` | 3 | 4 | Read from internal I/O port (8-bit address) |
+| `OUT0 (n), r` | 3 | 4 | Write to internal I/O port (8-bit address) |
 | `SLP` | 2 | -- | Sleep: halt CPU until interrupt (lower power than HALT) |
-| `STMIX` | 2 | 4 | Set mixed-mode flag (enable ADL/Z80 interleaving) |
-| `RSMIX` | 2 | 4 | Reset mixed-mode flag |
+| `STMIX` | 2 | 2 | Set mixed-mode flag (enable ADL/Z80 interleaving) |
+| `RSMIX` | 2 | 2 | Reset mixed-mode flag |
 
 IN0/OUT0 use an 8-bit port address (unlike the standard IN/OUT which can use 16-bit port addresses via BC). They are designed for the eZ80's internal peripherals and are rarely used in Agon game code.
 
@@ -129,11 +136,11 @@ IN0/OUT0 use an 8-bit port address (unlike the standard IN/OUT which can use 16-
 
 Of all the eZ80's new instructions, MLT is the most impactful for game and demo code. It performs an 8x8 unsigned multiply in a single instruction.
 
-On the standard Z80, 8x8 multiplication requires a shift-and-add loop:
+On the standard Z80, 8x8 multiplication requires a shift-and-add loop. (Earlier editions printed this loop without the final `RR C`, which loses the last low bit of the product --- 13 × 11 came out as $001E instead of $008F --- and quoted ~200 T. Corrected and measured over 406 operand pairs, including 255 × 255.)
 
 ```z80
 ; Z80: 8x8 unsigned multiply (B * C -> A:C)
-; Cost: 196-204 T-states, 14 bytes
+; Cost: 339-347 T-states including RET, 15 bytes (measured with mze)
 mulu_z80:
     ld   a, 0           ; 7T   clear accumulator
     ld   d, 8           ; 7T   8 bits
@@ -146,7 +153,8 @@ mulu_z80:
     rra                 ; 4T   shift result right
     dec  d              ; 4T
     jr   nz, .loop      ; 12T
-    ret                 ; 10T  ~200 T-states total
+    rr   c              ; 8T   last product bit into C
+    ret                 ; 10T
 ```
 
 On the eZ80:
@@ -185,7 +193,7 @@ Six cycles. Two bytes. No loop, no carry management, no temporary registers. The
 | Address width | 16-bit (64 KB visible) | 24-bit (16 MB, 512 KB populated) |
 | Register width | 16-bit | 16-bit (Z80 mode) or 24-bit (ADL mode) |
 | Stack per PUSH/CALL | 2 bytes | 2 bytes (Z80 mode) or 3 bytes (ADL mode) |
-| Multiply instruction | None (shift-and-add loop, ~200T) | MLT rr (6 cycles) |
+| Multiply instruction | None (shift-and-add loop, ~200--350T) | MLT rr (6 cycles) |
 | RAM | 128 KB banked (8 x 16 KB pages) | 512 KB flat |
 | RAM access model | Bank switching via port $7FFD | Flat 24-bit addressing |
 | Video | ULA: direct memory-mapped at $4000 | VDP (ESP32): command-based via UART |
@@ -219,7 +227,7 @@ At 18.432 MHz and 50 Hz refresh:
 18,432,000 cycles/sec / 50 frames/sec = 368,640 cycles/frame
 ```
 
-Compare with Pentagon (3.5 MHz, 50 Hz): 71,680 T-states/frame. The Agon has roughly **5.1x** the per-frame budget. But since many eZ80 instructions also execute in fewer cycles than their Z80 equivalents, effective throughput for typical code is 5x--20x greater.
+Compare with Pentagon (3.5 MHz, 50 Hz): 71,680 T-states/frame. The Agon has roughly **5.1x** the per-frame budget. Most eZ80 instructions also take fewer cycles than their Z80 equivalents (a register `LD` is 1 cycle against 4 T, `ADD HL,DE` 1 against 11), so for CPU-bound code the effective speed-up is several times larger than 5x; how much larger depends on memory wait states on the real board, which this edition did not measure. For graphics-heavy programs the CPU is usually not the limit at all --- the VDP is (Chapter 22).
 
 ### MOS API
 

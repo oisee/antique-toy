@@ -1,7 +1,7 @@
 ; DIVU111 -- 8-bit unsigned divide
 ; Input:  B = dividend, C = divisor
 ; Output: B = quotient, A = remainder
-; Cost:   236-244 T-states (Pentagon)
+; Cost:   368-392 T-states incl. RET (Pentagon, measured)
 ;
 ; From Dark / X-Trade, Spectrum Expert #01 (1997)
 

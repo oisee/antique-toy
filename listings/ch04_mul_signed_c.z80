@@ -1,0 +1,8 @@
+; mul_signed_c — signed multiply with A,C inputs
+; Input:  A = signed multiplicand, C = signed multiplier
+; Output: HL = signed 16-bit result
+; Cost:   451-490 T-states incl. RET (Pentagon, measured)
+
+mul_signed_c:
+    ld   b, a            ; 4T
+    jr   mul_signed      ; 12T  fall through to mul_signed

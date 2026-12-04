@@ -104,6 +104,7 @@ def version_string(v):
 
 
 DISCLAIMER_FILE = ROOT / "disclaimer.md"
+ACKNOWLEDGEMENTS_FILE = ROOT / "acknowledgements.md"   # front matter, EN edition
 
 # Regex matching tagged code fences: ```lang src:path [lines:N..M]
 _TAGGED_SRC_RE = re.compile(
@@ -208,7 +209,7 @@ def strip_fence_tags(text):
 
 
 def combine_chapters(chapter_glob=CHAPTER_GLOB, extra_files=EXTRA_FILES,
-                     appendix_glob=APPENDIX_GLOB):
+                     appendix_glob=APPENDIX_GLOB, front_matter=()):
     """Concatenate all chapters + extras into a single markdown string."""
     chapters = sorted(glob(str(ROOT / chapter_glob)))
     if not chapters:
@@ -220,6 +221,12 @@ def combine_chapters(chapter_glob=CHAPTER_GLOB, extra_files=EXTRA_FILES,
     # Prepend disclaimer page if it exists
     if DISCLAIMER_FILE.exists():
         parts.append(DISCLAIMER_FILE.read_text(encoding='utf-8'))
+
+    # Front matter (acknowledgements) before chapter 1
+    for path in front_matter:
+        if Path(path).exists():
+            parts.append(Path(path).read_text(encoding='utf-8'))
+            parts.append("\n\\newpage\n")
 
     for i, path in enumerate(chapters):
         with open(path, encoding="utf-8") as f:
@@ -244,6 +251,29 @@ def combine_chapters(chapter_glob=CHAPTER_GLOB, extra_files=EXTRA_FILES,
             parts.append(f.read())
 
     return "\n".join(parts)
+
+
+_IMAGE_RE = re.compile(r'!\[[^\]]*\]\(([^)\s]+)')
+
+
+def normalise_image_paths(text):
+    """Make chapter-relative image paths resolve from the repository root.
+
+    Chapters live two levels down (chapters/chNN-x/draft.md) and may refer to
+    ../../build/screenshots/... or ../../illustrations/output/...; in the
+    combined markdown, pandoc resolves paths against --resource-path=ROOT, so
+    any leading ../../ must go. (Before v31 only ../../build/ was rewritten,
+    and every ../../illustrations/ figure was silently dropped from the PDF
+    and EPUB.)
+    """
+    return re.sub(r'(!\[[^\]]*\]\()(?:\.\./)+', r'\1', text)
+
+
+def check_images(text):
+    """Return (referenced, missing) image paths for the combined markdown."""
+    refs = _IMAGE_RE.findall(text)
+    missing = [r for r in refs if not (ROOT / r).exists()]
+    return refs, missing
 
 
 def write_metadata(vs, vtag="", paper="a4", title=TITLE, subtitle=SUBTITLE, lang=LANG):
@@ -371,6 +401,8 @@ def main():
     parser.add_argument("--bump", action="store_true", help="Bump version (v9 → v10)")
     parser.add_argument("--no-increment", action="store_true", help="Don't update last_build timestamp")
     parser.add_argument("--no-changelog", action="store_true", help="Skip changelog appendix")
+    parser.add_argument("--strict-images", action="store_true",
+                        help="Fail if any referenced image is missing")
     args = parser.parse_args()
 
     # Default to --all if nothing specified
@@ -418,7 +450,9 @@ def main():
 
     # Prepare
     BUILD_DIR.mkdir(exist_ok=True)
-    text = combine_chapters(build_chapter_glob, build_extra_files, build_appendix_glob)
+    front = [ACKNOWLEDGEMENTS_FILE] if args.lang == "en" else []
+    text = combine_chapters(build_chapter_glob, build_extra_files, build_appendix_glob,
+                            front_matter=front)
 
     # Resolve src:-tagged code blocks with fresh source content
     text = preprocess_listings(text)
@@ -426,8 +460,28 @@ def main():
     # Strip custom fence tags (id:, src:, lines:) so pandoc sees clean fences
     text = strip_fence_tags(text)
 
-    # Fix image paths: chapters use ../../build/ which breaks in combined.md
-    text = text.replace('../../build/', 'build/')
+    # Fix image paths: chapters use ../../build/ and ../../illustrations/,
+    # which break in combined.md (resolved against ROOT)
+    text = normalise_image_paths(text)
+
+    # Pandoc does not fail on a missing image: it prints a warning and puts
+    # the caption in its place. Check up front and say what is missing.
+    refs, missing = check_images(text)
+    print(f"  Images: {len(refs)} referenced, {len(refs) - len(missing)} found")
+    if missing:
+        print(f"  WARNING: {len(missing)} image(s) missing --- the output will show captions instead:",
+              file=sys.stderr)
+        for m in missing:
+            print(f"    {m}", file=sys.stderr)
+        if any(m.startswith('build/screenshots/') for m in missing):
+            print("  Generate screenshots first: python3 tools/screenshots.py "
+                  "(and --prototypes for the browser prototypes)", file=sys.stderr)
+        if args.strict_images:
+            sys.exit(1)
+    n_mermaid = len(re.findall(r'^```\{\.mermaid\}', text, flags=re.MULTILINE))
+    if n_mermaid and not _mermaid_filter():
+        print(f"  WARNING: mermaid-filter not found --- {n_mermaid} mermaid diagram(s) "
+              "will appear as code blocks", file=sys.stderr)
 
     # Append changelog appendix (EN only, manually maintained CHANGELOG.md)
     if args.lang == "en" and not args.no_changelog and CHANGELOG_FILE.exists():

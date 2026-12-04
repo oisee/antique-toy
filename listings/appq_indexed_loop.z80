@@ -1,0 +1,12 @@
+; Indexed: buf[i] = i for i = 0..15
+    ld   b, 0
+.loop:
+    ld   hl, buf
+    ld   e, b
+    ld   d, 0
+    add  hl, de         ; recompute buf + i every time
+    ld   (hl), b
+    inc  b
+    ld   a, b
+    cp   16
+    jr   c, .loop       ; 1058T, 16 bytes

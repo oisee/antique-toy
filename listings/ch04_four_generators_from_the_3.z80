@@ -1,6 +1,6 @@
 ; 16-bit XORshift PRNG
 ; Quality: Mediocre -- visible diagonal patterns in bitmap tests
-; Size:    ~25 bytes
+; Size:    21 bytes
 ; Output:  A = pseudo-random byte (H or L)
 ; Period:  65535
 

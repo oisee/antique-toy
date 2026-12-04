@@ -1,7 +1,9 @@
 ; Chapter 4: 8-bit Multiplication (Dark's method from Spectrum Expert #01)
-; Method 1: Shift-and-add from LSB
+; Method 1 variant: shift-and-add, result in HL
 ; Multiplies B * C, result in HL
-; 196-204 T-states (Pentagon)
+; MSB-first shift-and-add over HL (v31: the earlier draft of this file was
+; unfinished and gave wrong products). Cost: 382-430 T including RET
+; (measured with mze, all B and every third C checked).
 ;
 ; Assembles with: mza --target zxspectrum
 
@@ -28,34 +30,25 @@ start:
 ; MULU8 — 8×8 unsigned multiply
 ; Input:  B = multiplicand, C = multiplier
 ; Output: HL = B * C (16-bit result)
-; Destroys: A, B, C
+; Destroys: B, C, DE
 ;
 ; From Dark / X-Trade, Spectrum Expert #01 (1997)
 ; Method: shift-and-add, scanning multiplier from LSB
 ; ============================================================
 mulu8:
-    ld   h, 0
-    ld   l, h           ; HL = 0 (accumulator)
-    ld   a, 8           ; 8 bits to process
+    ld   hl, 0          ; 10T  HL = 0 (accumulator)
+    ld   d, h           ; 4T
+    ld   e, b           ; 4T   DE = multiplicand
+    ld   b, 8           ; 7T   8 bits to process
 
 .bit:
-    rr   c              ; shift LSB of C into carry
-    jr   nc, .noadd     ; if bit was 0, skip add
-    add  hl, bc         ; ... wait, we need B in the right position
-
-    ; Actually, Dark's method works differently. Let me implement
-    ; the standard shift-and-add properly:
-    ;   result = 0
-    ;   for each bit of multiplier (from LSB):
-    ;     if bit set: result += multiplicand
-    ;     shift multiplicand left (or shift result right)
-
+    add  hl, hl         ; 11T  shift result left
+    sla  c              ; 8T   next multiplier bit (MSB first) into carry
+    jr   nc, .noadd     ; 12/7T
+    add  hl, de         ; 11T  bit set: add multiplicand
 .noadd:
-    sla  b              ; shift multiplicand left (into higher bits)
-                        ; Note: this only works for first 8 bits
-    dec  a
-    jr   nz, .bit
-    ret
+    djnz .bit           ; 13/8T
+    ret                 ; 10T
 
 ; ============================================================
 ; MULU8_FAST — Square table method (Dark's "fast" method)

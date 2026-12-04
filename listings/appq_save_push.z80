@@ -1,0 +1,4 @@
+    push de             ; 11T
+    ld   de, $1234      ; ... DE needed for something else
+    ld   a, (de)
+    pop  de             ; 10T   38T total

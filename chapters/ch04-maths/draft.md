@@ -23,7 +23,7 @@ Here is Dark's 8x8 unsigned multiply. Input: B times C. Result in A (high byte) 
 ; MULU112 -- 8x8 unsigned multiply
 ; Input:  B = multiplicand, C = multiplier
 ; Output: A:C = B * C (16-bit result, A=high, C=low)
-; Cost:   196-204 T-states (Pentagon)
+; Cost:   339-347 T-states incl. RET (Pentagon, measured)
 ;
 ; From Dark / X-Trade, Spectrum Expert #01 (1997)
 
@@ -41,16 +41,17 @@ mulu112:
                         ;   back into C via the next RR C)
     dec  d
     jr   nz, .loop
+    rr   c              ; move the last product bit into C
     ret
 ```
 
-Study this carefully. The `RRA` instruction shifts A right, but also pushes A's lowest bit into the carry flag. On the next iteration, `RR C` rotates that carry into the top of C. So the low bits of the product gradually assemble in C, while the high bits accumulate in A. After eight iterations, the full 16-bit result sits in A:C.
+Study this carefully. The `RRA` instruction shifts A right, but also pushes A's lowest bit into the carry flag. On the next iteration, `RR C` rotates that carry into the top of C. So the low bits of the product gradually assemble in C, while the high bits accumulate in A. The bit shifted out by the eighth `RRA` still needs one more `RR C` after the loop; without it the low byte comes out shifted and carries a stray copy of the entry carry (checked over all 65,536 inputs: the loop alone gives a wrong product for 64,256 of them with carry clear on entry, 65,408 with carry set; with the final `RR C` all are correct, whatever the entry carry).
 
-The cost is 196 to 204 T-states depending on how many multiplier bits are set -- each set bit costs one extra `ADD A,B` (4 T-states). The example at `chapters/ch04-maths/examples/multiply8.a80` shows a variant returning the result in HL.
+The cost is 339 to 347 T-states including the `RET`, measured in an emulator. A set bit is slightly *cheaper* than a clear one: the not-taken `JR NC` (7T) plus `ADD A,B` (4T) is one T-state less than the taken jump (12T). (Dark's own figure for MULU112 is 196--204 T-states; the looped listing here does not reach it.) The example at `chapters/ch04-maths/examples/multiply8.a80` shows a variant returning the result in HL.
 
 <!-- Screenshot removed: result is border colour only, not capturable as static image -->
 
-For 16x16 producing a 32-bit result, Dark's MULU224 runs in 730 to 826 T-states. In practice, demoscene 3D engines avoid full 16x16 multiplies by keeping coordinates in 8.8 fixed-point and using 8x8 multiplies where possible.
+For 16x16 producing a 32-bit result, Dark gives 730 to 826 T-states for his MULU224 (not re-measured here). In practice, demoscene 3D engines avoid full 16x16 multiplies by keeping coordinates in 8.8 fixed-point and using 8x8 multiplies where possible.
 
 <!-- figure: ch04_multiply_walkthrough -->
 ![Shift-and-add 8x8 multiply walkthrough](illustrations/output/ch04_multiply_walkthrough.png)
@@ -63,16 +64,18 @@ Dark's second method trades memory for speed, exploiting an algebraic identity t
 A * B = ((A+B)^2 - (A-B)^2) / 4
 ```
 
-Pre-compute a table of n^2/4 values, and multiplication becomes two lookups and a subtraction -- approximately 61 T-states, more than three times faster than shift-and-add.
+Pre-compute a table of n^2/4 values, and multiplication becomes two lookups and a subtraction -- 128 to 134 T-states measured for the listing below, about 2.6 times faster than the shift-and-add loop.
 
-You need a 512-byte table of (n^2/4) for n = 0 to 511, page-aligned for single-register indexing. The table must be 512 bytes because (A+B) can reach 510.
+You need floor(n^2/4) for n = 0 to 511, because (A+B) can reach 510. The values are 16-bit, so that is 1KB: four page-aligned 256-byte pages (low bytes and high bytes for n = 0..255, then the same for n = 256..511), indexed with a single register.
 
 ```z80 id:ch04_method_2_square_table_lookup_2
 ; MULU_FAST -- Square table multiply
 ; Input:  B, C = unsigned 8-bit factors
 ; Output: HL = B * C (16-bit result)
-; Cost:   ~61 T-states (Pentagon)
-; Requires: sq_table = 512-byte table of n^2/4, page-aligned
+; Cost:   128-134 T-states incl. RET (Pentagon, measured)
+; Requires: sq_table = 4 aligned pages of floor(n^2/4):
+;           +0 low bytes n=0..255,   +256 high bytes n=0..255,
+;           +512 low bytes n=256..511, +768 high bytes n=256..511
 ;
 ; A*B = ((A+B)^2 - (A-B)^2) / 4
 
@@ -81,6 +84,10 @@ mulu_fast:
     ld   a, b
     add  a, c              ; A = B + C (may overflow into carry)
     ld   l, a
+    jr   nc, .lo
+    inc  h                 ; B + C >= 256: use the upper page pair
+    inc  h
+.lo:
     ld   e, (hl)           ; look up (B+C)^2/4 low byte
     inc  h
     ld   d, (hl)           ; look up (B+C)^2/4 high byte
@@ -91,7 +98,7 @@ mulu_fast:
     neg                    ; take absolute value
 .pos:
     ld   l, a
-    dec  h
+    ld   h, sq_table >> 8  ; |B-C| <= 255: lower page pair
     ld   a, e
     sub  (hl)              ; subtract (B-C)^2/4 low byte
     ld   e, a
@@ -104,7 +111,7 @@ mulu_fast:
     ret
 ```
 
-The trade-off? Dark is characteristically honest: **"Choose: speed or accuracy."** The table stores integer values of n^2/4, so there is a rounding error of up to 0.25 per lookup. For large values this is negligible. For the small coordinate deltas in 3D rotation, the error produces visible vertex jitter. With shift-and-add, the rotation is perfectly smooth.
+The trade-off? Dark is characteristically honest: **"Choose: speed or accuracy."** The table stores integer values of n^2/4, which drops up to 0.25 per lookup -- but for integer inputs the two drops cancel, because B+C and B-C are both even or both odd. Checked over all 65,536 input pairs, the listing above returns the exact product. (An earlier version of this listing ignored the carry from `ADD A,C` and used a single page pair; it was wrong for all 32,640 pairs with B+C >= 256.) Whatever accuracy loss Dark saw in *Illusion* must come from somewhere other than the quarter-square identity itself, such as reduced-precision tables; we have not reproduced it.
 
 For texture mapping, plasma, scrollers -- use the fast multiply. For wireframe 3D where the eye tracks individual vertices -- stick with shift-and-add. Dark knew this because he had tried both in *Illusion*.
 
@@ -148,7 +155,7 @@ The algorithm: XOR the two inputs to determine the result sign, take absolute va
 ; mul_signed — 8x8 signed multiply
 ; Input:  B = signed multiplicand, C = signed multiplier
 ; Output: HL = signed 16-bit result
-; Cost:   ~240-260 T-states (Pentagon)
+; Cost:   435-474 T-states incl. RET (Pentagon, measured)
 ;
 ; Algorithm: determine sign, abs both, unsigned multiply, negate if needed.
 
@@ -184,6 +191,7 @@ mul_signed:
     rra
     dec  d
     jr   nz, .mul_loop
+    rr   c               ; last product bit into C
 
     ; A:C = unsigned product. Move to HL.
     ld   h, a
@@ -204,7 +212,7 @@ mul_signed:
     ret
 ```
 
-The core is the same shift-and-add loop from `mulu112`, wrapped with sign detection and conditional negation. The overhead is ~40-60 T-states beyond the unsigned multiply, depending on how many operands need negation.
+The core is the same shift-and-add loop from `mulu112`, wrapped with sign detection and conditional negation. Checked over all 65,536 signed input pairs. The overhead is 96--127 T-states beyond the unsigned multiply (measured), depending on how many operands need negation.
 
 ### `mul_signed_c` --- Thin Wrapper for Backface Culling
 
@@ -214,7 +222,7 @@ Chapter 5's backface culling passes the first operand in A rather than B. A thin
 ; mul_signed_c — signed multiply with A,C inputs
 ; Input:  A = signed multiplicand, C = signed multiplier
 ; Output: HL = signed 16-bit result
-; Cost:   ~250-270 T-states (Pentagon)
+; Cost:   451-490 T-states incl. RET (Pentagon, measured)
 
 mul_signed_c:
     ld   b, a            ; 4T
@@ -225,12 +233,12 @@ mul_signed_c:
 
 | Routine | Input | Result | T-states | Notes |
 |---------|-------|--------|----------|-------|
-| `mulu112` (unsigned) | B, C | A:C (16-bit) | 196--204 | Chapter 4 shift-and-add |
-| `mulu_fast` (square table) | B, C | HL (16-bit) | ~61 | Needs 512-byte table; rounding error |
-| `mul_signed` | B, C (signed) | HL (signed 16-bit) | ~240--260 | Sign handling adds ~40--60T |
-| `mul_signed_c` | A, C (signed) | HL (signed 16-bit) | ~250--270 | Wrapper for backface culling |
+| `mulu112` (unsigned) | B, C | A:C (16-bit) | 339--347 | Chapter 4 shift-and-add |
+| `mulu_fast` (square table) | B, C | HL (16-bit) | 128--134 | Needs 1KB table; exact |
+| `mul_signed` | B, C (signed) | HL (signed 16-bit) | 435--474 | Sign handling adds 96--127T |
+| `mul_signed_c` | A, C (signed) | HL (signed 16-bit) | 451--490 | Wrapper for backface culling |
 
-The signed multiply is roughly 25% more expensive than unsigned. For a wireframe cube with 8 vertices and 6 multiplies per axis rotation (12 total per full 3D rotation), the per-vertex cost is ~3,120 T-states --- still comfortably within the frame budget.
+(All figures measured in an emulator, including `RET`, excluding the `CALL`.) The signed multiply is roughly a third more expensive than unsigned. For a wireframe cube with 8 vertices and 6 multiplies per axis rotation (12 total per full 3D rotation), the per-vertex cost is ~5,500 T-states --- about 44,000 for the cube, which still fits the frame budget but leaves little room.
 
 The rotation matrices in Chapter 5 call `mul_signed` six times per vertex for Z-axis and perspective, and `mul_signed_c` twice per face for backface culling. Now you know exactly what those calls do.
 
@@ -289,7 +297,7 @@ Binary long division. Start with a zeroed accumulator. The dividend shifts in fr
 ; DIVU111 -- 8-bit unsigned divide
 ; Input:  B = dividend, C = divisor
 ; Output: B = quotient, A = remainder
-; Cost:   236-244 T-states (Pentagon)
+; Cost:   368-392 T-states incl. RET (Pentagon, measured)
 ;
 ; From Dark / X-Trade, Spectrum Expert #01 (1997)
 
@@ -313,7 +321,7 @@ divu111:
 
 The `INC B` to set the quotient bit is a neat trick: B was just shifted left by `SLA B`, so bit 0 is guaranteed zero. `INC B` sets it without affecting other bits -- cheaper than `OR` or `SET`.
 
-The 16-bit version (DIVU222) costs 938 to 1034 T-states. A thousand T-states for a single divide. With a frame budget of ~70,000 T-states, you can afford perhaps 70 divides per frame -- doing nothing else. This is why demoscene 3D engines go to extreme lengths to avoid division.
+The listing is correct for all 65,280 dividend/divisor pairs with a non-zero divisor (checked in an emulator). Dark's own figure for his 8-bit divide is 236--244 T-states; this looped version takes 368--392. Dark gives 938 to 1034 T-states for the 16-bit version (DIVU222; not re-measured here). A thousand T-states for a single divide. With a frame budget of ~70,000 T-states, you can afford perhaps 70 divides per frame -- doing nothing else. This is why demoscene 3D engines go to extreme lengths to avoid division.
 
 ### Method 2: Logarithmic Division
 
@@ -376,9 +384,9 @@ The mask opens a cascade of possibilities. Each builds on the last:
     SUB C               ; adjust (subtracting 0xFF = adding 1)
 ```
 
-**MIN/MAX** (8 insts, 32T), **div3 EXACT** (A×171>>9, no lookup table), and more --- all built on the same foundation. See Appendix K for the complete branchless library.
+**MIN/MAX** (unsigned: 5 insts/20T for MIN, 6 insts/24T for MAX), **div3 EXACT** (A×171>>9, no lookup table), and more --- all built on the same foundation. See Appendix K for the complete branchless library.
 
-**What it can't do:** SBC A,A reads the **carry flag**, not the zero flag. And on the Z80, the zero flag is provably **write-only** for branchless purposes --- no instruction sequence of any length can convert Z→CY without branching (verified by exhaustive GPU search). If your condition comes from equality (`CP` sets Z), you need a branch. For unsigned comparison (`SUB`/`CP` set CY), SBC A,A works directly.
+**What it can't do:** SBC A,A reads the **carry flag**, not the zero flag. No ALU instruction reads Z, and the GPU searches in Appendix K (register-only instruction pools) found no Z→CY sequence. The stack can do it: `PUSH AF / POP BC / LD A,C / RLCA / RLCA` puts Z into CY in 33T, branch-free. For equality it is usually cheaper to recompute from the values: `SUB B / SUB 1 / SBC A,A` gives $FF when A = B and $00 otherwise (15T). For unsigned comparison (`SUB`/`CP` set CY), SBC A,A works directly.
 
 SBC A,A was not designed. Zilog specified "A = A - r - CY" and moved on. The trick emerges because A - A is always zero, leaving CY as the sole variable. It's an accident of orthogonal instruction design that makes the impossible merely expensive.
 
@@ -542,7 +550,8 @@ Multiplying two 8.8 numbers produces a 16.16 result -- 32 bits. You want 8.8 bac
 ;
 ; For small B,D (say -1..+1), B*D*256 is the dominant term.
 ; C*E/256 is a rounding correction.
-; Total cost: ~200 T-states using the shift-and-add multiplier.
+; Total cost: two shift-and-add multiplies, ~700 T-states with
+; this chapter's mulu112 loop.
 
 fixmul88:
     ; Multiply B*E -> add to result high
@@ -569,7 +578,7 @@ For sine-table-driven rotation where sine values are 8-bit signed (-128 to +127,
 
 ### Why Fixed-Point Matters
 
-Format 8.8 is the sweet spot for the Z80: fits in a register pair, add/subtract are free, multiply costs ~200 T-states, and precision is sufficient for screen-resolution effects. Other formats exist -- 4.12 for more fractional precision, 12.4 for more integer range -- but 8.8 covers the vast majority of use cases. The game development chapters later in this book use 8.8 exclusively.
+Format 8.8 is the sweet spot for the Z80: fits in a register pair, add/subtract are free, an 8x8 multiply costs ~340 T-states with the loop above (~130 with the square table), and precision is sufficient for screen-resolution effects. Other formats exist -- 4.12 for more fractional precision, 12.4 for more integer range -- but 8.8 covers the vast majority of use cases. The game development chapters later in this book use 8.8 exclusively.
 
 ---
 
@@ -580,18 +589,18 @@ These algorithms are not isolated techniques. They form a system. Multiply feeds
 Dark designed these as components of a single engine -- the engine that powered *Illusion*. A wireframe cube spinning at full frame rate exercises every routine in this chapter:
 
 1. **Read the rotation angle** from the sine table (parabolic approximation, ~20 T-states per lookup)
-2. **Multiply** vertex coordinates by rotation factors (shift-and-add for accuracy, or square-table for speed -- ~200 or ~60 T-states per multiply, 12 multiplies per vertex)
+2. **Multiply** vertex coordinates by rotation factors (shift-and-add for accuracy, or square-table for speed -- ~340 or ~130 T-states per multiply as measured for this chapter's listings, 12 multiplies per vertex)
 3. **Divide** by Z for perspective projection (log tables, ~60 T-states per division)
 4. **Draw lines** between projected vertices (matrix Bresenham, ~48 T-states per pixel)
 
 For a simple cube (8 vertices, 12 edges), the total per-frame cost is roughly:
 
-- Rotation: 8 vertices x 12 multiplies x 200 T-states = 19,200 T-states
+- Rotation: 8 vertices x 12 multiplies x 340 T-states = 32,640 T-states
 - Projection: 8 vertices x 1 divide x 60 T-states = 480 T-states
 - Line drawing: 12 edges x ~40 pixels x 48 T-states = 23,040 T-states
-- **Total: ~42,720 T-states** -- comfortably within the ~70,000 T-state frame budget
+- **Total: ~56,160 T-states** -- within the ~70,000 T-state frame budget, though not by much
 
-Switch to the fast square-table multiply and rotation drops to 5,760 T-states. The vertices jitter slightly, but you now have headroom for more complex objects. Speed or accuracy -- in a demo, you make that choice for every effect, every frame.
+Switch to the fast square-table multiply and rotation drops to about 12,500 T-states. The vertices jitter slightly, but you now have headroom for more complex objects. Speed or accuracy -- in a demo, you make that choice for every effect, every frame.
 
 ---
 
@@ -633,14 +642,15 @@ Here are four generators from that collection, ordered from best to worst qualit
 
 #### Patrik Rak (Raxoft)'s CMWC Generator (Best Quality)
 
-This is a **Complement Multiply-With-Carry** generator by Patrik Rak (Raxoft), using the multiplier 253 and an 8-byte circular buffer. The mathematics behind CMWC are well-studied: George Marsaglia proved that certain multiplier/buffer combinations produce sequences with enormous periods. With multiplier 253 and buffer size 8, the theoretical period is (253^8 - 1) / 254 -- approximately 2^66 values before repeating.
+This is a **Complement Multiply-With-Carry** generator by Patrik Rak (Raxoft), using the multiplier 253 and an 8-byte circular buffer. The mathematics behind CMWC are well-studied: George Marsaglia proved that certain multiplier/buffer combinations produce sequences with enormous periods. With multiplier 253 and buffer size 8, p = 253 x 256^8 + 1 is prime and the period is the order of 256 modulo p: 253 x 2^59, approximately 2^67 values before repeating.
 
 ```z80 id:ch04_four_generators_from_the
 ; Patrik Rak's CMWC PRNG
 ; Quality: Excellent -- passes visual bitmap tests
-; Size:    ~30 bytes code + 8 bytes table
+; Size:    35 bytes code + 8 bytes table
 ; Output:  A = pseudo-random byte
-; Period:  ~2^66
+; Period:  253 x 2^59 (~2^67)
+; Time:    183 T-states incl. RET
 
 patrik_rak_cmwc_rnd:
     ld   hl, .table
@@ -711,7 +721,7 @@ A 16-bit XORshift generator -- the Z80 adaptation of Marsaglia's well-known fami
 ```z80 id:ch04_four_generators_from_the_3
 ; 16-bit XORshift PRNG
 ; Quality: Mediocre -- visible diagonal patterns in bitmap tests
-; Size:    ~25 bytes
+; Size:    21 bytes
 ; Output:  A = pseudo-random byte (H or L)
 ; Period:  65535
 
@@ -769,15 +779,15 @@ Sometimes you want numbers that are random but follow a specific distribution. A
 
 Common tricks on the Z80:
 
-- **Triangular distribution** -- add two uniform random bytes and shift right. The sum clusters around the centre (128), producing "natural-looking" variation. Cost: two PRNG calls + ADD + SRL = ~20 extra T-states.
+- **Triangular distribution** -- add two uniform random bytes and shift right. The sum clusters around the centre (128), producing "natural-looking" variation. Cost: two PRNG calls plus `LD B,A / ADD A,B / RRA` = 12 T-states on top of the calls.
 
 ```z80 id:ch04_shaped_randomness
 ; Triangular random: result clusters around 128
     call patrik_rak_cmwc_rnd  ; A = uniform random
     ld   b, a
     call patrik_rak_cmwc_rnd  ; A = another uniform random
-    add  a, b                 ; sum (wraps at 256)
-    rra                       ; divide by 2 → triangular distribution
+    add  a, b                 ; sum: bit 8 goes to carry
+    rra                       ; (A+B)/2, carry rotated back in → triangular
 ```
 
 - **Rejection sampling** -- generate a random number, reject values outside your desired range. For power-of-two ranges this is free (just AND with a mask). For arbitrary ranges, loop until the value fits.
@@ -819,13 +829,13 @@ For demos, simply initialise the generator's state to a known value and leave it
 
 | Algorithm | Size (bytes) | Speed (T-states) | Quality | Period | Notes |
 |-----------|-------------|-------------------|---------|--------|-------|
-| Patrik Rak CMWC | ~30 + 8 table | ~170 | Excellent | ~2^66 | Best overall; 8-byte buffer |
-| Ion Random | ~15 | ~75 | Good | Depends on R | Compact; mixes R register |
-| XORshift 16 | ~25 | ~90 | Mediocre | 65,535 | Visible diagonal patterns |
+| Patrik Rak CMWC | 35 + 8 table | 183 | Excellent | ~2^67 | Best overall; 8-byte buffer |
+| Ion Random | 14 | 75 | Good | Depends on R | Compact; mixes R register |
+| XORshift 16 | 21 | 92 | Mediocre | 65,535 | Visible diagonal patterns |
 | Patrik Rak CMWC (alt) | ~35 + 10 table | ~180 | Mediocre | ~2^66 | Patterns visible at scale |
 | LD A,R alone | 2 | 9 | Poor | 128 | NOT a PRNG; use as seed only |
 
-For most demoscene work, **Patrik Rak's CMWC** is the clear winner: excellent quality, reasonable size, and a period so long it will never repeat during a demo. If code size is critical (size-coding, 256-byte intros), **Ion Random** packs remarkable quality into 15 bytes. XORshift is a fallback when you need something quick and do not care about visual quality.
+For most demoscene work, **Patrik Rak's CMWC** is the clear winner: excellent quality, reasonable size, and a period so long it will never repeat during a demo. If code size is critical (size-coding, 256-byte intros), **Ion Random** packs remarkable quality into 14 bytes. XORshift is a fallback when you need something quick and do not care about visual quality.
 
 > **Credits:** PRNG collection, quality assessment, and bitmap testing by **Gogin**. Patrik Rak's CMWC generator is based on George Marsaglia's Complementary Multiply-With-Carry theory. Ion Random originates from **Ion Shell** for the TI-83 calculator.
 

@@ -14,6 +14,7 @@ Usage:
     python3 tools/screenshots.py --list           # show config
     python3 tools/screenshots.py --border         # include border
     python3 tools/screenshots.py --manifest-only  # regenerate manifest without screenshots
+    python3 tools/screenshots.py --prototypes     # capture verify/*.html with headless Chrome
 """
 
 import argparse
@@ -323,6 +324,69 @@ def take_screenshot(bin_path, png_path, opts):
     return result.returncode == 0, result.stderr.strip()
 
 
+CHROME_CANDIDATES = [
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "/Applications/Chromium.app/Contents/MacOS/Chromium",
+    "google-chrome", "google-chrome-stable", "chromium", "chromium-browser",
+]
+
+
+def find_chrome():
+    """Locate a Chrome/Chromium binary ($CHROME overrides)."""
+    import os
+    import shutil
+    cands = [os.environ["CHROME"]] if os.environ.get("CHROME") else CHROME_CANDIDATES
+    for c in cands:
+        if Path(c).exists():
+            return c
+        found = shutil.which(c)
+        if found:
+            return found
+    return None
+
+
+def capture_prototypes(force=False, chapter=None, name=None):
+    """Capture verify/*.html prototypes as build/screenshots/proto_<stem>.png.
+
+    Chapters reference these images; without them the PDF and EPUB show only
+    the caption. Uses headless Chrome with a virtual time budget so that
+    timer- and requestAnimationFrame-driven pages have drawn a frame.
+    Returns (ok, fail).
+    """
+    import tempfile
+    chrome = find_chrome()
+    if not chrome:
+        print("ERROR: Chrome/Chromium not found (set $CHROME)", file=sys.stderr)
+        return 0, len(PROTOTYPES)
+    SCREENSHOT_DIR.mkdir(parents=True, exist_ok=True)
+    ok = fail = 0
+    with tempfile.TemporaryDirectory() as profile:
+        for rel_path, opts in PROTOTYPES:
+            src = ROOT / rel_path
+            if chapter and opts["chapter"] != chapter:
+                continue
+            if name and name.lower() not in src.stem.lower():
+                continue
+            png = SCREENSHOT_DIR / f"proto_{src.stem}.png"
+            if png.exists() and not force:
+                print(f"  EXIST {src.stem:30s}  {png.name}")
+                ok += 1
+                continue
+            w, h = opts.get("window", (1280, 900))
+            cmd = [chrome, "--headless=new", "--disable-gpu", "--hide-scrollbars",
+                   "--no-first-run", "--no-default-browser-check",
+                   f"--user-data-dir={profile}", "--virtual-time-budget=3000",
+                   f"--window-size={w},{h}", f"--screenshot={png}", src.as_uri()]
+            r = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+            if r.returncode == 0 and png.exists():
+                print(f"  OK    {src.stem:30s}  → {png.name}")
+                ok += 1
+            else:
+                print(f"  FAIL  {src.stem:30s}  {r.stderr.strip()[:200]}")
+                fail += 1
+    return ok, fail
+
+
 def get_chapter_num(src_path):
     """Extract chapter number from path."""
     import re
@@ -413,7 +477,15 @@ def main():
                         help="Include audio-only examples")
     parser.add_argument("--manifest-only", action="store_true",
                         help="Regenerate manifest.json without taking screenshots")
+    parser.add_argument("--prototypes", action="store_true",
+                        help="Capture the verify/*.html browser prototypes (headless Chrome)")
     args = parser.parse_args()
+
+    if args.prototypes:
+        ok, fail = capture_prototypes(args.force, args.chapter, args.name)
+        print(f"\n---\n{ok} OK, {fail} failed")
+        build_manifest()
+        sys.exit(1 if fail else 0)
 
     # Manifest-only mode: just regenerate JSON and exit
     if args.manifest_only:

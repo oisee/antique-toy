@@ -1,4 +1,4 @@
-    ; With branching: 6 bytes
+    ; With branching: 7 bytes
     jr   nc, .zero            ; 2
     ld   a, $FF               ; 2
     jr   .done                ; 2

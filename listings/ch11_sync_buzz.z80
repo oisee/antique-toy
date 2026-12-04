@@ -1,0 +1,33 @@
+; Sync-buzz: sawtooth envelope at f, channel A tone at 8f gating it.
+; In: DE = envelope period E. Tone period = 2E, so 16*2E = 256*E/8.
+; 54 bytes; 573 T-states including all seven register writes and RET.
+sync_buzz:
+    push de
+    ld   a,11            ; R11: envelope period low
+    call ay_out
+    ld   e,d
+    ld   a,12            ; R12: envelope period high
+    call ay_out
+    pop  hl
+    add  hl,hl           ; HL = 2E
+    ld   e,l
+    ld   a,0             ; R0: tone A low
+    call ay_out
+    ld   e,h
+    ld   a,1             ; R1: tone A high
+    call ay_out
+    ld   e,$10
+    ld   a,8             ; R8: channel A volume from envelope
+    call ay_out
+    ld   e,%00111110
+    ld   a,7             ; R7: tone A on, everything else off
+    call ay_out
+    ld   e,$08
+    ld   a,13            ; R13: repeating saw; writing it restarts the envelope
+                         ; fall through
+ay_out:                  ; A = register, E = value
+    ld   bc,$FFFD
+    out  (c),a
+    ld   b,$BF
+    out  (c),e
+    ret

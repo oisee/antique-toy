@@ -21,9 +21,11 @@ AY-3-8910 (PSG) --- **Ch11**, Ch12, Ch15, Ch21
 Backface culling --- **Ch05**
 Bank switching (128K) --- **Ch15**, Ch21
 Beta Disk 128 --- **Ch15**, Ch20
+BIFROST* / BIFROST*2 engines (Einar Saukas) --- **Ch08**
 Border colour profiling --- **Ch01**, Ch02, Ch03, Ch08, Ch18
 Bresenham line drawing --- **Ch04**
 Buzz-bass (AY technique) --- **Ch11**
+Buzzsaw+ (game, Jason J. Railton) --- **Ch08**
 
 ## C
 
@@ -68,7 +70,7 @@ Frame budget --- **Ch01**, Ch04, Ch05, Ch08, Ch10, Ch12, Ch16, Ch17, Ch18, Ch21
 ## G
 
 GABBA (demo, diver4d) --- **Ch12**
-GLUF engine (DenisGrachev) --- **Ch08**
+GLUF (game, DenisGrachev) --- **Ch08**
 Gravity (platformer physics) --- **Ch19**
 
 ## H
@@ -121,6 +123,7 @@ Multicolor (attribute rewriting) --- **Ch08**
 
 n1k-o (musician) --- Ch09, **Ch12**
 NFO / file_id.diz --- **Ch20**
+NIRVANA / NIRVANA+ engines (Einar Saukas) --- **Ch08**
 Noise generator (AY) --- **Ch11**
 Antique Toy (companion demo) --- **Ch23**
 
@@ -145,9 +148,10 @@ PUSH trick (stack output) --- **Ch03**, Ch07, Ch08, Ch10, Ch16
 
 ## R
 
+RCS (screen reordering, Einar Saukas) --- **Ch14**, App C
 RET-chaining --- **Ch03**
 Ring buffer (frame buffer) --- **Ch12**
-Ringo engine (DenisGrachev) --- **Ch08**
+Ringo-8 engine and Ringo game (DenisGrachev) --- **Ch08**
 Rotation matrix (sequential axis) --- **Ch04**, **Ch05**
 Rotozoomer --- **Ch07**, Ch09, Ch23
 
@@ -203,6 +207,7 @@ Z80 threading (IM2-based) --- **Ch12**
 Zapilator --- **Ch09**
 ZX Spectrum Next --- **Ch11**, **Ch15**
 ZX0 (compression) --- **Ch14**, Ch20
+ZXodus Engine (Andrew S. Owen) --- **Ch08**
 
 ---
 

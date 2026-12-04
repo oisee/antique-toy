@@ -3,7 +3,7 @@
 > "Z80 they still don't know."
 > -- Introspec (spke), Life on Mars, 2024
 
-This book was partially written with AI assistance. The chapter you are reading was drafted by Claude Code. The assembler used to build the examples -- MinZ's `mza` -- was built with AI assistance. The "Antique Toy" companion demo that this book documents was coded in a feedback loop between a human and an AI agent. If that makes you uncomfortable, good. That discomfort is worth examining.
+This book was partially written with AI assistance. The chapter you are reading was drafted by Claude Code. The book's examples are assembled with sjasmplus and cross-checked with MinZ's `mza`, an assembler that was itself built with AI assistance. The "Antique Toy" companion demo that this book documents was coded in a feedback loop between a human and an AI agent. If that makes you uncomfortable, good. That discomfort is worth examining.
 
 This is the most self-aware chapter in the book. We are going to look honestly at what AI assistance means for Z80 development in 2026 -- where it genuinely helps, where it confidently fails, and where the answer is a frustrating "it depends." We will do this with real examples, real code, and real failure cases, because the demoscene has never had patience for hype.
 
@@ -229,49 +229,51 @@ Introspec's `ld a,(hl) : inc l : dec h : add a : add a : add (hl)` rotozoomer in
 
 ## 23.5 Case Study: Building MinZ
 
-MinZ is a programming language for Z80 and eZ80 systems, built by Alice with substantial AI assistance over the course of 2024-2026. It compiles modern, readable code to efficient Z80 assembly. The project is real, open-source, and at version 0.18.0 as of this writing.
+MinZ is a compiler toolchain for Z80-family systems, built by Alice with substantial AI assistance from 2024 onwards. It is real and open-source (`github.com/oisee/minz`). This section was revised for the v31 edition of the book (December 2026) against MinZ's main branch; the last tagged release at that point was v0.25.4 (October 2026).
 
 MinZ is relevant to this chapter for two reasons. First, it is a case study in AI-assisted development of Z80-targeting tools. Second, it is itself an example of the HiSoft C pattern -- a higher-level language on constrained hardware, with familiar strengths and limits.
 
 ### What MinZ Is
 
-MinZ provides typed variables (`u8`, `u16`, `i8`, `i16`, `bool`), functions with multiple returns, control flow (`if/else`, `while`, `for i in 0..n`), structs, arrays, and a standard library covering maths, graphics, input, sound, and memory operations. It compiles to Z80 assembly via its own assembler (`mza`), runs on its own emulator (`mzx`), and targets ZX Spectrum, CP/M, MSX, and Agon Light 2.
+The project started as a language called MinZ. Its main language today is **Nanz**, a small C-like systems language with `u8`/`u16`/`i8`/`i16`/`bool` types, structs, pointers, functions with multiple returns, lambdas, iterator chains and simple generators; a C frontend and several experimental frontends share the same middle and back end. Every frontend lowers to the same intermediate form (HIR, then MIR2). From there the production path is fixed: per-function calling-convention selection, PBQP register allocation, and one Z80 code generator that has three target modes:
 
-The toolchain includes four standalone tools:
+- **Z80** --- the default, for the ZX Spectrum, CP/M, MSX and similar machines;
+- **Z80N** --- the ZX Spectrum Next's extended instruction set (`mz -b z80n`, or `-t next`), which lets the code generator choose `MUL D,E`, the barrel shifts, `ADD rr,A` and `TEST n` when they are cheaper;
+- **eZ80 ADL** --- native 24-bit mode for the Agon Light 2 (`mz -b ez80`), with 24-bit pointers, `MLT`-based multiplies and a pass that tracks the upper bytes of register pairs (see Chapter 22 and Appendix Q).
 
-- **mza** — Z80 assembler with macros, multiple output formats (.sna, .tap, .com, .rom, .bin), and multi-platform targets
-- **mzx** — ZX Spectrum emulator with headless CLI mode, automated screenshots, keystroke injection, and frame-precise capture
-- **mzd** — Z80 disassembler with IDA-like recursive descent analysis, cross-references, T-state counting, and reassemblable output
-- **MinZ compiler** — compiles MinZ source to Z80 assembly via mza
+The toolchain around the compiler:
 
-A MinZ program looks like this:
+- **mza** --- assembler with Z80, Z80N (`-t next`) and eZ80 (`-t agon`) instruction sets and output formats .bin, .sna, .tap, .com and Agon executables. It is tested byte-for-byte against sjasmplus on a golden corpus and assembles 27 of this book's 30 example files to identical bytes (December 2026); it accepts symbolic index displacements, `LOW`/`HIGH`, `:`-separated statements, `ASSERT`, a minimal `DEVICE`/`SAVESNA` and the undocumented index-copy forms. It refuses, with a message that says why, what it cannot do: `LUA` blocks, `SAVEBIN`/`SAVETAP`, and a redefinition of a target-predefined symbol with a different value. Appendix D lists the three examples affected.
+- **mze** --- headless Z80 emulator for tests: `--cycles` prints the T-states of a run, `--cpu z80n` adds the Next instructions, `--model 128k|pentagon` gives banked memory, `--console-io` connects a port to stdout. This book's new cycle counts were measured with it.
+- **mze80** --- headless eZ80 emulator (ADL or Z80 mode, cycle counter, optional wait states, poisoned registers).
+- **mzx** --- ZX Spectrum emulator with a headless mode for screenshots and automated runs. `mzx --model next` selects a headless ZX Spectrum Next subset (Z80N, MMU, CPU speeds, Layer 2, palettes, TurboSound, `.nex` loading). Its sprites, copper, tilemap and esxDOS traps were written from memory of the hardware and are documented in the package as not yet verified against the Next documentation; treat them as a sketch, not a reference.
+- **mzd** --- disassembler with recursive-descent analysis, T-state annotation (`--cycles`), register-usage analysis (`--regs`), a check of compiled code against the compiler's declared calling convention (`--verify-abi`), and eZ80 (`--ez80`) and Z80N (`--z80n`) decoding. It shows the copy register of the undocumented index forms (`RL (IX+$05),H`), so its output assembles back to the same bytes.
+- **Block profiles** --- opt-in and off by default: `mz --profile-map` writes a map that locates every compiler block in the output, `mzprof` folds execution counts from an emulator run into measured block weights, and `mz --profile-use` feeds them back to the allocator in place of the compiler's loop-depth guesses. Measured weights are only as good as the workload that produced them.
 
-```minz
-import stdlib.graphics.screen;
-import stdlib.input.keyboard;
-import stdlib.time.delay;
+A Nanz function looks like this:
 
-fun main() -> void {
-    clear_screen();
-    draw_circle(128, 96, 50);
-
-    loop {
-        wait_frame();
-        let dx = get_key_dx();
-        // Move sprite based on input...
-    }
+```nanz
+fun clamp_add(a: u8, b: u8) -> u8 {
+    let s: u16 = a as u16 + b as u16
+    if s > 255 { return 255 }
+    return s as u8
 }
+
+assert clamp_add(200, 100) == 255
+assert clamp_add(20, 10) == 30
 ```
 
-This compiles to Z80 assembly, assembles to a binary, and runs on real or emulated hardware. The self-contained toolchain -- compiler, assembler, emulator, disassembler -- means no external dependencies.
+The `assert` lines are part of the source: `mz` runs them while compiling, on its own reference VM and, with `--asserts-force z80` (or `z80n`, `ez80`), on an emulated CPU of the target. The listing above compiles and passes its asserts on all three targets with the December 2026 compiler. The code it produces for this function is correct but not yet clever --- it still shuffles the comparison constant through the stack. That is a fair picture of where a young compiler stands: correctness first, then the long tail of code quality.
+
+The higher-level features are worth stating precisely, because earlier write-ups about MinZ repeated claims from an older, since-retired pipeline. Per MinZ's iteration audit of October 2026: iterator chains --- `map`, `filter`, `forEach`, `fold`/`reduce`, `mapInPlace`, ranges, `skip`, `take`, `zip`, `count`, `sum` --- compile on the production path and give the same results on the reference VM and on the Z80; methods that are not supported are compile errors rather than silent miscompiles; there is no early exit from a chain except `take`. Two defects were still open: a reversed slice that iterates the wrong number of times, and a capturing lambda with an early return. Generators (`gen`/`yield`) exist in their simple scalar form, with the caller owning the generator's frame; fusing a generator into the loop that consumes it is experimental (`--fuse-generators`) and off by default. The old "11/11 end-to-end iterator tests" figure belonged to the retired pipeline and does not hold.
 
 ### Where AI Helped Build MinZ
 
-**The compiler itself.** MinZ's compiler is written in Go (~90,000 lines). The bulk of the code generation -- translating MinZ's intermediate representation to Z80 assembly -- was written in an AI-assisted loop. The pattern: describe the semantics of a language feature, generate the code generator, test against the emulator, fix discrepancies. For standard features like arithmetic expressions, function calls, and control flow, this loop converged quickly. Claude Code generated correct code generators for `if/else` and `while` loops on the first or second attempt.
+**The compiler itself.** MinZ's compiler is written in Go. The bulk of the code generation -- translating MinZ's intermediate representation to Z80 assembly -- was written in an AI-assisted loop. The pattern: describe the semantics of a language feature, generate the code generator, test against the emulator, fix discrepancies. For standard features like arithmetic expressions, function calls, and control flow, this loop converged quickly. Claude Code generated correct code generators for `if/else` and `while` loops on the first or second attempt.
 
-**The assembler.** `mza`, the MinZ Z80 assembler, was built with AI assistance. It supports the full Z80 instruction set, macros, multiple output formats, and two-pass assembly. The instruction encoding table -- which maps mnemonics to opcodes, handling all the Z80's irregular prefix byte patterns (CB, DD, ED, FD) -- was generated by the AI and verified against the Z80 data sheet. This is exactly the kind of systematic, table-driven code that AI handles well.
+**The assembler.** `mza`, the MinZ Z80 assembler, was built with AI assistance. It supports the full Z80 instruction set (and, since late 2026, the Z80N and eZ80 sets), macros, multiple output formats, and multi-pass assembly. The instruction encoding table -- which maps mnemonics to opcodes, handling all the Z80's irregular prefix byte patterns (CB, DD, ED, FD) -- was generated by the AI and verified against the Z80 data sheet. This is exactly the kind of systematic, table-driven code that AI handles well.
 
-**The emulator.** `mzx` achieves 100% Z80 instruction coverage, including all undocumented opcodes (ED prefix NOPs, DDCB/FDCB indexed bit operations). The AI generated the initial implementation for each instruction from the Z80 manual; the test suite (also AI-generated) caught edge cases -- flag behaviour on overflow, the half-carry flag on DAA, interrupt timing. But mzx's most useful feature -- built entirely through the AI feedback loop -- is its headless CLI mode:
+**The emulators.** The Z80 core shared by `mze` and `mzx` passes all 1,335 tests of the FUSE emulator test suite, including the undocumented opcodes (ED prefix NOPs, DDCB/FDCB indexed bit operations). The AI generated the initial implementation for each instruction from the Z80 manual; the test suite (also AI-generated) caught edge cases -- flag behaviour on overflow, the half-carry flag on DAA, interrupt timing. But mzx's most useful feature -- built entirely through the AI feedback loop -- is its headless CLI mode:
 
 ```text
 mzx --run program.bin@8000 --frames 100 --screenshot output.png
@@ -290,33 +292,39 @@ sjasmplus --nologo --raw=build/example.bin example.a80
 mzx --run build/example.bin@8000 --frames 50 --screenshot build/ch09_plasma.png
 ```
 
-Twenty-one examples, zero manual intervention, reproducible with `make screenshots`.
+Twenty-two examples, zero manual intervention, reproducible with `make screenshots` (re-run for v31 with the December 2026 `mzx`; seven further examples are skipped because they are audio-only, wait for a key press, or need the ROM font).
 
-**The disassembler.** `mzd` performs recursive descent analysis -- the same technique used by IDA Pro. Given a binary, it traces all execution paths from entry points, separates code from data, detects strings, generates cross-references, and auto-labels jump targets:
+**The disassembler.** `mzd` performs recursive descent analysis -- the same technique used by IDA Pro. Analysis is on by default (`--linear` turns it off). Given a binary, it traces all execution paths from entry points, separates code from data, detects strings, generates cross-references, and auto-labels jump targets:
 
 ```text
-mzd illusion.bin --org $6000 --analyze --target spectrum --cycles --labels
+mzd illusion.bin --org $6000 --target spectrum --cycles --labels
 ```
 
 The `--cycles` flag adds T-state counts to every instruction -- automating the exact work that Introspec did by hand in his 2017 teardown of X-Trade's Illusion. The `--target spectrum` flag annotates system calls (RST $10 for character output, port $FE for border/keyboard). The `-R` flag produces reassemblable output, closing the disassemble-modify-reassemble loop.
 
 The AI built both `mzd`'s instruction decoder (systematic table-driven work) and its analysis engine (recursive descent, control flow graph construction). The platform-specific ABI knowledge (which ZX Spectrum ROM calls do what) was partly AI-generated, partly pulled from existing documentation.
 
-**The standard library and peephole optimiser.** Ten stdlib modules (maths, graphics, input, sound, etc.) and 35+ peephole patterns ("replace `LD A,0` with `XOR A`"). Both were AI-generated and human-refined. The AI knows the instruction set well enough to suggest valid simplifications; the human verifies semantic correctness.
+**The standard library and peephole optimiser.** Standard library modules for maths, graphics, input, sound and memory, and a set of assembly-level peephole rules ("replace `LD A,0` with `XOR A` when the flags are dead"). Both were AI-generated and human-refined. The AI knows the instruction set well enough to suggest valid simplifications; the human verifies semantic correctness.
 
 ### Where AI Did Not Help Build MinZ
 
-**True Self-Modifying Code (TSMC).** MinZ's most distinctive feature is TSMC -- the compiler can emit code that rewrites its own instructions at runtime for performance. A single-byte opcode patch (7-20 T-states) replaces a conditional branch sequence (44+ T-states). The *concept* of TSMC was Alice's invention, not the AI's. The AI could not have proposed "what if the compiled code patched its own opcodes to change behaviour at runtime?" because the idea requires understanding both the compilation model and the Z80's instruction encoding at a level the AI does not reach unprompted.
+**True Self-Modifying Code (TSMC).** MinZ's most distinctive idea is TSMC -- compiled code that rewrites its own instructions at run time. What the production code generator actually emits today is the narrowest form of it: a spilled value is stored straight into the immediate operand of the instruction that reloads it (`LD (reload+1),A` ... `reload: LD A,0`), which saves a separate memory slot and a load. It is used only in non-recursive functions, only for values that are not live across a call, and never in eZ80 ADL code; the broader design (opcode patching, "tunnels" that carry a value across a `CALL`) is written up as a proposal but is not what the compiler emits. The *concept* of TSMC was Alice's invention, not the AI's. The AI could not have proposed "what if the compiled code patched its own opcodes to change behaviour at runtime?" because the idea requires understanding both the compilation model and the Z80's instruction encoding at a level the AI does not reach unprompted.
 
-**The parser.** MinZ originally used tree-sitter for parsing but hit out-of-memory issues on large files. The replacement -- a hand-written recursive descent parser in Go -- was designed by Alice, informed by AI consultation (GPT-4, o4-mini, and Claude were all asked for architectural advice). The AI colleagues agreed that a hand-written parser was the right approach and suggested keeping tree-sitter's test corpus. But the parser's actual grammar design -- how MinZ's syntax maps to AST nodes -- was human work. The AI could generate parser code for individual grammar rules but could not design the grammar itself.
+**The parser.** MinZ originally used tree-sitter for parsing but hit out-of-memory issues on large files. The replacement -- a native Go parser built on the Participle parser library, with no C dependencies -- was chosen by Alice after AI consultation (GPT-4, o4-mini, and Claude were all asked for architectural advice), and tree-sitter's test corpus was kept. But the parser's actual grammar design -- how MinZ's syntax maps to AST nodes -- was human work. The AI could generate parser code for individual grammar rules but could not design the grammar itself.
 
 **Register allocation for the code generator.** Deciding which variables live in which Z80 registers, when to spill to memory, and how to handle the Z80's irregular register file (only certain registers can be used with certain instructions) is a constraint satisfaction problem that the AI handles poorly. It generates code that works but wastes registers, uses unnecessary memory stores, and misses opportunities to keep hot values in registers across basic blocks.
 
+The register allocator went through several designs. Two of them --- a Z3 SMT-solver backend and a precomputed-table approach (Appendix P) --- produced impressive-looking numbers that did not survive measurement: the solver backend compiled an assert-checked `gcd` wrongly and lost to the existing allocator on the C test corpus, and several published claims had to be withdrawn in an audit. Production today uses PBQP allocation with per-function calling conventions; the solver lives on only as an offline research oracle. The lesson is the subject of this chapter in miniature: the AI is happy to build an elaborate optimiser, and it will report success in the same confident register whether or not the output is right. Only an independent check tells the two apart.
+
 ### The MinZ Verdict
 
-MinZ could not exist without AI assistance. The sheer volume of systematic code -- the instruction encoder, the emulator, the disassembler's analysis engine, the standard library, the peephole patterns -- would have taken one developer years to write manually. With AI assistance, MinZ went from concept to a four-tool ecosystem in roughly 18 months.
+MinZ could not exist without AI assistance. The sheer volume of systematic code -- the instruction encoder, the emulator, the disassembler's analysis engine, the standard library, the peephole patterns -- would have taken one developer years to write manually. With AI assistance, MinZ went from concept to a four-tool ecosystem in roughly 18 months; the following year went into making it correct and fast.
 
 But MinZ's *interesting* features -- TSMC, the zero-cost lambda-to-function transform, the UFCS method dispatch, mzx's `DI:HALT` trigger, mzd's platform-aware ABI annotations -- are human inventions. The AI implemented them, but did not conceive them.
+
+The second half of 2026 added the part that the first 18 months lacked: a systematic correctness campaign. Differential fuzzers generate random programs, compute the expected results with an independent interpreter, and compare them with the compiled code running on the emulators; mutation checks make sure the fuzzers can fail; the same tests run nightly on Z80, Z80N and eZ80. They found more than twenty classes of wrong code --- lost carries, flags that did not survive a branch, live registers overwritten during spills, pointer arithmetic that dropped the upper byte on the eZ80 (Appendix Q lists the method and the idioms that came out of it). The AI wrote most of the fuzzers too. What it did not do unprompted was distrust its own compiler.
+
+On a frozen set of 26 small C benchmarks, the December 2026 compiler produced code that ran in 0.55 of the T-states of SDCC 4.6.0 (speed flags) and 0.76 of llvm-z80 at `-O2` (geometric means; MinZ report 141). The report itself warns that several optimisations were tuned on that same set, and llvm-z80 is still faster on six of the 26 cases. Those are measurements of 26 leaf functions, not of compilers in general.
 
 This maps precisely to the HiSoft C pattern. The tool accelerates the routine work enormously. The creative work remains human. The compromise is real and worth making.
 
@@ -324,7 +332,7 @@ This maps precisely to the HiSoft C pattern. The tool accelerates the routine wo
 
 ## 23.5b Sidebar: The Other AI — Brute-Force Superoptimisation
 
-MinZ's peephole optimiser knows 35+ patterns like "replace `LD A,0` with `XOR A`." But how do you *find* such patterns? And how do you know which ones are actually safe?
+MinZ's peephole optimiser knows rules like "replace `LD A,0` with `XOR A`." But how do you *find* such patterns? And how do you know which ones are actually safe?
 
 Consider `LD A, 0` → `XOR A`. Both set A to zero. Both take fewer bytes in the XOR form (1 byte vs 2). But `XOR A` clears the carry flag and sets the zero flag; `LD A, 0` preserves all flags. If the code after this instruction tests carry, the "optimisation" is a bug. A human expert knows this. A neural-network-based AI *usually* knows this but sometimes forgets. A brute-force superoptimiser *proves* it by testing every possible input state.
 
@@ -335,11 +343,13 @@ The results: **602,008 provably correct optimisation rules** from a single run o
 | Original sequence | Replacement | Savings |
 |---|---|---|
 | `SLA A : RR A` | `OR A` | 3 bytes, 12T |
-| `LD A, 0 : NEG` | `SUB A` | 2 bytes |
-| `LD A, B : ADD A, 0` | `LD A, B : OR A` | 0 bytes, 4T |
-| `SCF : RR A` | `SCF : RRA` | 1 byte, 4T |
+| `LD A, 0 : NEG` | `SUB A` | 3 bytes, 11T |
+| `SCF : RRCA` | `RRCA` | 1 byte, 4T |
+| `SCF : RRC B` | `RRC B` | 1 byte, 4T |
 
-The rules cluster into **83 unique transformation patterns** — families of replacements that share the same structural logic. For instance, the "load-then-test" family: `LD A, r : ADD A, 0` → `LD A, r : OR A` applies to all register sources because the optimisation exploits flag behaviour, not register identity.
+(Rows checked against the project's published `rules.json`. Earlier editions also listed `LD A,B : ADD A,0` → `LD A,B : OR A`, which is not in the rule set and is not an equivalence --- `ADD` clears P/V as overflow, `OR` sets it as parity --- and `SCF : RR A` → `SCF : RRA`, which is not equivalent either, because `RRA` leaves S, Z and P/V alone.)
+
+A later complete length-2 run lists about 739,000 rules (project README, v1.0.0). The rules cluster into **83 unique transformation patterns** (as reported by the project) — families of replacements that share the same structural logic. For instance, the "load-then-test" family: `LD A, r : ADD A, 0` → `LD A, r : OR A` applies to all register sources because the optimisation exploits flag behaviour, not register identity.
 
 What makes z80-optimizer interesting for this chapter is not the specific rules — any experienced Z80 coder knows most of the common ones. It is the *methodology*. This is AI in the original sense: a machine that finds knowledge through search, not through learned patterns. The 602,008 rules include thousands that no human has catalogued, because they involve obscure opcode pairs that nobody writes deliberately but that compilers and code generators *do* produce.
 
@@ -355,24 +365,24 @@ For practical Z80 development, z80-optimizer complements the AI feedback loop fr
 
 ## 23.5c Sidebar: The Compiler That Targets Both Z80 and GPU
 
-The z80-optimizer verification pipeline raises an interesting question: how do you test billions of Z80 instruction sequences on a GPU? You need a way to express the verification logic in GPU compute shaders — and ideally, you want the same compiler that targets Z80 to also target the GPU.
+The z80-optimizer verification pipeline raises an interesting question: how do you test billions of Z80 instruction sequences on a GPU? You need a way to express the verification logic in GPU compute shaders --- and ideally, you want the same compiler that targets Z80 to also target the GPU.
 
-**Nanz** is a C23-like systems language developed alongside MinZ. Its compiler (MinZ/MIR2) uses the same intermediate representation for both targets: write the verification kernel once in Nanz, compile it to Z80 assembly for the CPU reference, and compile it to CUDA/OpenCL/Vulkan/Metal compute shaders for the GPU search. Same source, same semantics, different backends.
-
-The `mir2gpu` backend landed in early 2026: **1,284 lines of code** producing compute shaders for 4 GPU APIs, verified 256/256 across 3 hardware vendors (NVIDIA, AMD, Apple). The verification pipeline:
+MinZ's Nanz compiler can do that: besides Z80 assembly, `mz --emit` produces CUDA, OpenCL, Vulkan and Metal compute kernels from the same MIR2 intermediate form (`mz --gpu-run` compiles and runs one). The idea is to write a checking kernel once, run it on the GPU to search, and run the same source on the Z80 emulator as the reference:
 
 ```text
-Nanz source → MIR2 → Z80 (reference) + GPU shader (search)
+Nanz source → MIR2 → Z80 (reference) + GPU kernel (search)
                          ↓                    ↓
                     CPU verifies          GPU enumerates
                     survivors             billions of candidates
 ```
 
-This is the same pipeline that produced the 501 optimal arithmetic sequences in Appendix K, the BCD operations in Appendix M, and the LUT generators in Appendix N. It is also the pipeline behind an even more unlikely achievement: **SQL on ZX Spectrum** — a 31-function SQL client where the Z3 SMT solver chose optimal registers for each function, compiled through the same MIR2 backend. `puts()` compiles to a single `RET` instruction after PFCCO (post-function call continuation optimisation). `swap()` compiles to zero instructions — a pure calling convention trick.
+Earlier editions said that this pipeline produced the arithmetic tables of Appendix K and quoted the size of the GPU backend and a 256/256 cross-vendor check. The tables in Appendices K, M and N come from z80-optimizer, whose search kernels live in that repository (CUDA, Metal, OpenCL and Vulkan sources); for this edition we could not confirm which of them, if any, were generated from Nanz, and we did not re-run the cross-vendor check. The shared-source route is a capability of the compiler, not the provenance of those tables. The same goes for the "SQL on ZX Spectrum" client mentioned in v27--v30: its register choices came from the Z3-based backend that MinZ has since retired (Section 23.5), so it is no longer a showcase of the production compiler.
 
-The broader point: AI-assisted Z80 development is not just about one tool. It is a *toolchain* — language, compiler, superoptimiser, GPU verifier — where each component amplifies the others. Claude Code writes the Nanz source. MIR2 compiles it to Z80 and GPU. The GPU finds optimal sequences. The sequences feed back into the compiler's peephole tables. The loop closes.
+What did survive is the calling-convention idea behind it. MinZ's PFCCO pass (per-function calling-convention optimisation) chooses, for each function, which registers carry its parameters and results, based on how the function is used. A function whose arguments already arrive in the registers its body needs gets no moves at all.
 
-**Source:** `github.com/oisee/minz` (Nanz compiler + mir2gpu backend)
+The broader point stands, with a correction learned the hard way: AI-assisted Z80 development is not one tool but a *toolchain* --- language, compiler, superoptimiser, emulators, fuzzers --- where each component checks the others. The loop only closes when the checks are independent of the thing being checked.
+
+**Source:** `github.com/oisee/minz` (Nanz compiler and GPU backends)
 
 ---
 
@@ -502,7 +512,7 @@ AI assistance does not change the abstraction level of the output -- the Z80 sti
 
 - **DeZog integration** closes the gap between AI output and correct code. The human reads register states from the debugger and feeds divergences back to the AI, which reasons about the mismatch. Programmatic AI-debugger integration does not yet exist but is the obvious next step.
 
-- **The MinZ case study** shows the pattern clearly: AI assistance made it possible for one developer to build a complete language toolchain (compiler, assembler, emulator, standard library) in 18 months. The routine work -- instruction encoding, test generation, standard library functions -- was AI-generated. The creative work -- TSMC, zero-cost abstractions, grammar design -- was human.
+- **The MinZ case study** shows the pattern clearly: AI assistance made it possible for one developer to build a complete language toolchain (compiler, assembler, emulator, standard library) in 18 months. The routine work -- instruction encoding, test generation, standard library functions -- was AI-generated. The creative work -- TSMC, zero-cost abstractions, grammar design -- was human. The year after showed the other half of the lesson: impressive optimiser results meant nothing until independent fuzzers and emulators checked them, and some had to be withdrawn.
 
 - **Introspec's scepticism is valid:** AI does not understand Z80 the way an expert does. It does not think in budgets, does not see cross-cutting constraints, does not find non-obvious optimisations. The deepest demoscene work remains beyond AI's reach.
 
@@ -522,7 +532,7 @@ AI assistance does not change the abstraction level of the output -- the Z80 sti
 
 3. **The DOWN_HL challenge.** Ask the AI to write a DOWN_HL routine. Test it on all 192 pixel rows. Does it handle the third-boundary transitions correctly? Compare to Introspec's analysis (Hype, 2020). This is a litmus test for AI Z80 competence.
 
-4. **The MinZ experiment.** Install the MinZ toolchain (`mza`, `mzx`, `mzd`). Assemble a screen fill with `mza`, run it headless with `mzx --run fill.bin@8000 --frames 5 --screenshot fill.png`, then disassemble a demo binary with `mzd demo.bin --analyze --cycles --target spectrum`. Compare the AI-built disassembler's T-state counts to your own hand-counted totals from Chapter 1.
+4. **The MinZ experiment.** Install the MinZ toolchain (`mza`, `mzx`, `mzd`). Assemble a screen fill with `mza`, run it headless with `mzx --run fill.bin@8000 --frames 5 --screenshot fill.png`, then disassemble a demo binary with `mzd demo.bin --cycles --target spectrum`. Compare the AI-built disassembler's T-state counts to your own hand-counted totals from Chapter 1, and then measure the same routine with `mze prog.bin --cycles` (end it with `DI : HALT`; the pair costs 8 T).
 
 5. **The automated pipeline.** Write an effect, assemble it, and add it to a `Makefile` that runs `mzx --screenshot` for every binary. Run `mzx --dump-keyframes` to see exactly which frames produce visible changes. This is the same pipeline that generated every screenshot in this book.
 

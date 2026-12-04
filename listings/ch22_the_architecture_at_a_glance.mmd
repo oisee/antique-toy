@@ -1,5 +1,5 @@
 graph TD
-    subgraph ZX["ZX Spectrum: Draw Sprite (~1200T CPU)"]
+    subgraph ZX["ZX Spectrum: Draw Sprite (~2400T CPU)"]
         direction TB
         ZA["Calculate screen address<br>from (x, y) coordinates"] --> ZB["Select pre-shifted variant<br>(x mod 8 → shift table)"]
         ZB --> ZC["For each pixel row:<br>AND mask with screen byte<br>OR sprite data<br>write back to framebuffer"]
