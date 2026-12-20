@@ -60,6 +60,30 @@ The first four NIRVANA games, all from 2014, were DreamWalker: Alter Ego 2 and M
 
 So multicolor was practical for games well before 2019: by the end of 2018 there were three engine families (ZXodus, BIFROST*, NIRVANA) and more than a dozen released games built on them.
 
+### The View from 2012
+
+The moment the engines arrived is recorded first-hand. In July 2012 Einar Saukas, who had just released BIFROST*, explained multicolor to the readers of the Brazilian magazine *Jogos 80* ("Multicolor no ZX Spectrum", issue 9, pp. 16--19). The article is in Portuguese; what follows is our summary, made with the author's permission.
+
+**The problem, and the machine that did not have it.** Every game designer on the Spectrum had to plan around the one-attribute-per-cell rule, and some turned the compromise into an option: Three Weeks in Paradise lets the player choose whether the character's colours or the scenery's win when they collide. The article sets this against the Timex Sinclair TS2068, whose "Extended Color" video mode doubled the display memory and gave every 8x1 group of pixels its own attribute. That is the hardware answer to attribute clash, and it sold too poorly in the United States for much software to be written for it. Multicolor, in this telling, is the attempt to get Extended Color out of a machine that does not have it.
+
+**The trick.** The beam draws one line at a time, so a character cell takes eight passes, and on each pass the ULA consults the same attribute byte. The ULA cannot be changed. But "entre uma passagem e outra do feixe de elétrons, basta trocar o valor dos atributos para que cada linha de pixels tenha cores diferentes" --- between one pass of the beam and the next, it is enough to change the attribute values for each pixel line to have different colours. The article credits the first use to Jonathan "Joffa" Smith in Hyper Sports (1985) and its spread to Dominic Robinson's Uridium a year later. (The catalogue group we cite above lists one title from 1984; either way the effect dates from the mid-1980s.) In the 1980s it was called "rainbow graphics", the name the catalogue group still carries.
+
+**Why it stayed in title screens.** The article's list of difficulties is the best short statement of the problem we know:
+
+- the code must replace each attribute at an exact instant, in perfect synchronisation with the beam;
+- memory contention delays the CPU, and differently on each Spectrum model;
+- the same machine can behave differently once it has warmed up, its interrupt timing drifting after a few minutes of use;
+- the beam is so fast that only part of the screen can be treated this way;
+- and even then the processor is so busy changing colours every frame that little time remains for the game.
+
+So until 2012 only two games used multicolor in the game itself, both released in the first week of October 2011: Buzzsaw+, which took Jason "joefish" Railton two years, and Bozxle, which took one week.
+
+**What an engine changes.** The week is the point. Bozxle was written on top of the ZXodus Engine, released by Andrew Owen the month before. The engine takes over a region of the screen and performs the colour changes on every frame; the programmer draws 16x16 tiles in any editor that understands the Timex Extended Color format (the article names ZX Paintbrush) and then places a tile with a single POKE of a tile number into a numbered position. The price, as the article gives it: programs run about six times slower than normal, only static images are supported and one can take more than half a second to appear, only the 48K model is supported, and the synchronisation is imperfect, which is why Bozxle's multicolor area trembles at its edges.
+
+BIFROST* (March 2012) is described as the successor, made with the approval of ZXodus's author. Its claims are the same list turned around: programs "only" 3.5 times slower, animated tiles as well as static ones, static tiles updated in half the time, every official Spectrum model supported through a new synchronisation mechanism, and interfaces for interpreted BASIC, the ZX BASIC compiler, assembly and C. The name is the rainbow bridge of Norse mythology --- a layer between the video timing and the game.
+
+Two things in this account are worth carrying into the rest of the chapter. First, the measure that matters to a game is not the multicolor resolution but **how much slower everything else runs**: six times, then 3.5 times; the NIRVANA engines and the code-as-buffer technique below are further steps along the same axis. Second, the hard part was never the idea, which fits in one sentence, but synchronisation that holds on every model and every frame. That is what an engine packages.
+
 > **Credit:** This history was corrected in v31 following a note from Einar Saukas, author of the BIFROST* and NIRVANA engines. Earlier versions of this chapter dated multicolor to the early 2000s and presented DenisGrachev's 2019 article as the origin of the code-and-data technique below. Dates and dimensions are taken from the catalogue entries listed under Sources.
 
 ---
@@ -518,4 +542,4 @@ DenisGrachev's games span both approaches: two of the first NIRVANA games, then 
 
 ---
 
-> **Sources:** DenisGrachev, "Multicolor Will Be Conquered" (Hype, 2019, hype.retroscene.org/blog/dev/768.html); DenisGrachev, "Ringo Render 64x48" (Hype, 2022); Black Crow #05 (ZXArt, 2001). Spectrum Computing catalogue: "Multicolour (Rainbow Graphics)" group (spectrumcomputing.co.uk/list?group_id=1019, 105 titles on 3 December 2026); entries for Buzzsaw+ (Foxton Locks Mix) (/entry/27057), ZXodus Engine (/entry/26639), Bozxle (/entry/27065), BIFROST* ENGINE (/entry/27405), BIFROST*2 ENGINE (/entry/30003), NIRVANA ENGINE (/entry/30001), NIRVANA+ ENGINE (/entry/30002), Old Tower (/entry/34458), GLUF (/entry/34649), Ringo-8 (/entry/39007), Ringo (/entry/38916), and the NIRVANA games' entries. Engine source code and documentation as published on those entries (ZXodus `zxodus.asm`, BIFROST* `BIFROST_H.asm`, NIRVANA `nirvana.asm` and `NIRVANAENGINE.txt`). Buzzsaw+ read-me.
+> **Sources:** DenisGrachev, "Multicolor Will Be Conquered" (Hype, 2019, hype.retroscene.org/blog/dev/768.html); DenisGrachev, "Ringo Render 64x48" (Hype, 2022); Black Crow #05 (ZXArt, 2001). Einar Saukas, "Multicolor no ZX Spectrum", Jogos 80 no. 9 (July 2012), pp. 16--19 (archive.org/details/jogos80), summarised with the author's permission. Spectrum Computing catalogue: "Multicolour (Rainbow Graphics)" group (spectrumcomputing.co.uk/list?group_id=1019, 105 titles on 3 December 2026); entries for Buzzsaw+ (Foxton Locks Mix) (/entry/27057), ZXodus Engine (/entry/26639), Bozxle (/entry/27065), BIFROST* ENGINE (/entry/27405), BIFROST*2 ENGINE (/entry/30003), NIRVANA ENGINE (/entry/30001), NIRVANA+ ENGINE (/entry/30002), Old Tower (/entry/34458), GLUF (/entry/34649), Ringo-8 (/entry/39007), Ringo (/entry/38916), and the NIRVANA games' entries. Engine source code and documentation as published on those entries (ZXodus `zxodus.asm`, BIFROST* `BIFROST_H.asm`, NIRVANA `nirvana.asm` and `NIRVANAENGINE.txt`). Buzzsaw+ read-me.

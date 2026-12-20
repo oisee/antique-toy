@@ -1,0 +1,6998 @@
+{
+ "ZX0 standard": {
+  "calgary__bib": {
+   "raw": 24576,
+   "packed": 9516,
+   "depsize": 68,
+   "T": 2174573,
+   "ok": true
+  },
+  "calgary__book1": {
+   "raw": 24576,
+   "packed": 12263,
+   "depsize": 68,
+   "T": 2827821,
+   "ok": true
+  },
+  "calgary__book2": {
+   "raw": 24576,
+   "packed": 10436,
+   "depsize": 68,
+   "T": 2438906,
+   "ok": true
+  },
+  "calgary__geo": {
+   "raw": 24576,
+   "packed": 16639,
+   "depsize": 68,
+   "T": 2623523,
+   "ok": true
+  },
+  "calgary__news": {
+   "raw": 24576,
+   "packed": 11162,
+   "depsize": 68,
+   "T": 2459911,
+   "ok": true
+  },
+  "calgary__obj1": {
+   "raw": 21504,
+   "packed": 9596,
+   "depsize": 68,
+   "T": 1595813,
+   "ok": true
+  },
+  "calgary__obj2": {
+   "raw": 24576,
+   "packed": 8570,
+   "depsize": 68,
+   "T": 1646422,
+   "ok": true
+  },
+  "calgary__paper1": {
+   "raw": 24576,
+   "packed": 9984,
+   "depsize": 68,
+   "T": 2335752,
+   "ok": true
+  },
+  "calgary__paper2": {
+   "raw": 24576,
+   "packed": 10870,
+   "depsize": 68,
+   "T": 2550746,
+   "ok": true
+  },
+  "calgary__paper3": {
+   "raw": 24576,
+   "packed": 10982,
+   "depsize": 68,
+   "T": 2555422,
+   "ok": true
+  },
+  "calgary__paper4": {
+   "raw": 13286,
+   "packed": 5873,
+   "depsize": 68,
+   "T": 1319432,
+   "ok": true
+  },
+  "calgary__paper5": {
+   "raw": 11954,
+   "packed": 5265,
+   "depsize": 68,
+   "T": 1157215,
+   "ok": true
+  },
+  "calgary__paper6": {
+   "raw": 24576,
+   "packed": 9462,
+   "depsize": 68,
+   "T": 2236762,
+   "ok": true
+  },
+  "calgary__pic": {
+   "raw": 24576,
+   "packed": 19,
+   "depsize": 68,
+   "T": 519409,
+   "ok": true
+  },
+  "calgary__progc": {
+   "raw": 24576,
+   "packed": 9405,
+   "depsize": 68,
+   "T": 2165750,
+   "ok": true
+  },
+  "calgary__progl": {
+   "raw": 24576,
+   "packed": 6059,
+   "depsize": 68,
+   "T": 1608696,
+   "ok": true
+  },
+  "calgary__progp": {
+   "raw": 24576,
+   "packed": 6176,
+   "depsize": 68,
+   "T": 1592557,
+   "ok": true
+  },
+  "calgary__trans": {
+   "raw": 24576,
+   "packed": 7486,
+   "depsize": 68,
+   "T": 1771356,
+   "ok": true
+  },
+  "canterbury__alice29.txt": {
+   "raw": 24576,
+   "packed": 10945,
+   "depsize": 68,
+   "T": 2566244,
+   "ok": true
+  },
+  "canterbury__asyoulik.txt": {
+   "raw": 24576,
+   "packed": 11103,
+   "depsize": 68,
+   "T": 2604421,
+   "ok": true
+  },
+  "canterbury__cp.html": {
+   "raw": 24576,
+   "packed": 8562,
+   "depsize": 68,
+   "T": 1965391,
+   "ok": true
+  },
+  "canterbury__fields.c": {
+   "raw": 11150,
+   "packed": 3214,
+   "depsize": 68,
+   "T": 781706,
+   "ok": true
+  },
+  "canterbury__grammar.lsp": {
+   "raw": 3721,
+   "packed": 1304,
+   "depsize": 68,
+   "T": 278315,
+   "ok": true
+  },
+  "canterbury__kennedy.xls": {
+   "raw": 24576,
+   "packed": 5703,
+   "depsize": 68,
+   "T": 1372277,
+   "ok": true
+  },
+  "canterbury__lcet10.txt": {
+   "raw": 24576,
+   "packed": 10485,
+   "depsize": 68,
+   "T": 2447179,
+   "ok": true
+  },
+  "canterbury__plrabn12.txt": {
+   "raw": 24576,
+   "packed": 12362,
+   "depsize": 68,
+   "T": 2832115,
+   "ok": true
+  },
+  "canterbury__ptt5": {
+   "raw": 24576,
+   "packed": 19,
+   "depsize": 68,
+   "T": 519409,
+   "ok": true
+  },
+  "canterbury__sum": {
+   "raw": 24576,
+   "packed": 8651,
+   "depsize": 68,
+   "T": 1744917,
+   "ok": true
+  },
+  "canterbury__xargs.1": {
+   "raw": 4227,
+   "packed": 1842,
+   "depsize": 68,
+   "T": 382887,
+   "ok": true
+  },
+  "zxgfx__00_47111.scr": {
+   "raw": 6912,
+   "packed": 6614,
+   "depsize": 68,
+   "T": 361594,
+   "ok": true
+  },
+  "zxgfx__01_44968.scr": {
+   "raw": 6912,
+   "packed": 4811,
+   "depsize": 68,
+   "T": 637868,
+   "ok": true
+  },
+  "zxgfx__02_45313.scr": {
+   "raw": 6912,
+   "packed": 5948,
+   "depsize": 68,
+   "T": 582331,
+   "ok": true
+  },
+  "zxgfx__03_54076.scr": {
+   "raw": 6912,
+   "packed": 5292,
+   "depsize": 68,
+   "T": 657386,
+   "ok": true
+  },
+  "zxgfx__04_2573.scr": {
+   "raw": 6912,
+   "packed": 5470,
+   "depsize": 68,
+   "T": 676297,
+   "ok": true
+  },
+  "zxgfx__05_190723.scr": {
+   "raw": 6912,
+   "packed": 6228,
+   "depsize": 68,
+   "T": 503929,
+   "ok": true
+  },
+  "zxgfx__06_91595.scr": {
+   "raw": 6912,
+   "packed": 5477,
+   "depsize": 68,
+   "T": 506443,
+   "ok": true
+  },
+  "zxgfx__07_90802.scr": {
+   "raw": 6912,
+   "packed": 6223,
+   "depsize": 68,
+   "T": 562853,
+   "ok": true
+  },
+  "zxgfx__08_87976.scr": {
+   "raw": 6912,
+   "packed": 3731,
+   "depsize": 68,
+   "T": 559416,
+   "ok": true
+  },
+  "zxgfx__09_358613.scr": {
+   "raw": 6912,
+   "packed": 4109,
+   "depsize": 68,
+   "T": 650652,
+   "ok": true
+  },
+  "zxgfx__10_4986.scr": {
+   "raw": 6912,
+   "packed": 6162,
+   "depsize": 68,
+   "T": 540154,
+   "ok": true
+  },
+  "zxgfx__11_3308.scr": {
+   "raw": 6912,
+   "packed": 5424,
+   "depsize": 68,
+   "T": 646207,
+   "ok": true
+  },
+  "zxgfx__12_327899.scr": {
+   "raw": 6912,
+   "packed": 6167,
+   "depsize": 68,
+   "T": 575965,
+   "ok": true
+  },
+  "zxgfx__13_14322.scr": {
+   "raw": 6912,
+   "packed": 5856,
+   "depsize": 68,
+   "T": 594148,
+   "ok": true
+  },
+  "zxgfx__14_5125.scr": {
+   "raw": 6912,
+   "packed": 5068,
+   "depsize": 68,
+   "T": 623024,
+   "ok": true
+  },
+  "zxgfx__15_54233.scr": {
+   "raw": 6912,
+   "packed": 5321,
+   "depsize": 68,
+   "T": 676616,
+   "ok": true
+  },
+  "zxgfx__16_58303.scr": {
+   "raw": 6912,
+   "packed": 5656,
+   "depsize": 68,
+   "T": 650693,
+   "ok": true
+  },
+  "zxgfx__17_81471.scr": {
+   "raw": 6912,
+   "packed": 4879,
+   "depsize": 68,
+   "T": 706072,
+   "ok": true
+  },
+  "zxgfx__18_3588.scr": {
+   "raw": 6912,
+   "packed": 5928,
+   "depsize": 68,
+   "T": 674357,
+   "ok": true
+  },
+  "zxgfx__19_3642.scr": {
+   "raw": 6912,
+   "packed": 5596,
+   "depsize": 68,
+   "T": 623085,
+   "ok": true
+  },
+  "zxgfx__20_47109.scr": {
+   "raw": 6912,
+   "packed": 5545,
+   "depsize": 68,
+   "T": 598084,
+   "ok": true
+  },
+  "zxgfx__21_91761.scr": {
+   "raw": 6912,
+   "packed": 6615,
+   "depsize": 68,
+   "T": 351301,
+   "ok": true
+  },
+  "zxgfx__22_194042.scr": {
+   "raw": 6912,
+   "packed": 6549,
+   "depsize": 68,
+   "T": 494289,
+   "ok": true
+  },
+  "zxgfx__23_193091.scr": {
+   "raw": 6912,
+   "packed": 6514,
+   "depsize": 68,
+   "T": 468119,
+   "ok": true
+  },
+  "zxgfx__24_2569.scr": {
+   "raw": 6912,
+   "packed": 5889,
+   "depsize": 68,
+   "T": 654248,
+   "ok": true
+  },
+  "zxgfx__25_91118.scr": {
+   "raw": 6912,
+   "packed": 4800,
+   "depsize": 68,
+   "T": 653109,
+   "ok": true
+  },
+  "zxgfx__26_359820.scr": {
+   "raw": 6912,
+   "packed": 3078,
+   "depsize": 68,
+   "T": 401475,
+   "ok": true
+  },
+  "zxgfx__27_61442.scr": {
+   "raw": 6912,
+   "packed": 4403,
+   "depsize": 68,
+   "T": 651007,
+   "ok": true
+  },
+  "zxgfx__28_89361.scr": {
+   "raw": 6912,
+   "packed": 3976,
+   "depsize": 68,
+   "T": 523086,
+   "ok": true
+  },
+  "zxgfx__29_13080.scr": {
+   "raw": 6912,
+   "packed": 5043,
+   "depsize": 68,
+   "T": 697570,
+   "ok": true
+  },
+  "zxmusic__00_019-bg-cryin_world.pt3": {
+   "raw": 3632,
+   "packed": 1413,
+   "depsize": 68,
+   "T": 243202,
+   "ok": true
+  },
+  "zxmusic__01_042-bg-compilated_dreams.pt3": {
+   "raw": 3692,
+   "packed": 1217,
+   "depsize": 68,
+   "T": 232571,
+   "ok": true
+  },
+  "zxmusic__02_051-bg-feels_like_flyin.pt3": {
+   "raw": 8207,
+   "packed": 2605,
+   "depsize": 68,
+   "T": 532265,
+   "ok": true
+  },
+  "zxmusic__03_BQK.pt3": {
+   "raw": 1571,
+   "packed": 771,
+   "depsize": 68,
+   "T": 122165,
+   "ok": true
+  },
+  "zxmusic__04_IIkrolik.pt3": {
+   "raw": 5440,
+   "packed": 1506,
+   "depsize": 68,
+   "T": 313682,
+   "ok": true
+  },
+  "zxmusic__05_Infini_.pt3": {
+   "raw": 10383,
+   "packed": 3109,
+   "depsize": 68,
+   "T": 638043,
+   "ok": true
+  },
+  "zxmusic__06_Kruk2_23.pt3": {
+   "raw": 4059,
+   "packed": 2000,
+   "depsize": 68,
+   "T": 337121,
+   "ok": true
+  },
+  "zxmusic__07_Kruk2_28.pt3": {
+   "raw": 7592,
+   "packed": 2031,
+   "depsize": 68,
+   "T": 433509,
+   "ok": true
+  },
+  "zxmusic__08_Chuta.pt3": {
+   "raw": 10000,
+   "packed": 3396,
+   "depsize": 68,
+   "T": 668589,
+   "ok": true
+  },
+  "zxmusic__09_NeOtpusk.pt3": {
+   "raw": 3480,
+   "packed": 1604,
+   "depsize": 68,
+   "T": 273764,
+   "ok": true
+  },
+  "zxmusic__10_TrafOfD.pt3": {
+   "raw": 11302,
+   "packed": 4019,
+   "depsize": 68,
+   "T": 784591,
+   "ok": true
+  },
+  "zxmusic__11_UckA__a.pt3": {
+   "raw": 11049,
+   "packed": 2584,
+   "depsize": 68,
+   "T": 582554,
+   "ok": true
+  },
+  "zxmusic__12_m_entryO.pt3": {
+   "raw": 3678,
+   "packed": 1997,
+   "depsize": 68,
+   "T": 299303,
+   "ok": true
+  },
+  "zxmusic__13_SNA1_.pt3": {
+   "raw": 5373,
+   "packed": 1719,
+   "depsize": 68,
+   "T": 334697,
+   "ok": true
+  },
+  "zxmusic__14_smario.pt3": {
+   "raw": 2538,
+   "packed": 995,
+   "depsize": 68,
+   "T": 175480,
+   "ok": true
+  },
+  "zxmusic__15___can_be.pt3": {
+   "raw": 5724,
+   "packed": 1759,
+   "depsize": 68,
+   "T": 354278,
+   "ok": true
+  },
+  "zxmusic__16__ndiffer.pt3": {
+   "raw": 6392,
+   "packed": 1398,
+   "depsize": 68,
+   "T": 317428,
+   "ok": true
+  },
+  "zxmusic__17_After2.pt3": {
+   "raw": 3732,
+   "packed": 982,
+   "depsize": 68,
+   "T": 205435,
+   "ok": true
+  },
+  "zxmusic__18_Backhome.pt3": {
+   "raw": 2721,
+   "packed": 835,
+   "depsize": 68,
+   "T": 157400,
+   "ok": true
+  },
+  "zxmusic__19_Beg_nsum.pt3": {
+   "raw": 5398,
+   "packed": 1722,
+   "depsize": 68,
+   "T": 325463,
+   "ok": true
+  },
+  "zxmusic__20_Fret.pt3": {
+   "raw": 2098,
+   "packed": 764,
+   "depsize": 68,
+   "T": 132615,
+   "ok": true
+  },
+  "zxmusic__21_Golubka.pt3": {
+   "raw": 4144,
+   "packed": 1488,
+   "depsize": 68,
+   "T": 292860,
+   "ok": true
+  },
+  "zxmusic__22_Ma9w_nds.pt3": {
+   "raw": 2637,
+   "packed": 1047,
+   "depsize": 68,
+   "T": 174870,
+   "ok": true
+  },
+  "zxmusic__23_Minimal.pt3": {
+   "raw": 3981,
+   "packed": 1194,
+   "depsize": 68,
+   "T": 232174,
+   "ok": true
+  }
+ },
+ "ZX0 turbo": {
+  "calgary__bib": {
+   "raw": 24576,
+   "packed": 9516,
+   "depsize": 126,
+   "T": 1678872,
+   "ok": true
+  },
+  "calgary__book1": {
+   "raw": 24576,
+   "packed": 12263,
+   "depsize": 126,
+   "T": 2159920,
+   "ok": true
+  },
+  "calgary__book2": {
+   "raw": 24576,
+   "packed": 10436,
+   "depsize": 126,
+   "T": 1876052,
+   "ok": true
+  },
+  "calgary__geo": {
+   "raw": 24576,
+   "packed": 16639,
+   "depsize": 126,
+   "T": 2033568,
+   "ok": true
+  },
+  "calgary__news": {
+   "raw": 24576,
+   "packed": 11162,
+   "depsize": 126,
+   "T": 1899792,
+   "ok": true
+  },
+  "calgary__obj1": {
+   "raw": 21504,
+   "packed": 9596,
+   "depsize": 126,
+   "T": 1261954,
+   "ok": true
+  },
+  "calgary__obj2": {
+   "raw": 24576,
+   "packed": 8570,
+   "depsize": 126,
+   "T": 1309588,
+   "ok": true
+  },
+  "calgary__paper1": {
+   "raw": 24576,
+   "packed": 9984,
+   "depsize": 126,
+   "T": 1799462,
+   "ok": true
+  },
+  "calgary__paper2": {
+   "raw": 24576,
+   "packed": 10870,
+   "depsize": 126,
+   "T": 1957591,
+   "ok": true
+  },
+  "calgary__paper3": {
+   "raw": 24576,
+   "packed": 10982,
+   "depsize": 126,
+   "T": 1959585,
+   "ok": true
+  },
+  "calgary__paper4": {
+   "raw": 13286,
+   "packed": 5873,
+   "depsize": 126,
+   "T": 1021493,
+   "ok": true
+  },
+  "calgary__paper5": {
+   "raw": 11954,
+   "packed": 5265,
+   "depsize": 126,
+   "T": 897450,
+   "ok": true
+  },
+  "calgary__paper6": {
+   "raw": 24576,
+   "packed": 9462,
+   "depsize": 126,
+   "T": 1729287,
+   "ok": true
+  },
+  "calgary__pic": {
+   "raw": 24576,
+   "packed": 19,
+   "depsize": 126,
+   "T": 518365,
+   "ok": true
+  },
+  "calgary__progc": {
+   "raw": 24576,
+   "packed": 9405,
+   "depsize": 126,
+   "T": 1677629,
+   "ok": true
+  },
+  "calgary__progl": {
+   "raw": 24576,
+   "packed": 6059,
+   "depsize": 126,
+   "T": 1284230,
+   "ok": true
+  },
+  "calgary__progp": {
+   "raw": 24576,
+   "packed": 6176,
+   "depsize": 126,
+   "T": 1273123,
+   "ok": true
+  },
+  "calgary__trans": {
+   "raw": 24576,
+   "packed": 7486,
+   "depsize": 126,
+   "T": 1399986,
+   "ok": true
+  },
+  "canterbury__alice29.txt": {
+   "raw": 24576,
+   "packed": 10945,
+   "depsize": 126,
+   "T": 1964835,
+   "ok": true
+  },
+  "canterbury__asyoulik.txt": {
+   "raw": 24576,
+   "packed": 11103,
+   "depsize": 126,
+   "T": 1997822,
+   "ok": true
+  },
+  "canterbury__cp.html": {
+   "raw": 24576,
+   "packed": 8562,
+   "depsize": 126,
+   "T": 1534982,
+   "ok": true
+  },
+  "canterbury__fields.c": {
+   "raw": 11150,
+   "packed": 3214,
+   "depsize": 126,
+   "T": 619207,
+   "ok": true
+  },
+  "canterbury__grammar.lsp": {
+   "raw": 3721,
+   "packed": 1304,
+   "depsize": 126,
+   "T": 220885,
+   "ok": true
+  },
+  "canterbury__kennedy.xls": {
+   "raw": 24576,
+   "packed": 5703,
+   "depsize": 126,
+   "T": 1096484,
+   "ok": true
+  },
+  "canterbury__lcet10.txt": {
+   "raw": 24576,
+   "packed": 10485,
+   "depsize": 126,
+   "T": 1880986,
+   "ok": true
+  },
+  "canterbury__plrabn12.txt": {
+   "raw": 24576,
+   "packed": 12362,
+   "depsize": 126,
+   "T": 2165405,
+   "ok": true
+  },
+  "canterbury__ptt5": {
+   "raw": 24576,
+   "packed": 19,
+   "depsize": 126,
+   "T": 518365,
+   "ok": true
+  },
+  "canterbury__sum": {
+   "raw": 24576,
+   "packed": 8651,
+   "depsize": 126,
+   "T": 1383349,
+   "ok": true
+  },
+  "canterbury__xargs.1": {
+   "raw": 4227,
+   "packed": 1842,
+   "depsize": 126,
+   "T": 300273,
+   "ok": true
+  },
+  "zxgfx__00_47111.scr": {
+   "raw": 6912,
+   "packed": 6614,
+   "depsize": 126,
+   "T": 297939,
+   "ok": true
+  },
+  "zxgfx__01_44968.scr": {
+   "raw": 6912,
+   "packed": 4811,
+   "depsize": 126,
+   "T": 497954,
+   "ok": true
+  },
+  "zxgfx__02_45313.scr": {
+   "raw": 6912,
+   "packed": 5948,
+   "depsize": 126,
+   "T": 457102,
+   "ok": true
+  },
+  "zxgfx__03_54076.scr": {
+   "raw": 6912,
+   "packed": 5292,
+   "depsize": 126,
+   "T": 513628,
+   "ok": true
+  },
+  "zxgfx__04_2573.scr": {
+   "raw": 6912,
+   "packed": 5470,
+   "depsize": 126,
+   "T": 526709,
+   "ok": true
+  },
+  "zxgfx__05_190723.scr": {
+   "raw": 6912,
+   "packed": 6228,
+   "depsize": 126,
+   "T": 399627,
+   "ok": true
+  },
+  "zxgfx__06_91595.scr": {
+   "raw": 6912,
+   "packed": 5477,
+   "depsize": 126,
+   "T": 400115,
+   "ok": true
+  },
+  "zxgfx__07_90802.scr": {
+   "raw": 6912,
+   "packed": 6223,
+   "depsize": 126,
+   "T": 443941,
+   "ok": true
+  },
+  "zxgfx__08_87976.scr": {
+   "raw": 6912,
+   "packed": 3731,
+   "depsize": 126,
+   "T": 440693,
+   "ok": true
+  },
+  "zxgfx__09_358613.scr": {
+   "raw": 6912,
+   "packed": 4109,
+   "depsize": 126,
+   "T": 509023,
+   "ok": true
+  },
+  "zxgfx__10_4986.scr": {
+   "raw": 6912,
+   "packed": 6162,
+   "depsize": 126,
+   "T": 425765,
+   "ok": true
+  },
+  "zxgfx__11_3308.scr": {
+   "raw": 6912,
+   "packed": 5424,
+   "depsize": 126,
+   "T": 504185,
+   "ok": true
+  },
+  "zxgfx__12_327899.scr": {
+   "raw": 6912,
+   "packed": 6167,
+   "depsize": 126,
+   "T": 452010,
+   "ok": true
+  },
+  "zxgfx__13_14322.scr": {
+   "raw": 6912,
+   "packed": 5856,
+   "depsize": 126,
+   "T": 466324,
+   "ok": true
+  },
+  "zxgfx__14_5125.scr": {
+   "raw": 6912,
+   "packed": 5068,
+   "depsize": 126,
+   "T": 486625,
+   "ok": true
+  },
+  "zxgfx__15_54233.scr": {
+   "raw": 6912,
+   "packed": 5321,
+   "depsize": 126,
+   "T": 527297,
+   "ok": true
+  },
+  "zxgfx__16_58303.scr": {
+   "raw": 6912,
+   "packed": 5656,
+   "depsize": 126,
+   "T": 507672,
+   "ok": true
+  },
+  "zxgfx__17_81471.scr": {
+   "raw": 6912,
+   "packed": 4879,
+   "depsize": 126,
+   "T": 549870,
+   "ok": true
+  },
+  "zxgfx__18_3588.scr": {
+   "raw": 6912,
+   "packed": 5928,
+   "depsize": 126,
+   "T": 526239,
+   "ok": true
+  },
+  "zxgfx__19_3642.scr": {
+   "raw": 6912,
+   "packed": 5596,
+   "depsize": 126,
+   "T": 487264,
+   "ok": true
+  },
+  "zxgfx__20_47109.scr": {
+   "raw": 6912,
+   "packed": 5545,
+   "depsize": 126,
+   "T": 468672,
+   "ok": true
+  },
+  "zxgfx__21_91761.scr": {
+   "raw": 6912,
+   "packed": 6615,
+   "depsize": 126,
+   "T": 290545,
+   "ok": true
+  },
+  "zxgfx__22_194042.scr": {
+   "raw": 6912,
+   "packed": 6549,
+   "depsize": 126,
+   "T": 393502,
+   "ok": true
+  },
+  "zxgfx__23_193091.scr": {
+   "raw": 6912,
+   "packed": 6514,
+   "depsize": 126,
+   "T": 375274,
+   "ok": true
+  },
+  "zxgfx__24_2569.scr": {
+   "raw": 6912,
+   "packed": 5889,
+   "depsize": 126,
+   "T": 510522,
+   "ok": true
+  },
+  "zxgfx__25_91118.scr": {
+   "raw": 6912,
+   "packed": 4800,
+   "depsize": 126,
+   "T": 510184,
+   "ok": true
+  },
+  "zxgfx__26_359820.scr": {
+   "raw": 6912,
+   "packed": 3078,
+   "depsize": 126,
+   "T": 323406,
+   "ok": true
+  },
+  "zxgfx__27_61442.scr": {
+   "raw": 6912,
+   "packed": 4403,
+   "depsize": 126,
+   "T": 508471,
+   "ok": true
+  },
+  "zxgfx__28_89361.scr": {
+   "raw": 6912,
+   "packed": 3976,
+   "depsize": 126,
+   "T": 412599,
+   "ok": true
+  },
+  "zxgfx__29_13080.scr": {
+   "raw": 6912,
+   "packed": 5043,
+   "depsize": 126,
+   "T": 543836,
+   "ok": true
+  },
+  "zxmusic__00_019-bg-cryin_world.pt3": {
+   "raw": 3632,
+   "packed": 1413,
+   "depsize": 126,
+   "T": 195322,
+   "ok": true
+  },
+  "zxmusic__01_042-bg-compilated_dreams.pt3": {
+   "raw": 3692,
+   "packed": 1217,
+   "depsize": 126,
+   "T": 187619,
+   "ok": true
+  },
+  "zxmusic__02_051-bg-feels_like_flyin.pt3": {
+   "raw": 8207,
+   "packed": 2605,
+   "depsize": 126,
+   "T": 425333,
+   "ok": true
+  },
+  "zxmusic__03_BQK.pt3": {
+   "raw": 1571,
+   "packed": 771,
+   "depsize": 126,
+   "T": 96710,
+   "ok": true
+  },
+  "zxmusic__04_IIkrolik.pt3": {
+   "raw": 5440,
+   "packed": 1506,
+   "depsize": 126,
+   "T": 254544,
+   "ok": true
+  },
+  "zxmusic__05_Infini_.pt3": {
+   "raw": 10383,
+   "packed": 3109,
+   "depsize": 126,
+   "T": 511454,
+   "ok": true
+  },
+  "zxmusic__06_Kruk2_23.pt3": {
+   "raw": 4059,
+   "packed": 2000,
+   "depsize": 126,
+   "T": 265346,
+   "ok": true
+  },
+  "zxmusic__07_Kruk2_28.pt3": {
+   "raw": 7592,
+   "packed": 2031,
+   "depsize": 126,
+   "T": 351966,
+   "ok": true
+  },
+  "zxmusic__08_Chuta.pt3": {
+   "raw": 10000,
+   "packed": 3396,
+   "depsize": 126,
+   "T": 532833,
+   "ok": true
+  },
+  "zxmusic__09_NeOtpusk.pt3": {
+   "raw": 3480,
+   "packed": 1604,
+   "depsize": 126,
+   "T": 216333,
+   "ok": true
+  },
+  "zxmusic__10_TrafOfD.pt3": {
+   "raw": 11302,
+   "packed": 4019,
+   "depsize": 126,
+   "T": 625089,
+   "ok": true
+  },
+  "zxmusic__11_UckA__a.pt3": {
+   "raw": 11049,
+   "packed": 2584,
+   "depsize": 126,
+   "T": 477174,
+   "ok": true
+  },
+  "zxmusic__12_m_entryO.pt3": {
+   "raw": 3678,
+   "packed": 1997,
+   "depsize": 126,
+   "T": 236058,
+   "ok": true
+  },
+  "zxmusic__13_SNA1_.pt3": {
+   "raw": 5373,
+   "packed": 1719,
+   "depsize": 126,
+   "T": 270229,
+   "ok": true
+  },
+  "zxmusic__14_smario.pt3": {
+   "raw": 2538,
+   "packed": 995,
+   "depsize": 126,
+   "T": 139729,
+   "ok": true
+  },
+  "zxmusic__15___can_be.pt3": {
+   "raw": 5724,
+   "packed": 1759,
+   "depsize": 126,
+   "T": 285241,
+   "ok": true
+  },
+  "zxmusic__16__ndiffer.pt3": {
+   "raw": 6392,
+   "packed": 1398,
+   "depsize": 126,
+   "T": 262522,
+   "ok": true
+  },
+  "zxmusic__17_After2.pt3": {
+   "raw": 3732,
+   "packed": 982,
+   "depsize": 126,
+   "T": 168456,
+   "ok": true
+  },
+  "zxmusic__18_Backhome.pt3": {
+   "raw": 2721,
+   "packed": 835,
+   "depsize": 126,
+   "T": 128033,
+   "ok": true
+  },
+  "zxmusic__19_Beg_nsum.pt3": {
+   "raw": 5398,
+   "packed": 1722,
+   "depsize": 126,
+   "T": 262433,
+   "ok": true
+  },
+  "zxmusic__20_Fret.pt3": {
+   "raw": 2098,
+   "packed": 764,
+   "depsize": 126,
+   "T": 107224,
+   "ok": true
+  },
+  "zxmusic__21_Golubka.pt3": {
+   "raw": 4144,
+   "packed": 1488,
+   "depsize": 126,
+   "T": 232486,
+   "ok": true
+  },
+  "zxmusic__22_Ma9w_nds.pt3": {
+   "raw": 2637,
+   "packed": 1047,
+   "depsize": 126,
+   "T": 139644,
+   "ok": true
+  },
+  "zxmusic__23_Minimal.pt3": {
+   "raw": 3981,
+   "packed": 1194,
+   "depsize": 126,
+   "T": 189148,
+   "ok": true
+  }
+ },
+ "ZX0 fast": {
+  "calgary__bib": {
+   "raw": 24576,
+   "packed": 9516,
+   "depsize": 187,
+   "T": 1616437,
+   "ok": true
+  },
+  "calgary__book1": {
+   "raw": 24576,
+   "packed": 12263,
+   "depsize": 187,
+   "T": 2049848,
+   "ok": true
+  },
+  "calgary__book2": {
+   "raw": 24576,
+   "packed": 10436,
+   "depsize": 187,
+   "T": 1790035,
+   "ok": true
+  },
+  "calgary__geo": {
+   "raw": 24576,
+   "packed": 16639,
+   "depsize": 187,
+   "T": 1896670,
+   "ok": true
+  },
+  "calgary__news": {
+   "raw": 24576,
+   "packed": 11162,
+   "depsize": 187,
+   "T": 1802909,
+   "ok": true
+  },
+  "calgary__obj1": {
+   "raw": 21504,
+   "packed": 9596,
+   "depsize": 187,
+   "T": 1197291,
+   "ok": true
+  },
+  "calgary__obj2": {
+   "raw": 24576,
+   "packed": 8570,
+   "depsize": 187,
+   "T": 1253927,
+   "ok": true
+  },
+  "calgary__paper1": {
+   "raw": 24576,
+   "packed": 9984,
+   "depsize": 187,
+   "T": 1719991,
+   "ok": true
+  },
+  "calgary__paper2": {
+   "raw": 24576,
+   "packed": 10870,
+   "depsize": 187,
+   "T": 1865129,
+   "ok": true
+  },
+  "calgary__paper3": {
+   "raw": 24576,
+   "packed": 10982,
+   "depsize": 187,
+   "T": 1867615,
+   "ok": true
+  },
+  "calgary__paper4": {
+   "raw": 13286,
+   "packed": 5873,
+   "depsize": 187,
+   "T": 966819,
+   "ok": true
+  },
+  "calgary__paper5": {
+   "raw": 11954,
+   "packed": 5265,
+   "depsize": 187,
+   "T": 848592,
+   "ok": true
+  },
+  "calgary__paper6": {
+   "raw": 24576,
+   "packed": 9462,
+   "depsize": 187,
+   "T": 1653649,
+   "ok": true
+  },
+  "calgary__pic": {
+   "raw": 24576,
+   "packed": 19,
+   "depsize": 187,
+   "T": 518493,
+   "ok": true
+  },
+  "calgary__progc": {
+   "raw": 24576,
+   "packed": 9405,
+   "depsize": 187,
+   "T": 1604189,
+   "ok": true
+  },
+  "calgary__progl": {
+   "raw": 24576,
+   "packed": 6059,
+   "depsize": 187,
+   "T": 1235145,
+   "ok": true
+  },
+  "calgary__progp": {
+   "raw": 24576,
+   "packed": 6176,
+   "depsize": 187,
+   "T": 1223809,
+   "ok": true
+  },
+  "calgary__trans": {
+   "raw": 24576,
+   "packed": 7486,
+   "depsize": 187,
+   "T": 1342183,
+   "ok": true
+  },
+  "canterbury__alice29.txt": {
+   "raw": 24576,
+   "packed": 10945,
+   "depsize": 187,
+   "T": 1874153,
+   "ok": true
+  },
+  "canterbury__asyoulik.txt": {
+   "raw": 24576,
+   "packed": 11103,
+   "depsize": 187,
+   "T": 1900348,
+   "ok": true
+  },
+  "canterbury__cp.html": {
+   "raw": 24576,
+   "packed": 8562,
+   "depsize": 187,
+   "T": 1475095,
+   "ok": true
+  },
+  "canterbury__fields.c": {
+   "raw": 11150,
+   "packed": 3214,
+   "depsize": 187,
+   "T": 593333,
+   "ok": true
+  },
+  "canterbury__grammar.lsp": {
+   "raw": 3721,
+   "packed": 1304,
+   "depsize": 187,
+   "T": 208710,
+   "ok": true
+  },
+  "canterbury__kennedy.xls": {
+   "raw": 24576,
+   "packed": 5703,
+   "depsize": 187,
+   "T": 1075766,
+   "ok": true
+  },
+  "canterbury__lcet10.txt": {
+   "raw": 24576,
+   "packed": 10485,
+   "depsize": 187,
+   "T": 1794961,
+   "ok": true
+  },
+  "canterbury__plrabn12.txt": {
+   "raw": 24576,
+   "packed": 12362,
+   "depsize": 187,
+   "T": 2052811,
+   "ok": true
+  },
+  "canterbury__ptt5": {
+   "raw": 24576,
+   "packed": 19,
+   "depsize": 187,
+   "T": 518493,
+   "ok": true
+  },
+  "canterbury__sum": {
+   "raw": 24576,
+   "packed": 8651,
+   "depsize": 187,
+   "T": 1318674,
+   "ok": true
+  },
+  "canterbury__xargs.1": {
+   "raw": 4227,
+   "packed": 1842,
+   "depsize": 187,
+   "T": 282420,
+   "ok": true
+  },
+  "zxgfx__00_47111.scr": {
+   "raw": 6912,
+   "packed": 6614,
+   "depsize": 187,
+   "T": 285060,
+   "ok": true
+  },
+  "zxgfx__01_44968.scr": {
+   "raw": 6912,
+   "packed": 4811,
+   "depsize": 187,
+   "T": 468202,
+   "ok": true
+  },
+  "zxgfx__02_45313.scr": {
+   "raw": 6912,
+   "packed": 5948,
+   "depsize": 187,
+   "T": 429017,
+   "ok": true
+  },
+  "zxgfx__03_54076.scr": {
+   "raw": 6912,
+   "packed": 5292,
+   "depsize": 187,
+   "T": 479793,
+   "ok": true
+  },
+  "zxgfx__04_2573.scr": {
+   "raw": 6912,
+   "packed": 5470,
+   "depsize": 187,
+   "T": 492577,
+   "ok": true
+  },
+  "zxgfx__05_190723.scr": {
+   "raw": 6912,
+   "packed": 6228,
+   "depsize": 187,
+   "T": 377416,
+   "ok": true
+  },
+  "zxgfx__06_91595.scr": {
+   "raw": 6912,
+   "packed": 5477,
+   "depsize": 187,
+   "T": 379250,
+   "ok": true
+  },
+  "zxgfx__07_90802.scr": {
+   "raw": 6912,
+   "packed": 6223,
+   "depsize": 187,
+   "T": 418453,
+   "ok": true
+  },
+  "zxgfx__08_87976.scr": {
+   "raw": 6912,
+   "packed": 3731,
+   "depsize": 187,
+   "T": 414819,
+   "ok": true
+  },
+  "zxgfx__09_358613.scr": {
+   "raw": 6912,
+   "packed": 4109,
+   "depsize": 187,
+   "T": 475320,
+   "ok": true
+  },
+  "zxgfx__10_4986.scr": {
+   "raw": 6912,
+   "packed": 6162,
+   "depsize": 187,
+   "T": 401408,
+   "ok": true
+  },
+  "zxgfx__11_3308.scr": {
+   "raw": 6912,
+   "packed": 5424,
+   "depsize": 187,
+   "T": 472642,
+   "ok": true
+  },
+  "zxgfx__12_327899.scr": {
+   "raw": 6912,
+   "packed": 6167,
+   "depsize": 187,
+   "T": 425251,
+   "ok": true
+  },
+  "zxgfx__13_14322.scr": {
+   "raw": 6912,
+   "packed": 5856,
+   "depsize": 187,
+   "T": 437217,
+   "ok": true
+  },
+  "zxgfx__14_5125.scr": {
+   "raw": 6912,
+   "packed": 5068,
+   "depsize": 187,
+   "T": 456193,
+   "ok": true
+  },
+  "zxgfx__15_54233.scr": {
+   "raw": 6912,
+   "packed": 5321,
+   "depsize": 187,
+   "T": 492912,
+   "ok": true
+  },
+  "zxgfx__16_58303.scr": {
+   "raw": 6912,
+   "packed": 5656,
+   "depsize": 187,
+   "T": 476164,
+   "ok": true
+  },
+  "zxgfx__17_81471.scr": {
+   "raw": 6912,
+   "packed": 4879,
+   "depsize": 187,
+   "T": 512389,
+   "ok": true
+  },
+  "zxgfx__18_3588.scr": {
+   "raw": 6912,
+   "packed": 5928,
+   "depsize": 187,
+   "T": 492209,
+   "ok": true
+  },
+  "zxgfx__19_3642.scr": {
+   "raw": 6912,
+   "packed": 5596,
+   "depsize": 187,
+   "T": 455396,
+   "ok": true
+  },
+  "zxgfx__20_47109.scr": {
+   "raw": 6912,
+   "packed": 5545,
+   "depsize": 187,
+   "T": 439874,
+   "ok": true
+  },
+  "zxgfx__21_91761.scr": {
+   "raw": 6912,
+   "packed": 6615,
+   "depsize": 187,
+   "T": 278559,
+   "ok": true
+  },
+  "zxgfx__22_194042.scr": {
+   "raw": 6912,
+   "packed": 6549,
+   "depsize": 187,
+   "T": 372637,
+   "ok": true
+  },
+  "zxgfx__23_193091.scr": {
+   "raw": 6912,
+   "packed": 6514,
+   "depsize": 187,
+   "T": 356641,
+   "ok": true
+  },
+  "zxgfx__24_2569.scr": {
+   "raw": 6912,
+   "packed": 5889,
+   "depsize": 187,
+   "T": 478315,
+   "ok": true
+  },
+  "zxgfx__25_91118.scr": {
+   "raw": 6912,
+   "packed": 4800,
+   "depsize": 187,
+   "T": 477698,
+   "ok": true
+  },
+  "zxgfx__26_359820.scr": {
+   "raw": 6912,
+   "packed": 3078,
+   "depsize": 187,
+   "T": 311078,
+   "ok": true
+  },
+  "zxgfx__27_61442.scr": {
+   "raw": 6912,
+   "packed": 4403,
+   "depsize": 187,
+   "T": 475135,
+   "ok": true
+  },
+  "zxgfx__28_89361.scr": {
+   "raw": 6912,
+   "packed": 3976,
+   "depsize": 187,
+   "T": 389520,
+   "ok": true
+  },
+  "zxgfx__29_13080.scr": {
+   "raw": 6912,
+   "packed": 5043,
+   "depsize": 187,
+   "T": 508106,
+   "ok": true
+  },
+  "zxmusic__00_019-bg-cryin_world.pt3": {
+   "raw": 3632,
+   "packed": 1413,
+   "depsize": 187,
+   "T": 183967,
+   "ok": true
+  },
+  "zxmusic__01_042-bg-compilated_dreams.pt3": {
+   "raw": 3692,
+   "packed": 1217,
+   "depsize": 187,
+   "T": 178326,
+   "ok": true
+  },
+  "zxmusic__02_051-bg-feels_like_flyin.pt3": {
+   "raw": 8207,
+   "packed": 2605,
+   "depsize": 187,
+   "T": 406009,
+   "ok": true
+  },
+  "zxmusic__03_BQK.pt3": {
+   "raw": 1571,
+   "packed": 771,
+   "depsize": 187,
+   "T": 90457,
+   "ok": true
+  },
+  "zxmusic__04_IIkrolik.pt3": {
+   "raw": 5440,
+   "packed": 1506,
+   "depsize": 187,
+   "T": 244191,
+   "ok": true
+  },
+  "zxmusic__05_Infini_.pt3": {
+   "raw": 10383,
+   "packed": 3109,
+   "depsize": 187,
+   "T": 491182,
+   "ok": true
+  },
+  "zxmusic__06_Kruk2_23.pt3": {
+   "raw": 4059,
+   "packed": 2000,
+   "depsize": 187,
+   "T": 248594,
+   "ok": true
+  },
+  "zxmusic__07_Kruk2_28.pt3": {
+   "raw": 7592,
+   "packed": 2031,
+   "depsize": 187,
+   "T": 337052,
+   "ok": true
+  },
+  "zxmusic__08_Chuta.pt3": {
+   "raw": 10000,
+   "packed": 3396,
+   "depsize": 187,
+   "T": 507948,
+   "ok": true
+  },
+  "zxmusic__09_NeOtpusk.pt3": {
+   "raw": 3480,
+   "packed": 1604,
+   "depsize": 187,
+   "T": 203731,
+   "ok": true
+  },
+  "zxmusic__10_TrafOfD.pt3": {
+   "raw": 11302,
+   "packed": 4019,
+   "depsize": 187,
+   "T": 593387,
+   "ok": true
+  },
+  "zxmusic__11_UckA__a.pt3": {
+   "raw": 11049,
+   "packed": 2584,
+   "depsize": 187,
+   "T": 460276,
+   "ok": true
+  },
+  "zxmusic__12_m_entryO.pt3": {
+   "raw": 3678,
+   "packed": 1997,
+   "depsize": 187,
+   "T": 221778,
+   "ok": true
+  },
+  "zxmusic__13_SNA1_.pt3": {
+   "raw": 5373,
+   "packed": 1719,
+   "depsize": 187,
+   "T": 257988,
+   "ok": true
+  },
+  "zxmusic__14_smario.pt3": {
+   "raw": 2538,
+   "packed": 995,
+   "depsize": 187,
+   "T": 132458,
+   "ok": true
+  },
+  "zxmusic__15___can_be.pt3": {
+   "raw": 5724,
+   "packed": 1759,
+   "depsize": 187,
+   "T": 272719,
+   "ok": true
+  },
+  "zxmusic__16__ndiffer.pt3": {
+   "raw": 6392,
+   "packed": 1398,
+   "depsize": 187,
+   "T": 253097,
+   "ok": true
+  },
+  "zxmusic__17_After2.pt3": {
+   "raw": 3732,
+   "packed": 982,
+   "depsize": 187,
+   "T": 160406,
+   "ok": true
+  },
+  "zxmusic__18_Backhome.pt3": {
+   "raw": 2721,
+   "packed": 835,
+   "depsize": 187,
+   "T": 121870,
+   "ok": true
+  },
+  "zxmusic__19_Beg_nsum.pt3": {
+   "raw": 5398,
+   "packed": 1722,
+   "depsize": 187,
+   "T": 250603,
+   "ok": true
+  },
+  "zxmusic__20_Fret.pt3": {
+   "raw": 2098,
+   "packed": 764,
+   "depsize": 187,
+   "T": 101541,
+   "ok": true
+  },
+  "zxmusic__21_Golubka.pt3": {
+   "raw": 4144,
+   "packed": 1488,
+   "depsize": 187,
+   "T": 221671,
+   "ok": true
+  },
+  "zxmusic__22_Ma9w_nds.pt3": {
+   "raw": 2637,
+   "packed": 1047,
+   "depsize": 187,
+   "T": 132736,
+   "ok": true
+  },
+  "zxmusic__23_Minimal.pt3": {
+   "raw": 3981,
+   "packed": 1194,
+   "depsize": 187,
+   "T": 179694,
+   "ok": true
+  }
+ },
+ "ZX0 mega": {
+  "calgary__bib": {
+   "raw": 24576,
+   "packed": 9516,
+   "depsize": 673,
+   "T": 1542739,
+   "ok": true
+  },
+  "calgary__book1": {
+   "raw": 24576,
+   "packed": 12263,
+   "depsize": 673,
+   "T": 1966893,
+   "ok": true
+  },
+  "calgary__book2": {
+   "raw": 24576,
+   "packed": 10436,
+   "depsize": 673,
+   "T": 1717198,
+   "ok": true
+  },
+  "calgary__geo": {
+   "raw": 24576,
+   "packed": 16639,
+   "depsize": 673,
+   "T": 1759009,
+   "ok": true
+  },
+  "calgary__news": {
+   "raw": 24576,
+   "packed": 11162,
+   "depsize": 673,
+   "T": 1733449,
+   "ok": true
+  },
+  "calgary__obj1": {
+   "raw": 21504,
+   "packed": 9596,
+   "depsize": 673,
+   "T": 1139550,
+   "ok": true
+  },
+  "calgary__obj2": {
+   "raw": 24576,
+   "packed": 8570,
+   "depsize": 673,
+   "T": 1197733,
+   "ok": true
+  },
+  "calgary__paper1": {
+   "raw": 24576,
+   "packed": 9984,
+   "depsize": 673,
+   "T": 1649353,
+   "ok": true
+  },
+  "calgary__paper2": {
+   "raw": 24576,
+   "packed": 10870,
+   "depsize": 673,
+   "T": 1789093,
+   "ok": true
+  },
+  "calgary__paper3": {
+   "raw": 24576,
+   "packed": 10982,
+   "depsize": 673,
+   "T": 1792386,
+   "ok": true
+  },
+  "calgary__paper4": {
+   "raw": 13286,
+   "packed": 5873,
+   "depsize": 673,
+   "T": 929581,
+   "ok": true
+  },
+  "calgary__paper5": {
+   "raw": 11954,
+   "packed": 5265,
+   "depsize": 673,
+   "T": 815426,
+   "ok": true
+  },
+  "calgary__paper6": {
+   "raw": 24576,
+   "packed": 9462,
+   "depsize": 673,
+   "T": 1587357,
+   "ok": true
+  },
+  "calgary__pic": {
+   "raw": 24576,
+   "packed": 19,
+   "depsize": 673,
+   "T": 518185,
+   "ok": true
+  },
+  "calgary__progc": {
+   "raw": 24576,
+   "packed": 9405,
+   "depsize": 673,
+   "T": 1539949,
+   "ok": true
+  },
+  "calgary__progl": {
+   "raw": 24576,
+   "packed": 6059,
+   "depsize": 673,
+   "T": 1195980,
+   "ok": true
+  },
+  "calgary__progp": {
+   "raw": 24576,
+   "packed": 6176,
+   "depsize": 673,
+   "T": 1183287,
+   "ok": true
+  },
+  "calgary__trans": {
+   "raw": 24576,
+   "packed": 7486,
+   "depsize": 673,
+   "T": 1295876,
+   "ok": true
+  },
+  "canterbury__alice29.txt": {
+   "raw": 24576,
+   "packed": 10945,
+   "depsize": 673,
+   "T": 1797530,
+   "ok": true
+  },
+  "canterbury__asyoulik.txt": {
+   "raw": 24576,
+   "packed": 11103,
+   "depsize": 673,
+   "T": 1824363,
+   "ok": true
+  },
+  "canterbury__cp.html": {
+   "raw": 24576,
+   "packed": 8562,
+   "depsize": 673,
+   "T": 1419658,
+   "ok": true
+  },
+  "canterbury__fields.c": {
+   "raw": 11150,
+   "packed": 3214,
+   "depsize": 673,
+   "T": 572830,
+   "ok": true
+  },
+  "canterbury__grammar.lsp": {
+   "raw": 3721,
+   "packed": 1304,
+   "depsize": 673,
+   "T": 202545,
+   "ok": true
+  },
+  "canterbury__kennedy.xls": {
+   "raw": 24576,
+   "packed": 5703,
+   "depsize": 673,
+   "T": 1003144,
+   "ok": true
+  },
+  "canterbury__lcet10.txt": {
+   "raw": 24576,
+   "packed": 10485,
+   "depsize": 673,
+   "T": 1725190,
+   "ok": true
+  },
+  "canterbury__plrabn12.txt": {
+   "raw": 24576,
+   "packed": 12362,
+   "depsize": 673,
+   "T": 1967843,
+   "ok": true
+  },
+  "canterbury__ptt5": {
+   "raw": 24576,
+   "packed": 19,
+   "depsize": 673,
+   "T": 518185,
+   "ok": true
+  },
+  "canterbury__sum": {
+   "raw": 24576,
+   "packed": 8651,
+   "depsize": 673,
+   "T": 1243547,
+   "ok": true
+  },
+  "canterbury__xargs.1": {
+   "raw": 4227,
+   "packed": 1842,
+   "depsize": 673,
+   "T": 272071,
+   "ok": true
+  },
+  "zxgfx__00_47111.scr": {
+   "raw": 6912,
+   "packed": 6614,
+   "depsize": 673,
+   "T": 275848,
+   "ok": true
+  },
+  "zxgfx__01_44968.scr": {
+   "raw": 6912,
+   "packed": 4811,
+   "depsize": 673,
+   "T": 443586,
+   "ok": true
+  },
+  "zxgfx__02_45313.scr": {
+   "raw": 6912,
+   "packed": 5948,
+   "depsize": 673,
+   "T": 405831,
+   "ok": true
+  },
+  "zxgfx__03_54076.scr": {
+   "raw": 6912,
+   "packed": 5292,
+   "depsize": 673,
+   "T": 453661,
+   "ok": true
+  },
+  "zxgfx__04_2573.scr": {
+   "raw": 6912,
+   "packed": 5470,
+   "depsize": 673,
+   "T": 466377,
+   "ok": true
+  },
+  "zxgfx__05_190723.scr": {
+   "raw": 6912,
+   "packed": 6228,
+   "depsize": 673,
+   "T": 358327,
+   "ok": true
+  },
+  "zxgfx__06_91595.scr": {
+   "raw": 6912,
+   "packed": 5477,
+   "depsize": 673,
+   "T": 357670,
+   "ok": true
+  },
+  "zxgfx__07_90802.scr": {
+   "raw": 6912,
+   "packed": 6223,
+   "depsize": 673,
+   "T": 398038,
+   "ok": true
+  },
+  "zxgfx__08_87976.scr": {
+   "raw": 6912,
+   "packed": 3731,
+   "depsize": 673,
+   "T": 393159,
+   "ok": true
+  },
+  "zxgfx__09_358613.scr": {
+   "raw": 6912,
+   "packed": 4109,
+   "depsize": 673,
+   "T": 451336,
+   "ok": true
+  },
+  "zxgfx__10_4986.scr": {
+   "raw": 6912,
+   "packed": 6162,
+   "depsize": 673,
+   "T": 381034,
+   "ok": true
+  },
+  "zxgfx__11_3308.scr": {
+   "raw": 6912,
+   "packed": 5424,
+   "depsize": 673,
+   "T": 448181,
+   "ok": true
+  },
+  "zxgfx__12_327899.scr": {
+   "raw": 6912,
+   "packed": 6167,
+   "depsize": 673,
+   "T": 402302,
+   "ok": true
+  },
+  "zxgfx__13_14322.scr": {
+   "raw": 6912,
+   "packed": 5856,
+   "depsize": 673,
+   "T": 415753,
+   "ok": true
+  },
+  "zxgfx__14_5125.scr": {
+   "raw": 6912,
+   "packed": 5068,
+   "depsize": 673,
+   "T": 430181,
+   "ok": true
+  },
+  "zxgfx__15_54233.scr": {
+   "raw": 6912,
+   "packed": 5321,
+   "depsize": 673,
+   "T": 467161,
+   "ok": true
+  },
+  "zxgfx__16_58303.scr": {
+   "raw": 6912,
+   "packed": 5656,
+   "depsize": 673,
+   "T": 450443,
+   "ok": true
+  },
+  "zxgfx__17_81471.scr": {
+   "raw": 6912,
+   "packed": 4879,
+   "depsize": 673,
+   "T": 485622,
+   "ok": true
+  },
+  "zxgfx__18_3588.scr": {
+   "raw": 6912,
+   "packed": 5928,
+   "depsize": 673,
+   "T": 469265,
+   "ok": true
+  },
+  "zxgfx__19_3642.scr": {
+   "raw": 6912,
+   "packed": 5596,
+   "depsize": 673,
+   "T": 429285,
+   "ok": true
+  },
+  "zxgfx__20_47109.scr": {
+   "raw": 6912,
+   "packed": 5545,
+   "depsize": 673,
+   "T": 414461,
+   "ok": true
+  },
+  "zxgfx__21_91761.scr": {
+   "raw": 6912,
+   "packed": 6615,
+   "depsize": 673,
+   "T": 269438,
+   "ok": true
+  },
+  "zxgfx__22_194042.scr": {
+   "raw": 6912,
+   "packed": 6549,
+   "depsize": 673,
+   "T": 355678,
+   "ok": true
+  },
+  "zxgfx__23_193091.scr": {
+   "raw": 6912,
+   "packed": 6514,
+   "depsize": 673,
+   "T": 340568,
+   "ok": true
+  },
+  "zxgfx__24_2569.scr": {
+   "raw": 6912,
+   "packed": 5889,
+   "depsize": 673,
+   "T": 454477,
+   "ok": true
+  },
+  "zxgfx__25_91118.scr": {
+   "raw": 6912,
+   "packed": 4800,
+   "depsize": 673,
+   "T": 455696,
+   "ok": true
+  },
+  "zxgfx__26_359820.scr": {
+   "raw": 6912,
+   "packed": 3078,
+   "depsize": 673,
+   "T": 297347,
+   "ok": true
+  },
+  "zxgfx__27_61442.scr": {
+   "raw": 6912,
+   "packed": 4403,
+   "depsize": 673,
+   "T": 452385,
+   "ok": true
+  },
+  "zxgfx__28_89361.scr": {
+   "raw": 6912,
+   "packed": 3976,
+   "depsize": 673,
+   "T": 368880,
+   "ok": true
+  },
+  "zxgfx__29_13080.scr": {
+   "raw": 6912,
+   "packed": 5043,
+   "depsize": 673,
+   "T": 484859,
+   "ok": true
+  },
+  "zxmusic__00_019-bg-cryin_world.pt3": {
+   "raw": 3632,
+   "packed": 1413,
+   "depsize": 673,
+   "T": 176717,
+   "ok": true
+  },
+  "zxmusic__01_042-bg-compilated_dreams.pt3": {
+   "raw": 3692,
+   "packed": 1217,
+   "depsize": 673,
+   "T": 170827,
+   "ok": true
+  },
+  "zxmusic__02_051-bg-feels_like_flyin.pt3": {
+   "raw": 8207,
+   "packed": 2605,
+   "depsize": 673,
+   "T": 388737,
+   "ok": true
+  },
+  "zxmusic__03_BQK.pt3": {
+   "raw": 1571,
+   "packed": 771,
+   "depsize": 673,
+   "T": 86918,
+   "ok": true
+  },
+  "zxmusic__04_IIkrolik.pt3": {
+   "raw": 5440,
+   "packed": 1506,
+   "depsize": 673,
+   "T": 234108,
+   "ok": true
+  },
+  "zxmusic__05_Infini_.pt3": {
+   "raw": 10383,
+   "packed": 3109,
+   "depsize": 673,
+   "T": 467887,
+   "ok": true
+  },
+  "zxmusic__06_Kruk2_23.pt3": {
+   "raw": 4059,
+   "packed": 2000,
+   "depsize": 673,
+   "T": 237554,
+   "ok": true
+  },
+  "zxmusic__07_Kruk2_28.pt3": {
+   "raw": 7592,
+   "packed": 2031,
+   "depsize": 673,
+   "T": 324480,
+   "ok": true
+  },
+  "zxmusic__08_Chuta.pt3": {
+   "raw": 10000,
+   "packed": 3396,
+   "depsize": 673,
+   "T": 484629,
+   "ok": true
+  },
+  "zxmusic__09_NeOtpusk.pt3": {
+   "raw": 3480,
+   "packed": 1604,
+   "depsize": 673,
+   "T": 193956,
+   "ok": true
+  },
+  "zxmusic__10_TrafOfD.pt3": {
+   "raw": 11302,
+   "packed": 4019,
+   "depsize": 673,
+   "T": 568964,
+   "ok": true
+  },
+  "zxmusic__11_UckA__a.pt3": {
+   "raw": 11049,
+   "packed": 2584,
+   "depsize": 673,
+   "T": 445387,
+   "ok": true
+  },
+  "zxmusic__12_m_entryO.pt3": {
+   "raw": 3678,
+   "packed": 1997,
+   "depsize": 673,
+   "T": 211297,
+   "ok": true
+  },
+  "zxmusic__13_SNA1_.pt3": {
+   "raw": 5373,
+   "packed": 1719,
+   "depsize": 673,
+   "T": 246632,
+   "ok": true
+  },
+  "zxmusic__14_smario.pt3": {
+   "raw": 2538,
+   "packed": 995,
+   "depsize": 673,
+   "T": 126473,
+   "ok": true
+  },
+  "zxmusic__15___can_be.pt3": {
+   "raw": 5724,
+   "packed": 1759,
+   "depsize": 673,
+   "T": 260742,
+   "ok": true
+  },
+  "zxmusic__16__ndiffer.pt3": {
+   "raw": 6392,
+   "packed": 1398,
+   "depsize": 673,
+   "T": 244312,
+   "ok": true
+  },
+  "zxmusic__17_After2.pt3": {
+   "raw": 3732,
+   "packed": 982,
+   "depsize": 673,
+   "T": 155871,
+   "ok": true
+  },
+  "zxmusic__18_Backhome.pt3": {
+   "raw": 2721,
+   "packed": 835,
+   "depsize": 673,
+   "T": 118096,
+   "ok": true
+  },
+  "zxmusic__19_Beg_nsum.pt3": {
+   "raw": 5398,
+   "packed": 1722,
+   "depsize": 673,
+   "T": 241295,
+   "ok": true
+  },
+  "zxmusic__20_Fret.pt3": {
+   "raw": 2098,
+   "packed": 764,
+   "depsize": 673,
+   "T": 97331,
+   "ok": true
+  },
+  "zxmusic__21_Golubka.pt3": {
+   "raw": 4144,
+   "packed": 1488,
+   "depsize": 673,
+   "T": 211058,
+   "ok": true
+  },
+  "zxmusic__22_Ma9w_nds.pt3": {
+   "raw": 2637,
+   "packed": 1047,
+   "depsize": 673,
+   "T": 127130,
+   "ok": true
+  },
+  "zxmusic__23_Minimal.pt3": {
+   "raw": 3981,
+   "packed": 1194,
+   "depsize": 673,
+   "T": 173716,
+   "ok": true
+  }
+ },
+ "ZX7 standard": {
+  "calgary__bib": {
+   "raw": 24576,
+   "packed": 11521,
+   "depsize": 69,
+   "T": 3318534,
+   "ok": true
+  },
+  "calgary__book1": {
+   "raw": 24576,
+   "packed": 13185,
+   "depsize": 69,
+   "T": 3944972,
+   "ok": true
+  },
+  "calgary__book2": {
+   "raw": 24576,
+   "packed": 11684,
+   "depsize": 69,
+   "T": 3478955,
+   "ok": true
+  },
+  "calgary__geo": {
+   "raw": 24576,
+   "packed": 18303,
+   "depsize": 69,
+   "T": 3964309,
+   "ok": true
+  },
+  "calgary__news": {
+   "raw": 24576,
+   "packed": 13050,
+   "depsize": 69,
+   "T": 3554329,
+   "ok": true
+  },
+  "calgary__obj1": {
+   "raw": 21504,
+   "packed": 10635,
+   "depsize": 69,
+   "T": 2177236,
+   "ok": true
+  },
+  "calgary__obj2": {
+   "raw": 24576,
+   "packed": 10105,
+   "depsize": 69,
+   "T": 2352691,
+   "ok": true
+  },
+  "calgary__paper1": {
+   "raw": 24576,
+   "packed": 11135,
+   "depsize": 69,
+   "T": 3335014,
+   "ok": true
+  },
+  "calgary__paper2": {
+   "raw": 24576,
+   "packed": 12030,
+   "depsize": 69,
+   "T": 3637549,
+   "ok": true
+  },
+  "calgary__paper3": {
+   "raw": 24576,
+   "packed": 12282,
+   "depsize": 69,
+   "T": 3655685,
+   "ok": true
+  },
+  "calgary__paper4": {
+   "raw": 13286,
+   "packed": 6369,
+   "depsize": 69,
+   "T": 1854899,
+   "ok": true
+  },
+  "calgary__paper5": {
+   "raw": 11954,
+   "packed": 5587,
+   "depsize": 69,
+   "T": 1605608,
+   "ok": true
+  },
+  "calgary__paper6": {
+   "raw": 24576,
+   "packed": 11207,
+   "depsize": 69,
+   "T": 3331773,
+   "ok": true
+  },
+  "calgary__pic": {
+   "raw": 24576,
+   "packed": 21,
+   "depsize": 69,
+   "T": 523863,
+   "ok": true
+  },
+  "calgary__progc": {
+   "raw": 24576,
+   "packed": 10692,
+   "depsize": 69,
+   "T": 3053636,
+   "ok": true
+  },
+  "calgary__progl": {
+   "raw": 24576,
+   "packed": 7106,
+   "depsize": 69,
+   "T": 2327485,
+   "ok": true
+  },
+  "calgary__progp": {
+   "raw": 24576,
+   "packed": 8276,
+   "depsize": 69,
+   "T": 2546358,
+   "ok": true
+  },
+  "calgary__trans": {
+   "raw": 24576,
+   "packed": 9387,
+   "depsize": 69,
+   "T": 2632455,
+   "ok": true
+  },
+  "canterbury__alice29.txt": {
+   "raw": 24576,
+   "packed": 12062,
+   "depsize": 69,
+   "T": 3644479,
+   "ok": true
+  },
+  "canterbury__asyoulik.txt": {
+   "raw": 24576,
+   "packed": 12158,
+   "depsize": 69,
+   "T": 3644020,
+   "ok": true
+  },
+  "canterbury__cp.html": {
+   "raw": 24576,
+   "packed": 10115,
+   "depsize": 69,
+   "T": 2853564,
+   "ok": true
+  },
+  "canterbury__fields.c": {
+   "raw": 11150,
+   "packed": 3551,
+   "depsize": 69,
+   "T": 1099991,
+   "ok": true
+  },
+  "canterbury__grammar.lsp": {
+   "raw": 3721,
+   "packed": 1318,
+   "depsize": 69,
+   "T": 372448,
+   "ok": true
+  },
+  "canterbury__kennedy.xls": {
+   "raw": 24576,
+   "packed": 7459,
+   "depsize": 69,
+   "T": 2095022,
+   "ok": true
+  },
+  "canterbury__lcet10.txt": {
+   "raw": 24576,
+   "packed": 11899,
+   "depsize": 69,
+   "T": 3524035,
+   "ok": true
+  },
+  "canterbury__plrabn12.txt": {
+   "raw": 24576,
+   "packed": 13175,
+   "depsize": 69,
+   "T": 3923823,
+   "ok": true
+  },
+  "canterbury__ptt5": {
+   "raw": 24576,
+   "packed": 21,
+   "depsize": 69,
+   "T": 523863,
+   "ok": true
+  },
+  "canterbury__sum": {
+   "raw": 24576,
+   "packed": 10806,
+   "depsize": 69,
+   "T": 2661246,
+   "ok": true
+  },
+  "canterbury__xargs.1": {
+   "raw": 4227,
+   "packed": 1904,
+   "depsize": 69,
+   "T": 527546,
+   "ok": true
+  },
+  "zxgfx__00_47111.scr": {
+   "raw": 6912,
+   "packed": 6971,
+   "depsize": 69,
+   "T": 764668,
+   "ok": true
+  },
+  "zxgfx__01_44968.scr": {
+   "raw": 6912,
+   "packed": 4942,
+   "depsize": 69,
+   "T": 917089,
+   "ok": true
+  },
+  "zxgfx__02_45313.scr": {
+   "raw": 6912,
+   "packed": 6166,
+   "depsize": 69,
+   "T": 905621,
+   "ok": true
+  },
+  "zxgfx__03_54076.scr": {
+   "raw": 6912,
+   "packed": 5492,
+   "depsize": 69,
+   "T": 951720,
+   "ok": true
+  },
+  "zxgfx__04_2573.scr": {
+   "raw": 6912,
+   "packed": 5638,
+   "depsize": 69,
+   "T": 980449,
+   "ok": true
+  },
+  "zxgfx__05_190723.scr": {
+   "raw": 6912,
+   "packed": 6538,
+   "depsize": 69,
+   "T": 835310,
+   "ok": true
+  },
+  "zxgfx__06_91595.scr": {
+   "raw": 6912,
+   "packed": 5742,
+   "depsize": 69,
+   "T": 827043,
+   "ok": true
+  },
+  "zxgfx__07_90802.scr": {
+   "raw": 6912,
+   "packed": 6410,
+   "depsize": 69,
+   "T": 905538,
+   "ok": true
+  },
+  "zxgfx__08_87976.scr": {
+   "raw": 6912,
+   "packed": 3884,
+   "depsize": 69,
+   "T": 800170,
+   "ok": true
+  },
+  "zxgfx__09_358613.scr": {
+   "raw": 6912,
+   "packed": 4234,
+   "depsize": 69,
+   "T": 896968,
+   "ok": true
+  },
+  "zxgfx__10_4986.scr": {
+   "raw": 6912,
+   "packed": 6400,
+   "depsize": 69,
+   "T": 873733,
+   "ok": true
+  },
+  "zxgfx__11_3308.scr": {
+   "raw": 6912,
+   "packed": 5554,
+   "depsize": 69,
+   "T": 916974,
+   "ok": true
+  },
+  "zxgfx__12_327899.scr": {
+   "raw": 6912,
+   "packed": 6422,
+   "depsize": 69,
+   "T": 922786,
+   "ok": true
+  },
+  "zxgfx__13_14322.scr": {
+   "raw": 6912,
+   "packed": 6055,
+   "depsize": 69,
+   "T": 910356,
+   "ok": true
+  },
+  "zxgfx__14_5125.scr": {
+   "raw": 6912,
+   "packed": 5272,
+   "depsize": 69,
+   "T": 923120,
+   "ok": true
+  },
+  "zxgfx__15_54233.scr": {
+   "raw": 6912,
+   "packed": 5502,
+   "depsize": 69,
+   "T": 984337,
+   "ok": true
+  },
+  "zxgfx__16_58303.scr": {
+   "raw": 6912,
+   "packed": 5833,
+   "depsize": 69,
+   "T": 950092,
+   "ok": true
+  },
+  "zxgfx__17_81471.scr": {
+   "raw": 6912,
+   "packed": 5002,
+   "depsize": 69,
+   "T": 977261,
+   "ok": true
+  },
+  "zxgfx__18_3588.scr": {
+   "raw": 6912,
+   "packed": 6035,
+   "depsize": 69,
+   "T": 1012103,
+   "ok": true
+  },
+  "zxgfx__19_3642.scr": {
+   "raw": 6912,
+   "packed": 5832,
+   "depsize": 69,
+   "T": 956835,
+   "ok": true
+  },
+  "zxgfx__20_47109.scr": {
+   "raw": 6912,
+   "packed": 5785,
+   "depsize": 69,
+   "T": 903757,
+   "ok": true
+  },
+  "zxgfx__21_91761.scr": {
+   "raw": 6912,
+   "packed": 6971,
+   "depsize": 69,
+   "T": 761786,
+   "ok": true
+  },
+  "zxgfx__22_194042.scr": {
+   "raw": 6912,
+   "packed": 6799,
+   "depsize": 69,
+   "T": 849991,
+   "ok": true
+  },
+  "zxgfx__23_193091.scr": {
+   "raw": 6912,
+   "packed": 6757,
+   "depsize": 69,
+   "T": 846721,
+   "ok": true
+  },
+  "zxgfx__24_2569.scr": {
+   "raw": 6912,
+   "packed": 6052,
+   "depsize": 69,
+   "T": 988419,
+   "ok": true
+  },
+  "zxgfx__25_91118.scr": {
+   "raw": 6912,
+   "packed": 4898,
+   "depsize": 69,
+   "T": 935473,
+   "ok": true
+  },
+  "zxgfx__26_359820.scr": {
+   "raw": 6912,
+   "packed": 3269,
+   "depsize": 69,
+   "T": 629402,
+   "ok": true
+  },
+  "zxgfx__27_61442.scr": {
+   "raw": 6912,
+   "packed": 4539,
+   "depsize": 69,
+   "T": 907894,
+   "ok": true
+  },
+  "zxgfx__28_89361.scr": {
+   "raw": 6912,
+   "packed": 4213,
+   "depsize": 69,
+   "T": 780222,
+   "ok": true
+  },
+  "zxgfx__29_13080.scr": {
+   "raw": 6912,
+   "packed": 5092,
+   "depsize": 69,
+   "T": 960951,
+   "ok": true
+  },
+  "zxmusic__00_019-bg-cryin_world.pt3": {
+   "raw": 3632,
+   "packed": 1570,
+   "depsize": 69,
+   "T": 309624,
+   "ok": true
+  },
+  "zxmusic__01_042-bg-compilated_dreams.pt3": {
+   "raw": 3692,
+   "packed": 1374,
+   "depsize": 69,
+   "T": 321335,
+   "ok": true
+  },
+  "zxmusic__02_051-bg-feels_like_flyin.pt3": {
+   "raw": 8207,
+   "packed": 3079,
+   "depsize": 69,
+   "T": 736872,
+   "ok": true
+  },
+  "zxmusic__03_BQK.pt3": {
+   "raw": 1571,
+   "packed": 835,
+   "depsize": 69,
+   "T": 161897,
+   "ok": true
+  },
+  "zxmusic__04_IIkrolik.pt3": {
+   "raw": 5440,
+   "packed": 1672,
+   "depsize": 69,
+   "T": 425510,
+   "ok": true
+  },
+  "zxmusic__05_Infini_.pt3": {
+   "raw": 10383,
+   "packed": 3724,
+   "depsize": 69,
+   "T": 963619,
+   "ok": true
+  },
+  "zxmusic__06_Kruk2_23.pt3": {
+   "raw": 4059,
+   "packed": 2185,
+   "depsize": 69,
+   "T": 433196,
+   "ok": true
+  },
+  "zxmusic__07_Kruk2_28.pt3": {
+   "raw": 7592,
+   "packed": 2262,
+   "depsize": 69,
+   "T": 583642,
+   "ok": true
+  },
+  "zxmusic__08_Chuta.pt3": {
+   "raw": 10000,
+   "packed": 4023,
+   "depsize": 69,
+   "T": 951564,
+   "ok": true
+  },
+  "zxmusic__09_NeOtpusk.pt3": {
+   "raw": 3480,
+   "packed": 1791,
+   "depsize": 69,
+   "T": 373664,
+   "ok": true
+  },
+  "zxmusic__10_TrafOfD.pt3": {
+   "raw": 11302,
+   "packed": 4470,
+   "depsize": 69,
+   "T": 1058557,
+   "ok": true
+  },
+  "zxmusic__11_UckA__a.pt3": {
+   "raw": 11049,
+   "packed": 3368,
+   "depsize": 69,
+   "T": 889713,
+   "ok": true
+  },
+  "zxmusic__12_m_entryO.pt3": {
+   "raw": 3678,
+   "packed": 2171,
+   "depsize": 69,
+   "T": 399659,
+   "ok": true
+  },
+  "zxmusic__13_SNA1_.pt3": {
+   "raw": 5373,
+   "packed": 1970,
+   "depsize": 69,
+   "T": 480955,
+   "ok": true
+  },
+  "zxmusic__14_smario.pt3": {
+   "raw": 2538,
+   "packed": 1113,
+   "depsize": 69,
+   "T": 243379,
+   "ok": true
+  },
+  "zxmusic__15___can_be.pt3": {
+   "raw": 5724,
+   "packed": 1940,
+   "depsize": 69,
+   "T": 478675,
+   "ok": true
+  },
+  "zxmusic__16__ndiffer.pt3": {
+   "raw": 6392,
+   "packed": 1560,
+   "depsize": 69,
+   "T": 427093,
+   "ok": true
+  },
+  "zxmusic__17_After2.pt3": {
+   "raw": 3732,
+   "packed": 1059,
+   "depsize": 69,
+   "T": 262615,
+   "ok": true
+  },
+  "zxmusic__18_Backhome.pt3": {
+   "raw": 2721,
+   "packed": 902,
+   "depsize": 69,
+   "T": 203687,
+   "ok": true
+  },
+  "zxmusic__19_Beg_nsum.pt3": {
+   "raw": 5398,
+   "packed": 1909,
+   "depsize": 69,
+   "T": 441649,
+   "ok": true
+  },
+  "zxmusic__20_Fret.pt3": {
+   "raw": 2098,
+   "packed": 852,
+   "depsize": 69,
+   "T": 172391,
+   "ok": true
+  },
+  "zxmusic__21_Golubka.pt3": {
+   "raw": 4144,
+   "packed": 1647,
+   "depsize": 69,
+   "T": 405190,
+   "ok": true
+  },
+  "zxmusic__22_Ma9w_nds.pt3": {
+   "raw": 2637,
+   "packed": 1145,
+   "depsize": 69,
+   "T": 236222,
+   "ok": true
+  },
+  "zxmusic__23_Minimal.pt3": {
+   "raw": 3981,
+   "packed": 1297,
+   "depsize": 69,
+   "T": 297917,
+   "ok": true
+  }
+ },
+ "ZX7 turbo": {
+  "calgary__bib": {
+   "raw": 24576,
+   "packed": 11521,
+   "depsize": 88,
+   "T": 2430246,
+   "ok": true
+  },
+  "calgary__book1": {
+   "raw": 24576,
+   "packed": 13185,
+   "depsize": 88,
+   "T": 2876954,
+   "ok": true
+  },
+  "calgary__book2": {
+   "raw": 24576,
+   "packed": 11684,
+   "depsize": 88,
+   "T": 2561790,
+   "ok": true
+  },
+  "calgary__geo": {
+   "raw": 24576,
+   "packed": 18303,
+   "depsize": 88,
+   "T": 2901458,
+   "ok": true
+  },
+  "calgary__news": {
+   "raw": 24576,
+   "packed": 13050,
+   "depsize": 88,
+   "T": 2614914,
+   "ok": true
+  },
+  "calgary__obj1": {
+   "raw": 21504,
+   "packed": 10635,
+   "depsize": 88,
+   "T": 1659281,
+   "ok": true
+  },
+  "calgary__obj2": {
+   "raw": 24576,
+   "packed": 10105,
+   "depsize": 88,
+   "T": 1803605,
+   "ok": true
+  },
+  "calgary__paper1": {
+   "raw": 24576,
+   "packed": 11135,
+   "depsize": 88,
+   "T": 2465786,
+   "ok": true
+  },
+  "calgary__paper2": {
+   "raw": 24576,
+   "packed": 12030,
+   "depsize": 88,
+   "T": 2669237,
+   "ok": true
+  },
+  "calgary__paper3": {
+   "raw": 24576,
+   "packed": 12282,
+   "depsize": 88,
+   "T": 2683947,
+   "ok": true
+  },
+  "calgary__paper4": {
+   "raw": 13286,
+   "packed": 6369,
+   "depsize": 88,
+   "T": 1371990,
+   "ok": true
+  },
+  "calgary__paper5": {
+   "raw": 11954,
+   "packed": 5587,
+   "depsize": 88,
+   "T": 1192599,
+   "ok": true
+  },
+  "calgary__paper6": {
+   "raw": 24576,
+   "packed": 11207,
+   "depsize": 88,
+   "T": 2465280,
+   "ok": true
+  },
+  "calgary__pic": {
+   "raw": 24576,
+   "packed": 21,
+   "depsize": 88,
+   "T": 521851,
+   "ok": true
+  },
+  "calgary__progc": {
+   "raw": 24576,
+   "packed": 10692,
+   "depsize": 88,
+   "T": 2281325,
+   "ok": true
+  },
+  "calgary__progl": {
+   "raw": 24576,
+   "packed": 7106,
+   "depsize": 88,
+   "T": 1786170,
+   "ok": true
+  },
+  "calgary__progp": {
+   "raw": 24576,
+   "packed": 8276,
+   "depsize": 88,
+   "T": 1937211,
+   "ok": true
+  },
+  "calgary__trans": {
+   "raw": 24576,
+   "packed": 9387,
+   "depsize": 88,
+   "T": 1993864,
+   "ok": true
+  },
+  "canterbury__alice29.txt": {
+   "raw": 24576,
+   "packed": 12062,
+   "depsize": 88,
+   "T": 2676942,
+   "ok": true
+  },
+  "canterbury__asyoulik.txt": {
+   "raw": 24576,
+   "packed": 12158,
+   "depsize": 88,
+   "T": 2681707,
+   "ok": true
+  },
+  "canterbury__cp.html": {
+   "raw": 24576,
+   "packed": 10115,
+   "depsize": 88,
+   "T": 2122949,
+   "ok": true
+  },
+  "canterbury__fields.c": {
+   "raw": 11150,
+   "packed": 3551,
+   "depsize": 88,
+   "T": 843401,
+   "ok": true
+  },
+  "canterbury__grammar.lsp": {
+   "raw": 3721,
+   "packed": 1318,
+   "depsize": 88,
+   "T": 287383,
+   "ok": true
+  },
+  "canterbury__kennedy.xls": {
+   "raw": 24576,
+   "packed": 7459,
+   "depsize": 88,
+   "T": 1678525,
+   "ok": true
+  },
+  "canterbury__lcet10.txt": {
+   "raw": 24576,
+   "packed": 11899,
+   "depsize": 88,
+   "T": 2593485,
+   "ok": true
+  },
+  "canterbury__plrabn12.txt": {
+   "raw": 24576,
+   "packed": 13175,
+   "depsize": 88,
+   "T": 2863519,
+   "ok": true
+  },
+  "canterbury__ptt5": {
+   "raw": 24576,
+   "packed": 21,
+   "depsize": 88,
+   "T": 521851,
+   "ok": true
+  },
+  "canterbury__sum": {
+   "raw": 24576,
+   "packed": 10806,
+   "depsize": 88,
+   "T": 2052218,
+   "ok": true
+  },
+  "canterbury__xargs.1": {
+   "raw": 4227,
+   "packed": 1904,
+   "depsize": 88,
+   "T": 394626,
+   "ok": true
+  },
+  "zxgfx__00_47111.scr": {
+   "raw": 6912,
+   "packed": 6971,
+   "depsize": 88,
+   "T": 550712,
+   "ok": true
+  },
+  "zxgfx__01_44968.scr": {
+   "raw": 6912,
+   "packed": 4942,
+   "depsize": 88,
+   "T": 671825,
+   "ok": true
+  },
+  "zxgfx__02_45313.scr": {
+   "raw": 6912,
+   "packed": 6166,
+   "depsize": 88,
+   "T": 658511,
+   "ok": true
+  },
+  "zxgfx__03_54076.scr": {
+   "raw": 6912,
+   "packed": 5492,
+   "depsize": 88,
+   "T": 694261,
+   "ok": true
+  },
+  "zxgfx__04_2573.scr": {
+   "raw": 6912,
+   "packed": 5638,
+   "depsize": 88,
+   "T": 712118,
+   "ok": true
+  },
+  "zxgfx__05_190723.scr": {
+   "raw": 6912,
+   "packed": 6538,
+   "depsize": 88,
+   "T": 605230,
+   "ok": true
+  },
+  "zxgfx__06_91595.scr": {
+   "raw": 6912,
+   "packed": 5742,
+   "depsize": 88,
+   "T": 601697,
+   "ok": true
+  },
+  "zxgfx__07_90802.scr": {
+   "raw": 6912,
+   "packed": 6410,
+   "depsize": 88,
+   "T": 651930,
+   "ok": true
+  },
+  "zxgfx__08_87976.scr": {
+   "raw": 6912,
+   "packed": 3884,
+   "depsize": 88,
+   "T": 598446,
+   "ok": true
+  },
+  "zxgfx__09_358613.scr": {
+   "raw": 6912,
+   "packed": 4234,
+   "depsize": 88,
+   "T": 666891,
+   "ok": true
+  },
+  "zxgfx__10_4986.scr": {
+   "raw": 6912,
+   "packed": 6400,
+   "depsize": 88,
+   "T": 632894,
+   "ok": true
+  },
+  "zxgfx__11_3308.scr": {
+   "raw": 6912,
+   "packed": 5554,
+   "depsize": 88,
+   "T": 670703,
+   "ok": true
+  },
+  "zxgfx__12_327899.scr": {
+   "raw": 6912,
+   "packed": 6422,
+   "depsize": 88,
+   "T": 665101,
+   "ok": true
+  },
+  "zxgfx__13_14322.scr": {
+   "raw": 6912,
+   "packed": 6055,
+   "depsize": 88,
+   "T": 661060,
+   "ok": true
+  },
+  "zxgfx__14_5125.scr": {
+   "raw": 6912,
+   "packed": 5272,
+   "depsize": 88,
+   "T": 674739,
+   "ok": true
+  },
+  "zxgfx__15_54233.scr": {
+   "raw": 6912,
+   "packed": 5502,
+   "depsize": 88,
+   "T": 716275,
+   "ok": true
+  },
+  "zxgfx__16_58303.scr": {
+   "raw": 6912,
+   "packed": 5833,
+   "depsize": 88,
+   "T": 690165,
+   "ok": true
+  },
+  "zxgfx__17_81471.scr": {
+   "raw": 6912,
+   "packed": 5002,
+   "depsize": 88,
+   "T": 716743,
+   "ok": true
+  },
+  "zxgfx__18_3588.scr": {
+   "raw": 6912,
+   "packed": 6035,
+   "depsize": 88,
+   "T": 730750,
+   "ok": true
+  },
+  "zxgfx__19_3642.scr": {
+   "raw": 6912,
+   "packed": 5832,
+   "depsize": 88,
+   "T": 695182,
+   "ok": true
+  },
+  "zxgfx__20_47109.scr": {
+   "raw": 6912,
+   "packed": 5785,
+   "depsize": 88,
+   "T": 658579,
+   "ok": true
+  },
+  "zxgfx__21_91761.scr": {
+   "raw": 6912,
+   "packed": 6971,
+   "depsize": 88,
+   "T": 548856,
+   "ok": true
+  },
+  "zxgfx__22_194042.scr": {
+   "raw": 6912,
+   "packed": 6799,
+   "depsize": 88,
+   "T": 610328,
+   "ok": true
+  },
+  "zxgfx__23_193091.scr": {
+   "raw": 6912,
+   "packed": 6757,
+   "depsize": 88,
+   "T": 607927,
+   "ok": true
+  },
+  "zxgfx__24_2569.scr": {
+   "raw": 6912,
+   "packed": 6052,
+   "depsize": 88,
+   "T": 714023,
+   "ok": true
+  },
+  "zxgfx__25_91118.scr": {
+   "raw": 6912,
+   "packed": 4898,
+   "depsize": 88,
+   "T": 685301,
+   "ok": true
+  },
+  "zxgfx__26_359820.scr": {
+   "raw": 6912,
+   "packed": 3269,
+   "depsize": 88,
+   "T": 477074,
+   "ok": true
+  },
+  "zxgfx__27_61442.scr": {
+   "raw": 6912,
+   "packed": 4539,
+   "depsize": 88,
+   "T": 674888,
+   "ok": true
+  },
+  "zxgfx__28_89361.scr": {
+   "raw": 6912,
+   "packed": 4213,
+   "depsize": 88,
+   "T": 581463,
+   "ok": true
+  },
+  "zxgfx__29_13080.scr": {
+   "raw": 6912,
+   "packed": 5092,
+   "depsize": 88,
+   "T": 704231,
+   "ok": true
+  },
+  "zxmusic__00_019-bg-cryin_world.pt3": {
+   "raw": 3632,
+   "packed": 1570,
+   "depsize": 88,
+   "T": 246570,
+   "ok": true
+  },
+  "zxmusic__01_042-bg-compilated_dreams.pt3": {
+   "raw": 3692,
+   "packed": 1374,
+   "depsize": 88,
+   "T": 251628,
+   "ok": true
+  },
+  "zxmusic__02_051-bg-feels_like_flyin.pt3": {
+   "raw": 8207,
+   "packed": 3079,
+   "depsize": 88,
+   "T": 579969,
+   "ok": true
+  },
+  "zxmusic__03_BQK.pt3": {
+   "raw": 1571,
+   "packed": 835,
+   "depsize": 88,
+   "T": 126612,
+   "ok": true
+  },
+  "zxmusic__04_IIkrolik.pt3": {
+   "raw": 5440,
+   "packed": 1672,
+   "depsize": 88,
+   "T": 336101,
+   "ok": true
+  },
+  "zxmusic__05_Infini_.pt3": {
+   "raw": 10383,
+   "packed": 3724,
+   "depsize": 88,
+   "T": 746314,
+   "ok": true
+  },
+  "zxmusic__06_Kruk2_23.pt3": {
+   "raw": 4059,
+   "packed": 2185,
+   "depsize": 88,
+   "T": 336048,
+   "ok": true
+  },
+  "zxmusic__07_Kruk2_28.pt3": {
+   "raw": 7592,
+   "packed": 2262,
+   "depsize": 88,
+   "T": 466988,
+   "ok": true
+  },
+  "zxmusic__08_Chuta.pt3": {
+   "raw": 10000,
+   "packed": 4023,
+   "depsize": 88,
+   "T": 735717,
+   "ok": true
+  },
+  "zxmusic__09_NeOtpusk.pt3": {
+   "raw": 3480,
+   "packed": 1791,
+   "depsize": 88,
+   "T": 286500,
+   "ok": true
+  },
+  "zxmusic__10_TrafOfD.pt3": {
+   "raw": 11302,
+   "packed": 4470,
+   "depsize": 88,
+   "T": 822245,
+   "ok": true
+  },
+  "zxmusic__11_UckA__a.pt3": {
+   "raw": 11049,
+   "packed": 3368,
+   "depsize": 88,
+   "T": 695495,
+   "ok": true
+  },
+  "zxmusic__12_m_entryO.pt3": {
+   "raw": 3678,
+   "packed": 2171,
+   "depsize": 88,
+   "T": 302737,
+   "ok": true
+  },
+  "zxmusic__13_SNA1_.pt3": {
+   "raw": 5373,
+   "packed": 1970,
+   "depsize": 88,
+   "T": 370725,
+   "ok": true
+  },
+  "zxmusic__14_smario.pt3": {
+   "raw": 2538,
+   "packed": 1113,
+   "depsize": 88,
+   "T": 189531,
+   "ok": true
+  },
+  "zxmusic__15___can_be.pt3": {
+   "raw": 5724,
+   "packed": 1940,
+   "depsize": 88,
+   "T": 374331,
+   "ok": true
+  },
+  "zxmusic__16__ndiffer.pt3": {
+   "raw": 6392,
+   "packed": 1560,
+   "depsize": 88,
+   "T": 344154,
+   "ok": true
+  },
+  "zxmusic__17_After2.pt3": {
+   "raw": 3732,
+   "packed": 1059,
+   "depsize": 88,
+   "T": 210869,
+   "ok": true
+  },
+  "zxmusic__18_Backhome.pt3": {
+   "raw": 2721,
+   "packed": 902,
+   "depsize": 88,
+   "T": 163236,
+   "ok": true
+  },
+  "zxmusic__19_Beg_nsum.pt3": {
+   "raw": 5398,
+   "packed": 1909,
+   "depsize": 88,
+   "T": 347886,
+   "ok": true
+  },
+  "zxmusic__20_Fret.pt3": {
+   "raw": 2098,
+   "packed": 852,
+   "depsize": 88,
+   "T": 136258,
+   "ok": true
+  },
+  "zxmusic__21_Golubka.pt3": {
+   "raw": 4144,
+   "packed": 1647,
+   "depsize": 88,
+   "T": 313007,
+   "ok": true
+  },
+  "zxmusic__22_Ma9w_nds.pt3": {
+   "raw": 2637,
+   "packed": 1145,
+   "depsize": 88,
+   "T": 184283,
+   "ok": true
+  },
+  "zxmusic__23_Minimal.pt3": {
+   "raw": 3981,
+   "packed": 1297,
+   "depsize": 88,
+   "T": 238284,
+   "ok": true
+  }
+ },
+ "ApLib small (spke)": {
+  "calgary__bib": {
+   "raw": 24576,
+   "packed": 9328,
+   "depsize": 139,
+   "T": 3277684,
+   "ok": true
+  },
+  "calgary__book1": {
+   "raw": 24576,
+   "packed": 11963,
+   "depsize": 139,
+   "T": 4204615,
+   "ok": true
+  },
+  "calgary__book2": {
+   "raw": 24576,
+   "packed": 10201,
+   "depsize": 139,
+   "T": 3630780,
+   "ok": true
+  },
+  "calgary__geo": {
+   "raw": 24576,
+   "packed": 16586,
+   "depsize": 139,
+   "T": 4200642,
+   "ok": true
+  },
+  "calgary__news": {
+   "raw": 24576,
+   "packed": 10946,
+   "depsize": 139,
+   "T": 3701763,
+   "ok": true
+  },
+  "calgary__obj1": {
+   "raw": 21504,
+   "packed": 9652,
+   "depsize": 139,
+   "T": 2603034,
+   "ok": true
+  },
+  "calgary__obj2": {
+   "raw": 24576,
+   "packed": 8722,
+   "depsize": 139,
+   "T": 2606152,
+   "ok": true
+  },
+  "calgary__paper1": {
+   "raw": 24576,
+   "packed": 9772,
+   "depsize": 139,
+   "T": 3462798,
+   "ok": true
+  },
+  "calgary__paper2": {
+   "raw": 24576,
+   "packed": 10626,
+   "depsize": 139,
+   "T": 3768472,
+   "ok": true
+  },
+  "calgary__paper3": {
+   "raw": 24576,
+   "packed": 10728,
+   "depsize": 139,
+   "T": 3785927,
+   "ok": true
+  },
+  "calgary__paper4": {
+   "raw": 13286,
+   "packed": 5793,
+   "depsize": 139,
+   "T": 1982647,
+   "ok": true
+  },
+  "calgary__paper5": {
+   "raw": 11954,
+   "packed": 5207,
+   "depsize": 139,
+   "T": 1751218,
+   "ok": true
+  },
+  "calgary__paper6": {
+   "raw": 24576,
+   "packed": 9291,
+   "depsize": 139,
+   "T": 3327619,
+   "ok": true
+  },
+  "calgary__pic": {
+   "raw": 24576,
+   "packed": 19,
+   "depsize": 139,
+   "T": 522199,
+   "ok": true
+  },
+  "calgary__progc": {
+   "raw": 24576,
+   "packed": 9277,
+   "depsize": 139,
+   "T": 3246176,
+   "ok": true
+  },
+  "calgary__progl": {
+   "raw": 24576,
+   "packed": 5999,
+   "depsize": 139,
+   "T": 2339281,
+   "ok": true
+  },
+  "calgary__progp": {
+   "raw": 24576,
+   "packed": 6079,
+   "depsize": 139,
+   "T": 2319620,
+   "ok": true
+  },
+  "calgary__trans": {
+   "raw": 24576,
+   "packed": 7410,
+   "depsize": 139,
+   "T": 2657208,
+   "ok": true
+  },
+  "canterbury__alice29.txt": {
+   "raw": 24576,
+   "packed": 10661,
+   "depsize": 139,
+   "T": 3772918,
+   "ok": true
+  },
+  "canterbury__asyoulik.txt": {
+   "raw": 24576,
+   "packed": 10859,
+   "depsize": 139,
+   "T": 3840900,
+   "ok": true
+  },
+  "canterbury__cp.html": {
+   "raw": 24576,
+   "packed": 8406,
+   "depsize": 139,
+   "T": 2945852,
+   "ok": true
+  },
+  "canterbury__fields.c": {
+   "raw": 11150,
+   "packed": 3208,
+   "depsize": 139,
+   "T": 1166513,
+   "ok": true
+  },
+  "canterbury__grammar.lsp": {
+   "raw": 3721,
+   "packed": 1314,
+   "depsize": 139,
+   "T": 431474,
+   "ok": true
+  },
+  "canterbury__kennedy.xls": {
+   "raw": 24576,
+   "packed": 5601,
+   "depsize": 139,
+   "T": 2729949,
+   "ok": true
+  },
+  "canterbury__lcet10.txt": {
+   "raw": 24576,
+   "packed": 10254,
+   "depsize": 139,
+   "T": 3625952,
+   "ok": true
+  },
+  "canterbury__plrabn12.txt": {
+   "raw": 24576,
+   "packed": 12076,
+   "depsize": 139,
+   "T": 4209875,
+   "ok": true
+  },
+  "canterbury__ptt5": {
+   "raw": 24576,
+   "packed": 19,
+   "depsize": 139,
+   "T": 522199,
+   "ok": true
+  },
+  "canterbury__sum": {
+   "raw": 24576,
+   "packed": 8767,
+   "depsize": 139,
+   "T": 2866122,
+   "ok": true
+  },
+  "canterbury__xargs.1": {
+   "raw": 4227,
+   "packed": 1838,
+   "depsize": 139,
+   "T": 598128,
+   "ok": true
+  },
+  "zxgfx__00_47111.scr": {
+   "raw": 6912,
+   "packed": 6942,
+   "depsize": 139,
+   "T": 1009589,
+   "ok": true
+  },
+  "zxgfx__01_44968.scr": {
+   "raw": 6912,
+   "packed": 4894,
+   "depsize": 139,
+   "T": 1089584,
+   "ok": true
+  },
+  "zxgfx__02_45313.scr": {
+   "raw": 6912,
+   "packed": 6121,
+   "depsize": 139,
+   "T": 1109770,
+   "ok": true
+  },
+  "zxgfx__03_54076.scr": {
+   "raw": 6912,
+   "packed": 5400,
+   "depsize": 139,
+   "T": 1154305,
+   "ok": true
+  },
+  "zxgfx__04_2573.scr": {
+   "raw": 6912,
+   "packed": 5592,
+   "depsize": 139,
+   "T": 1180938,
+   "ok": true
+  },
+  "zxgfx__05_190723.scr": {
+   "raw": 6912,
+   "packed": 6478,
+   "depsize": 139,
+   "T": 1074947,
+   "ok": true
+  },
+  "zxgfx__06_91595.scr": {
+   "raw": 6912,
+   "packed": 5659,
+   "depsize": 139,
+   "T": 1002609,
+   "ok": true
+  },
+  "zxgfx__07_90802.scr": {
+   "raw": 6912,
+   "packed": 6409,
+   "depsize": 139,
+   "T": 1140738,
+   "ok": true
+  },
+  "zxgfx__08_87976.scr": {
+   "raw": 6912,
+   "packed": 3808,
+   "depsize": 139,
+   "T": 920650,
+   "ok": true
+  },
+  "zxgfx__09_358613.scr": {
+   "raw": 6912,
+   "packed": 4156,
+   "depsize": 139,
+   "T": 1051951,
+   "ok": true
+  },
+  "zxgfx__10_4986.scr": {
+   "raw": 6912,
+   "packed": 6356,
+   "depsize": 139,
+   "T": 1100976,
+   "ok": true
+  },
+  "zxgfx__11_3308.scr": {
+   "raw": 6912,
+   "packed": 5531,
+   "depsize": 139,
+   "T": 1122668,
+   "ok": true
+  },
+  "zxgfx__12_327899.scr": {
+   "raw": 6912,
+   "packed": 6372,
+   "depsize": 139,
+   "T": 1159221,
+   "ok": true
+  },
+  "zxgfx__13_14322.scr": {
+   "raw": 6912,
+   "packed": 6012,
+   "depsize": 139,
+   "T": 1146051,
+   "ok": true
+  },
+  "zxgfx__14_5125.scr": {
+   "raw": 6912,
+   "packed": 5190,
+   "depsize": 139,
+   "T": 1098859,
+   "ok": true
+  },
+  "zxgfx__15_54233.scr": {
+   "raw": 6912,
+   "packed": 5430,
+   "depsize": 139,
+   "T": 1191684,
+   "ok": true
+  },
+  "zxgfx__16_58303.scr": {
+   "raw": 6912,
+   "packed": 5807,
+   "depsize": 139,
+   "T": 1159334,
+   "ok": true
+  },
+  "zxgfx__17_81471.scr": {
+   "raw": 6912,
+   "packed": 4947,
+   "depsize": 139,
+   "T": 1157477,
+   "ok": true
+  },
+  "zxgfx__18_3588.scr": {
+   "raw": 6912,
+   "packed": 6049,
+   "depsize": 139,
+   "T": 1229147,
+   "ok": true
+  },
+  "zxgfx__19_3642.scr": {
+   "raw": 6912,
+   "packed": 5740,
+   "depsize": 139,
+   "T": 1166551,
+   "ok": true
+  },
+  "zxgfx__20_47109.scr": {
+   "raw": 6912,
+   "packed": 5714,
+   "depsize": 139,
+   "T": 1121718,
+   "ok": true
+  },
+  "zxgfx__21_91761.scr": {
+   "raw": 6912,
+   "packed": 6941,
+   "depsize": 139,
+   "T": 1003204,
+   "ok": true
+  },
+  "zxgfx__22_194042.scr": {
+   "raw": 6912,
+   "packed": 6776,
+   "depsize": 139,
+   "T": 1097996,
+   "ok": true
+  },
+  "zxgfx__23_193091.scr": {
+   "raw": 6912,
+   "packed": 6738,
+   "depsize": 139,
+   "T": 1107616,
+   "ok": true
+  },
+  "zxgfx__24_2569.scr": {
+   "raw": 6912,
+   "packed": 6023,
+   "depsize": 139,
+   "T": 1213976,
+   "ok": true
+  },
+  "zxgfx__25_91118.scr": {
+   "raw": 6912,
+   "packed": 4839,
+   "depsize": 139,
+   "T": 1159164,
+   "ok": true
+  },
+  "zxgfx__26_359820.scr": {
+   "raw": 6912,
+   "packed": 3155,
+   "depsize": 139,
+   "T": 723680,
+   "ok": true
+  },
+  "zxgfx__27_61442.scr": {
+   "raw": 6912,
+   "packed": 4465,
+   "depsize": 139,
+   "T": 1072817,
+   "ok": true
+  },
+  "zxgfx__28_89361.scr": {
+   "raw": 6912,
+   "packed": 4094,
+   "depsize": 139,
+   "T": 896122,
+   "ok": true
+  },
+  "zxgfx__29_13080.scr": {
+   "raw": 6912,
+   "packed": 5089,
+   "depsize": 139,
+   "T": 1190371,
+   "ok": true
+  },
+  "zxmusic__00_019-bg-cryin_world.pt3": {
+   "raw": 3632,
+   "packed": 1453,
+   "depsize": 139,
+   "T": 436151,
+   "ok": true
+  },
+  "zxmusic__01_042-bg-compilated_dreams.pt3": {
+   "raw": 3692,
+   "packed": 1230,
+   "depsize": 139,
+   "T": 425763,
+   "ok": true
+  },
+  "zxmusic__02_051-bg-feels_like_flyin.pt3": {
+   "raw": 8207,
+   "packed": 2629,
+   "depsize": 139,
+   "T": 908081,
+   "ok": true
+  },
+  "zxmusic__03_BQK.pt3": {
+   "raw": 1571,
+   "packed": 764,
+   "depsize": 139,
+   "T": 233752,
+   "ok": true
+  },
+  "zxmusic__04_IIkrolik.pt3": {
+   "raw": 5440,
+   "packed": 1528,
+   "depsize": 139,
+   "T": 509298,
+   "ok": true
+  },
+  "zxmusic__05_Infini_.pt3": {
+   "raw": 10383,
+   "packed": 3133,
+   "depsize": 139,
+   "T": 1105461,
+   "ok": true
+  },
+  "zxmusic__06_Kruk2_23.pt3": {
+   "raw": 4059,
+   "packed": 2025,
+   "depsize": 139,
+   "T": 599862,
+   "ok": true
+  },
+  "zxmusic__07_Kruk2_28.pt3": {
+   "raw": 7592,
+   "packed": 2065,
+   "depsize": 139,
+   "T": 713815,
+   "ok": true
+  },
+  "zxmusic__08_Chuta.pt3": {
+   "raw": 10000,
+   "packed": 3443,
+   "depsize": 139,
+   "T": 1123215,
+   "ok": true
+  },
+  "zxmusic__09_NeOtpusk.pt3": {
+   "raw": 3480,
+   "packed": 1624,
+   "depsize": 139,
+   "T": 494430,
+   "ok": true
+  },
+  "zxmusic__10_TrafOfD.pt3": {
+   "raw": 11302,
+   "packed": 4079,
+   "depsize": 139,
+   "T": 1311178,
+   "ok": true
+  },
+  "zxmusic__11_UckA__a.pt3": {
+   "raw": 11049,
+   "packed": 2598,
+   "depsize": 139,
+   "T": 908131,
+   "ok": true
+  },
+  "zxmusic__12_m_entryO.pt3": {
+   "raw": 3678,
+   "packed": 2030,
+   "depsize": 139,
+   "T": 554293,
+   "ok": true
+  },
+  "zxmusic__13_SNA1_.pt3": {
+   "raw": 5373,
+   "packed": 1744,
+   "depsize": 139,
+   "T": 565648,
+   "ok": true
+  },
+  "zxmusic__14_smario.pt3": {
+   "raw": 2538,
+   "packed": 1008,
+   "depsize": 139,
+   "T": 317415,
+   "ok": true
+  },
+  "zxmusic__15___can_be.pt3": {
+   "raw": 5724,
+   "packed": 1781,
+   "depsize": 139,
+   "T": 600100,
+   "ok": true
+  },
+  "zxmusic__16__ndiffer.pt3": {
+   "raw": 6392,
+   "packed": 1419,
+   "depsize": 139,
+   "T": 517887,
+   "ok": true
+  },
+  "zxmusic__17_After2.pt3": {
+   "raw": 3732,
+   "packed": 995,
+   "depsize": 139,
+   "T": 327806,
+   "ok": true
+  },
+  "zxmusic__18_Backhome.pt3": {
+   "raw": 2721,
+   "packed": 847,
+   "depsize": 139,
+   "T": 266371,
+   "ok": true
+  },
+  "zxmusic__19_Beg_nsum.pt3": {
+   "raw": 5398,
+   "packed": 1721,
+   "depsize": 139,
+   "T": 573207,
+   "ok": true
+  },
+  "zxmusic__20_Fret.pt3": {
+   "raw": 2098,
+   "packed": 771,
+   "depsize": 139,
+   "T": 241548,
+   "ok": true
+  },
+  "zxmusic__21_Golubka.pt3": {
+   "raw": 4144,
+   "packed": 1505,
+   "depsize": 139,
+   "T": 497807,
+   "ok": true
+  },
+  "zxmusic__22_Ma9w_nds.pt3": {
+   "raw": 2637,
+   "packed": 1053,
+   "depsize": 139,
+   "T": 321011,
+   "ok": true
+  },
+  "zxmusic__23_Minimal.pt3": {
+   "raw": 3981,
+   "packed": 1210,
+   "depsize": 139,
+   "T": 378731,
+   "ok": true
+  }
+ },
+ "ApLib fast (spke)": {
+  "calgary__bib": {
+   "raw": 24576,
+   "packed": 9328,
+   "depsize": 235,
+   "T": 2136804,
+   "ok": true
+  },
+  "calgary__book1": {
+   "raw": 24576,
+   "packed": 11963,
+   "depsize": 235,
+   "T": 2707756,
+   "ok": true
+  },
+  "calgary__book2": {
+   "raw": 24576,
+   "packed": 10201,
+   "depsize": 235,
+   "T": 2364048,
+   "ok": true
+  },
+  "calgary__geo": {
+   "raw": 24576,
+   "packed": 16586,
+   "depsize": 235,
+   "T": 2611362,
+   "ok": true
+  },
+  "calgary__news": {
+   "raw": 24576,
+   "packed": 10946,
+   "depsize": 235,
+   "T": 2403088,
+   "ok": true
+  },
+  "calgary__obj1": {
+   "raw": 21504,
+   "packed": 9652,
+   "depsize": 235,
+   "T": 1680229,
+   "ok": true
+  },
+  "calgary__obj2": {
+   "raw": 24576,
+   "packed": 8722,
+   "depsize": 235,
+   "T": 1715941,
+   "ok": true
+  },
+  "calgary__paper1": {
+   "raw": 24576,
+   "packed": 9772,
+   "depsize": 235,
+   "T": 2263558,
+   "ok": true
+  },
+  "calgary__paper2": {
+   "raw": 24576,
+   "packed": 10626,
+   "depsize": 235,
+   "T": 2449713,
+   "ok": true
+  },
+  "calgary__paper3": {
+   "raw": 24576,
+   "packed": 10728,
+   "depsize": 235,
+   "T": 2457637,
+   "ok": true
+  },
+  "calgary__paper4": {
+   "raw": 13286,
+   "packed": 5793,
+   "depsize": 235,
+   "T": 1292995,
+   "ok": true
+  },
+  "calgary__paper5": {
+   "raw": 11954,
+   "packed": 5207,
+   "depsize": 235,
+   "T": 1143365,
+   "ok": true
+  },
+  "calgary__paper6": {
+   "raw": 24576,
+   "packed": 9291,
+   "depsize": 235,
+   "T": 2182154,
+   "ok": true
+  },
+  "calgary__pic": {
+   "raw": 24576,
+   "packed": 19,
+   "depsize": 235,
+   "T": 519441,
+   "ok": true
+  },
+  "calgary__progc": {
+   "raw": 24576,
+   "packed": 9277,
+   "depsize": 235,
+   "T": 2132280,
+   "ok": true
+  },
+  "calgary__progl": {
+   "raw": 24576,
+   "packed": 5999,
+   "depsize": 235,
+   "T": 1599598,
+   "ok": true
+  },
+  "calgary__progp": {
+   "raw": 24576,
+   "packed": 6079,
+   "depsize": 235,
+   "T": 1584440,
+   "ok": true
+  },
+  "calgary__trans": {
+   "raw": 24576,
+   "packed": 7410,
+   "depsize": 235,
+   "T": 1777846,
+   "ok": true
+  },
+  "canterbury__alice29.txt": {
+   "raw": 24576,
+   "packed": 10661,
+   "depsize": 235,
+   "T": 2449165,
+   "ok": true
+  },
+  "canterbury__asyoulik.txt": {
+   "raw": 24576,
+   "packed": 10859,
+   "depsize": 235,
+   "T": 2493241,
+   "ok": true
+  },
+  "canterbury__cp.html": {
+   "raw": 24576,
+   "packed": 8406,
+   "depsize": 235,
+   "T": 1946233,
+   "ok": true
+  },
+  "canterbury__fields.c": {
+   "raw": 11150,
+   "packed": 3208,
+   "depsize": 235,
+   "T": 788160,
+   "ok": true
+  },
+  "canterbury__grammar.lsp": {
+   "raw": 3721,
+   "packed": 1314,
+   "depsize": 235,
+   "T": 287779,
+   "ok": true
+  },
+  "canterbury__kennedy.xls": {
+   "raw": 24576,
+   "packed": 5601,
+   "depsize": 235,
+   "T": 1790750,
+   "ok": true
+  },
+  "canterbury__lcet10.txt": {
+   "raw": 24576,
+   "packed": 10254,
+   "depsize": 235,
+   "T": 2358893,
+   "ok": true
+  },
+  "canterbury__plrabn12.txt": {
+   "raw": 24576,
+   "packed": 12076,
+   "depsize": 235,
+   "T": 2713735,
+   "ok": true
+  },
+  "canterbury__ptt5": {
+   "raw": 24576,
+   "packed": 19,
+   "depsize": 235,
+   "T": 519441,
+   "ok": true
+  },
+  "canterbury__sum": {
+   "raw": 24576,
+   "packed": 8767,
+   "depsize": 235,
+   "T": 1868102,
+   "ok": true
+  },
+  "canterbury__xargs.1": {
+   "raw": 4227,
+   "packed": 1838,
+   "depsize": 235,
+   "T": 391598,
+   "ok": true
+  },
+  "zxgfx__00_47111.scr": {
+   "raw": 6912,
+   "packed": 6942,
+   "depsize": 235,
+   "T": 596483,
+   "ok": true
+  },
+  "zxgfx__01_44968.scr": {
+   "raw": 6912,
+   "packed": 4894,
+   "depsize": 235,
+   "T": 678347,
+   "ok": true
+  },
+  "zxgfx__02_45313.scr": {
+   "raw": 6912,
+   "packed": 6121,
+   "depsize": 235,
+   "T": 672320,
+   "ok": true
+  },
+  "zxgfx__03_54076.scr": {
+   "raw": 6912,
+   "packed": 5400,
+   "depsize": 235,
+   "T": 711079,
+   "ok": true
+  },
+  "zxgfx__04_2573.scr": {
+   "raw": 6912,
+   "packed": 5592,
+   "depsize": 235,
+   "T": 727886,
+   "ok": true
+  },
+  "zxgfx__05_190723.scr": {
+   "raw": 6912,
+   "packed": 6478,
+   "depsize": 235,
+   "T": 644399,
+   "ok": true
+  },
+  "zxgfx__06_91595.scr": {
+   "raw": 6912,
+   "packed": 5659,
+   "depsize": 235,
+   "T": 607998,
+   "ok": true
+  },
+  "zxgfx__07_90802.scr": {
+   "raw": 6912,
+   "packed": 6409,
+   "depsize": 235,
+   "T": 689210,
+   "ok": true
+  },
+  "zxgfx__08_87976.scr": {
+   "raw": 6912,
+   "packed": 3808,
+   "depsize": 235,
+   "T": 584369,
+   "ok": true
+  },
+  "zxgfx__09_358613.scr": {
+   "raw": 6912,
+   "packed": 4156,
+   "depsize": 235,
+   "T": 666937,
+   "ok": true
+  },
+  "zxgfx__10_4986.scr": {
+   "raw": 6912,
+   "packed": 6356,
+   "depsize": 235,
+   "T": 662129,
+   "ok": true
+  },
+  "zxgfx__11_3308.scr": {
+   "raw": 6912,
+   "packed": 5531,
+   "depsize": 235,
+   "T": 692194,
+   "ok": true
+  },
+  "zxgfx__12_327899.scr": {
+   "raw": 6912,
+   "packed": 6372,
+   "depsize": 235,
+   "T": 700740,
+   "ok": true
+  },
+  "zxgfx__13_14322.scr": {
+   "raw": 6912,
+   "packed": 6012,
+   "depsize": 235,
+   "T": 698617,
+   "ok": true
+  },
+  "zxgfx__14_5125.scr": {
+   "raw": 6912,
+   "packed": 5190,
+   "depsize": 235,
+   "T": 678524,
+   "ok": true
+  },
+  "zxgfx__15_54233.scr": {
+   "raw": 6912,
+   "packed": 5430,
+   "depsize": 235,
+   "T": 738532,
+   "ok": true
+  },
+  "zxgfx__16_58303.scr": {
+   "raw": 6912,
+   "packed": 5807,
+   "depsize": 235,
+   "T": 710367,
+   "ok": true
+  },
+  "zxgfx__17_81471.scr": {
+   "raw": 6912,
+   "packed": 4947,
+   "depsize": 235,
+   "T": 723149,
+   "ok": true
+  },
+  "zxgfx__18_3588.scr": {
+   "raw": 6912,
+   "packed": 6049,
+   "depsize": 235,
+   "T": 753944,
+   "ok": true
+  },
+  "zxgfx__19_3642.scr": {
+   "raw": 6912,
+   "packed": 5740,
+   "depsize": 235,
+   "T": 713627,
+   "ok": true
+  },
+  "zxgfx__20_47109.scr": {
+   "raw": 6912,
+   "packed": 5714,
+   "depsize": 235,
+   "T": 686564,
+   "ok": true
+  },
+  "zxgfx__21_91761.scr": {
+   "raw": 6912,
+   "packed": 6941,
+   "depsize": 235,
+   "T": 592216,
+   "ok": true
+  },
+  "zxgfx__22_194042.scr": {
+   "raw": 6912,
+   "packed": 6776,
+   "depsize": 235,
+   "T": 654296,
+   "ok": true
+  },
+  "zxgfx__23_193091.scr": {
+   "raw": 6912,
+   "packed": 6738,
+   "depsize": 235,
+   "T": 660257,
+   "ok": true
+  },
+  "zxgfx__24_2569.scr": {
+   "raw": 6912,
+   "packed": 6023,
+   "depsize": 235,
+   "T": 742572,
+   "ok": true
+  },
+  "zxgfx__25_91118.scr": {
+   "raw": 6912,
+   "packed": 4839,
+   "depsize": 235,
+   "T": 725263,
+   "ok": true
+  },
+  "zxgfx__26_359820.scr": {
+   "raw": 6912,
+   "packed": 3155,
+   "depsize": 235,
+   "T": 461557,
+   "ok": true
+  },
+  "zxgfx__27_61442.scr": {
+   "raw": 6912,
+   "packed": 4465,
+   "depsize": 235,
+   "T": 675779,
+   "ok": true
+  },
+  "zxgfx__28_89361.scr": {
+   "raw": 6912,
+   "packed": 4094,
+   "depsize": 235,
+   "T": 562805,
+   "ok": true
+  },
+  "zxgfx__29_13080.scr": {
+   "raw": 6912,
+   "packed": 5089,
+   "depsize": 235,
+   "T": 745401,
+   "ok": true
+  },
+  "zxmusic__00_019-bg-cryin_world.pt3": {
+   "raw": 3632,
+   "packed": 1453,
+   "depsize": 235,
+   "T": 283277,
+   "ok": true
+  },
+  "zxmusic__01_042-bg-compilated_dreams.pt3": {
+   "raw": 3692,
+   "packed": 1230,
+   "depsize": 235,
+   "T": 279333,
+   "ok": true
+  },
+  "zxmusic__02_051-bg-feels_like_flyin.pt3": {
+   "raw": 8207,
+   "packed": 2629,
+   "depsize": 235,
+   "T": 597901,
+   "ok": true
+  },
+  "zxmusic__03_BQK.pt3": {
+   "raw": 1571,
+   "packed": 764,
+   "depsize": 235,
+   "T": 149326,
+   "ok": true
+  },
+  "zxmusic__04_IIkrolik.pt3": {
+   "raw": 5440,
+   "packed": 1528,
+   "depsize": 235,
+   "T": 342070,
+   "ok": true
+  },
+  "zxmusic__05_Infini_.pt3": {
+   "raw": 10383,
+   "packed": 3133,
+   "depsize": 235,
+   "T": 731915,
+   "ok": true
+  },
+  "zxmusic__06_Kruk2_23.pt3": {
+   "raw": 4059,
+   "packed": 2025,
+   "depsize": 235,
+   "T": 383785,
+   "ok": true
+  },
+  "zxmusic__07_Kruk2_28.pt3": {
+   "raw": 7592,
+   "packed": 2065,
+   "depsize": 235,
+   "T": 480980,
+   "ok": true
+  },
+  "zxmusic__08_Chuta.pt3": {
+   "raw": 10000,
+   "packed": 3443,
+   "depsize": 235,
+   "T": 740121,
+   "ok": true
+  },
+  "zxmusic__09_NeOtpusk.pt3": {
+   "raw": 3480,
+   "packed": 1624,
+   "depsize": 235,
+   "T": 317129,
+   "ok": true
+  },
+  "zxmusic__10_TrafOfD.pt3": {
+   "raw": 11302,
+   "packed": 4079,
+   "depsize": 235,
+   "T": 862066,
+   "ok": true
+  },
+  "zxmusic__11_UckA__a.pt3": {
+   "raw": 11049,
+   "packed": 2598,
+   "depsize": 235,
+   "T": 623174,
+   "ok": true
+  },
+  "zxmusic__12_m_entryO.pt3": {
+   "raw": 3678,
+   "packed": 2030,
+   "depsize": 235,
+   "T": 351820,
+   "ok": true
+  },
+  "zxmusic__13_SNA1_.pt3": {
+   "raw": 5373,
+   "packed": 1744,
+   "depsize": 235,
+   "T": 375144,
+   "ok": true
+  },
+  "zxmusic__14_smario.pt3": {
+   "raw": 2538,
+   "packed": 1008,
+   "depsize": 235,
+   "T": 205498,
+   "ok": true
+  },
+  "zxmusic__15___can_be.pt3": {
+   "raw": 5724,
+   "packed": 1781,
+   "depsize": 235,
+   "T": 398330,
+   "ok": true
+  },
+  "zxmusic__16__ndiffer.pt3": {
+   "raw": 6392,
+   "packed": 1419,
+   "depsize": 235,
+   "T": 356344,
+   "ok": true
+  },
+  "zxmusic__17_After2.pt3": {
+   "raw": 3732,
+   "packed": 995,
+   "depsize": 235,
+   "T": 223034,
+   "ok": true
+  },
+  "zxmusic__18_Backhome.pt3": {
+   "raw": 2721,
+   "packed": 847,
+   "depsize": 235,
+   "T": 178366,
+   "ok": true
+  },
+  "zxmusic__19_Beg_nsum.pt3": {
+   "raw": 5398,
+   "packed": 1721,
+   "depsize": 235,
+   "T": 379410,
+   "ok": true
+  },
+  "zxmusic__20_Fret.pt3": {
+   "raw": 2098,
+   "packed": 771,
+   "depsize": 235,
+   "T": 157672,
+   "ok": true
+  },
+  "zxmusic__21_Golubka.pt3": {
+   "raw": 4144,
+   "packed": 1505,
+   "depsize": 235,
+   "T": 326411,
+   "ok": true
+  },
+  "zxmusic__22_Ma9w_nds.pt3": {
+   "raw": 2637,
+   "packed": 1053,
+   "depsize": 235,
+   "T": 208259,
+   "ok": true
+  },
+  "zxmusic__23_Minimal.pt3": {
+   "raw": 3981,
+   "packed": 1210,
+   "depsize": 235,
+   "T": 254072,
+   "ok": true
+  }
+ },
+ "ApLib 156b (Metalbrain)": {
+  "calgary__bib": {
+   "raw": 24576,
+   "packed": 9328,
+   "depsize": 156,
+   "T": 4212223,
+   "ok": true
+  },
+  "calgary__book1": {
+   "raw": 24576,
+   "packed": 11963,
+   "depsize": 156,
+   "T": 5430387,
+   "ok": true
+  },
+  "calgary__book2": {
+   "raw": 24576,
+   "packed": 10201,
+   "depsize": 156,
+   "T": 4666739,
+   "ok": true
+  },
+  "calgary__geo": {
+   "raw": 24576,
+   "packed": 16586,
+   "depsize": 156,
+   "T": 5418462,
+   "ok": true
+  },
+  "calgary__news": {
+   "raw": 24576,
+   "packed": 10946,
+   "depsize": 156,
+   "T": 4754569,
+   "ok": true
+  },
+  "calgary__obj1": {
+   "raw": 21504,
+   "packed": 9652,
+   "depsize": 156,
+   "T": 3314463,
+   "ok": true
+  },
+  "calgary__obj2": {
+   "raw": 24576,
+   "packed": 8722,
+   "depsize": 156,
+   "T": 3303366,
+   "ok": true
+  },
+  "calgary__paper1": {
+   "raw": 24576,
+   "packed": 9772,
+   "depsize": 156,
+   "T": 4441789,
+   "ok": true
+  },
+  "calgary__paper2": {
+   "raw": 24576,
+   "packed": 10626,
+   "depsize": 156,
+   "T": 4845379,
+   "ok": true
+  },
+  "calgary__paper3": {
+   "raw": 24576,
+   "packed": 10728,
+   "depsize": 156,
+   "T": 4868868,
+   "ok": true
+  },
+  "calgary__paper4": {
+   "raw": 13286,
+   "packed": 5793,
+   "depsize": 156,
+   "T": 2536323,
+   "ok": true
+  },
+  "calgary__paper5": {
+   "raw": 11954,
+   "packed": 5207,
+   "depsize": 156,
+   "T": 2237816,
+   "ok": true
+  },
+  "calgary__paper6": {
+   "raw": 24576,
+   "packed": 9291,
+   "depsize": 156,
+   "T": 4257962,
+   "ok": true
+  },
+  "calgary__pic": {
+   "raw": 24576,
+   "packed": 19,
+   "depsize": 156,
+   "T": 524385,
+   "ok": true
+  },
+  "calgary__progc": {
+   "raw": 24576,
+   "packed": 9277,
+   "depsize": 156,
+   "T": 4149074,
+   "ok": true
+  },
+  "calgary__progl": {
+   "raw": 24576,
+   "packed": 5999,
+   "depsize": 156,
+   "T": 2937181,
+   "ok": true
+  },
+  "calgary__progp": {
+   "raw": 24576,
+   "packed": 6079,
+   "depsize": 156,
+   "T": 2909710,
+   "ok": true
+  },
+  "calgary__trans": {
+   "raw": 24576,
+   "packed": 7410,
+   "depsize": 156,
+   "T": 3358844,
+   "ok": true
+  },
+  "canterbury__alice29.txt": {
+   "raw": 24576,
+   "packed": 10661,
+   "depsize": 156,
+   "T": 4858150,
+   "ok": true
+  },
+  "canterbury__asyoulik.txt": {
+   "raw": 24576,
+   "packed": 10859,
+   "depsize": 156,
+   "T": 4938532,
+   "ok": true
+  },
+  "canterbury__cp.html": {
+   "raw": 24576,
+   "packed": 8406,
+   "depsize": 156,
+   "T": 3760184,
+   "ok": true
+  },
+  "canterbury__fields.c": {
+   "raw": 11150,
+   "packed": 3208,
+   "depsize": 156,
+   "T": 1468374,
+   "ok": true
+  },
+  "canterbury__grammar.lsp": {
+   "raw": 3721,
+   "packed": 1314,
+   "depsize": 156,
+   "T": 543078,
+   "ok": true
+  },
+  "canterbury__kennedy.xls": {
+   "raw": 24576,
+   "packed": 5601,
+   "depsize": 156,
+   "T": 3442516,
+   "ok": true
+  },
+  "canterbury__lcet10.txt": {
+   "raw": 24576,
+   "packed": 10254,
+   "depsize": 156,
+   "T": 4660874,
+   "ok": true
+  },
+  "canterbury__plrabn12.txt": {
+   "raw": 24576,
+   "packed": 12076,
+   "depsize": 156,
+   "T": 5434733,
+   "ok": true
+  },
+  "canterbury__ptt5": {
+   "raw": 24576,
+   "packed": 19,
+   "depsize": 156,
+   "T": 524385,
+   "ok": true
+  },
+  "canterbury__sum": {
+   "raw": 24576,
+   "packed": 8767,
+   "depsize": 156,
+   "T": 3622829,
+   "ok": true
+  },
+  "canterbury__xargs.1": {
+   "raw": 4227,
+   "packed": 1838,
+   "depsize": 156,
+   "T": 759897,
+   "ok": true
+  },
+  "zxgfx__00_47111.scr": {
+   "raw": 6912,
+   "packed": 6942,
+   "depsize": 156,
+   "T": 1345231,
+   "ok": true
+  },
+  "zxgfx__01_44968.scr": {
+   "raw": 6912,
+   "packed": 4894,
+   "depsize": 156,
+   "T": 1413796,
+   "ok": true
+  },
+  "zxgfx__02_45313.scr": {
+   "raw": 6912,
+   "packed": 6121,
+   "depsize": 156,
+   "T": 1454507,
+   "ok": true
+  },
+  "zxgfx__03_54076.scr": {
+   "raw": 6912,
+   "packed": 5400,
+   "depsize": 156,
+   "T": 1502490,
+   "ok": true
+  },
+  "zxgfx__04_2573.scr": {
+   "raw": 6912,
+   "packed": 5592,
+   "depsize": 156,
+   "T": 1538896,
+   "ok": true
+  },
+  "zxgfx__05_190723.scr": {
+   "raw": 6912,
+   "packed": 6478,
+   "depsize": 156,
+   "T": 1419761,
+   "ok": true
+  },
+  "zxgfx__06_91595.scr": {
+   "raw": 6912,
+   "packed": 5659,
+   "depsize": 156,
+   "T": 1319183,
+   "ok": true
+  },
+  "zxgfx__07_90802.scr": {
+   "raw": 6912,
+   "packed": 6409,
+   "depsize": 156,
+   "T": 1501741,
+   "ok": true
+  },
+  "zxgfx__08_87976.scr": {
+   "raw": 6912,
+   "packed": 3808,
+   "depsize": 156,
+   "T": 1182744,
+   "ok": true
+  },
+  "zxgfx__09_358613.scr": {
+   "raw": 6912,
+   "packed": 4156,
+   "depsize": 156,
+   "T": 1352266,
+   "ok": true
+  },
+  "zxgfx__10_4986.scr": {
+   "raw": 6912,
+   "packed": 6356,
+   "depsize": 156,
+   "T": 1450839,
+   "ok": true
+  },
+  "zxgfx__11_3308.scr": {
+   "raw": 6912,
+   "packed": 5531,
+   "depsize": 156,
+   "T": 1461326,
+   "ok": true
+  },
+  "zxgfx__12_327899.scr": {
+   "raw": 6912,
+   "packed": 6372,
+   "depsize": 156,
+   "T": 1522374,
+   "ok": true
+  },
+  "zxgfx__13_14322.scr": {
+   "raw": 6912,
+   "packed": 6012,
+   "depsize": 156,
+   "T": 1500573,
+   "ok": true
+  },
+  "zxgfx__14_5125.scr": {
+   "raw": 6912,
+   "packed": 5190,
+   "depsize": 156,
+   "T": 1430097,
+   "ok": true
+  },
+  "zxgfx__15_54233.scr": {
+   "raw": 6912,
+   "packed": 5430,
+   "depsize": 156,
+   "T": 1547522,
+   "ok": true
+  },
+  "zxgfx__16_58303.scr": {
+   "raw": 6912,
+   "packed": 5807,
+   "depsize": 156,
+   "T": 1513373,
+   "ok": true
+  },
+  "zxgfx__17_81471.scr": {
+   "raw": 6912,
+   "packed": 4947,
+   "depsize": 156,
+   "T": 1496650,
+   "ok": true
+  },
+  "zxgfx__18_3588.scr": {
+   "raw": 6912,
+   "packed": 6049,
+   "depsize": 156,
+   "T": 1600621,
+   "ok": true
+  },
+  "zxgfx__19_3642.scr": {
+   "raw": 6912,
+   "packed": 5740,
+   "depsize": 156,
+   "T": 1521101,
+   "ok": true
+  },
+  "zxgfx__20_47109.scr": {
+   "raw": 6912,
+   "packed": 5714,
+   "depsize": 156,
+   "T": 1465843,
+   "ok": true
+  },
+  "zxgfx__21_91761.scr": {
+   "raw": 6912,
+   "packed": 6941,
+   "depsize": 156,
+   "T": 1337235,
+   "ok": true
+  },
+  "zxgfx__22_194042.scr": {
+   "raw": 6912,
+   "packed": 6776,
+   "depsize": 156,
+   "T": 1453816,
+   "ok": true
+  },
+  "zxgfx__23_193091.scr": {
+   "raw": 6912,
+   "packed": 6738,
+   "depsize": 156,
+   "T": 1468123,
+   "ok": true
+  },
+  "zxgfx__24_2569.scr": {
+   "raw": 6912,
+   "packed": 6023,
+   "depsize": 156,
+   "T": 1583894,
+   "ok": true
+  },
+  "zxgfx__25_91118.scr": {
+   "raw": 6912,
+   "packed": 4839,
+   "depsize": 156,
+   "T": 1500749,
+   "ok": true
+  },
+  "zxgfx__26_359820.scr": {
+   "raw": 6912,
+   "packed": 3155,
+   "depsize": 156,
+   "T": 931235,
+   "ok": true
+  },
+  "zxgfx__27_61442.scr": {
+   "raw": 6912,
+   "packed": 4465,
+   "depsize": 156,
+   "T": 1379849,
+   "ok": true
+  },
+  "zxgfx__28_89361.scr": {
+   "raw": 6912,
+   "packed": 4094,
+   "depsize": 156,
+   "T": 1158754,
+   "ok": true
+  },
+  "zxgfx__29_13080.scr": {
+   "raw": 6912,
+   "packed": 5089,
+   "depsize": 156,
+   "T": 1539290,
+   "ok": true
+  },
+  "zxmusic__00_019-bg-cryin_world.pt3": {
+   "raw": 3632,
+   "packed": 1453,
+   "depsize": 156,
+   "T": 550548,
+   "ok": true
+  },
+  "zxmusic__01_042-bg-compilated_dreams.pt3": {
+   "raw": 3692,
+   "packed": 1230,
+   "depsize": 156,
+   "T": 536445,
+   "ok": true
+  },
+  "zxmusic__02_051-bg-feels_like_flyin.pt3": {
+   "raw": 8207,
+   "packed": 2629,
+   "depsize": 156,
+   "T": 1142751,
+   "ok": true
+  },
+  "zxmusic__03_BQK.pt3": {
+   "raw": 1571,
+   "packed": 764,
+   "depsize": 156,
+   "T": 295646,
+   "ok": true
+  },
+  "zxmusic__04_IIkrolik.pt3": {
+   "raw": 5440,
+   "packed": 1528,
+   "depsize": 156,
+   "T": 636224,
+   "ok": true
+  },
+  "zxmusic__05_Infini_.pt3": {
+   "raw": 10383,
+   "packed": 3133,
+   "depsize": 156,
+   "T": 1392587,
+   "ok": true
+  },
+  "zxmusic__06_Kruk2_23.pt3": {
+   "raw": 4059,
+   "packed": 2025,
+   "depsize": 156,
+   "T": 760245,
+   "ok": true
+  },
+  "zxmusic__07_Kruk2_28.pt3": {
+   "raw": 7592,
+   "packed": 2065,
+   "depsize": 156,
+   "T": 891366,
+   "ok": true
+  },
+  "zxmusic__08_Chuta.pt3": {
+   "raw": 10000,
+   "packed": 3443,
+   "depsize": 156,
+   "T": 1419099,
+   "ok": true
+  },
+  "zxmusic__09_NeOtpusk.pt3": {
+   "raw": 3480,
+   "packed": 1624,
+   "depsize": 156,
+   "T": 628822,
+   "ok": true
+  },
+  "zxmusic__10_TrafOfD.pt3": {
+   "raw": 11302,
+   "packed": 4079,
+   "depsize": 156,
+   "T": 1654884,
+   "ok": true
+  },
+  "zxmusic__11_UckA__a.pt3": {
+   "raw": 11049,
+   "packed": 2598,
+   "depsize": 156,
+   "T": 1129768,
+   "ok": true
+  },
+  "zxmusic__12_m_entryO.pt3": {
+   "raw": 3678,
+   "packed": 2030,
+   "depsize": 156,
+   "T": 708602,
+   "ok": true
+  },
+  "zxmusic__13_SNA1_.pt3": {
+   "raw": 5373,
+   "packed": 1744,
+   "depsize": 156,
+   "T": 712672,
+   "ok": true
+  },
+  "zxmusic__14_smario.pt3": {
+   "raw": 2538,
+   "packed": 1008,
+   "depsize": 156,
+   "T": 401742,
+   "ok": true
+  },
+  "zxmusic__15___can_be.pt3": {
+   "raw": 5724,
+   "packed": 1781,
+   "depsize": 156,
+   "T": 755498,
+   "ok": true
+  },
+  "zxmusic__16__ndiffer.pt3": {
+   "raw": 6392,
+   "packed": 1419,
+   "depsize": 156,
+   "T": 642028,
+   "ok": true
+  },
+  "zxmusic__17_After2.pt3": {
+   "raw": 3732,
+   "packed": 995,
+   "depsize": 156,
+   "T": 406738,
+   "ok": true
+  },
+  "zxmusic__18_Backhome.pt3": {
+   "raw": 2721,
+   "packed": 847,
+   "depsize": 156,
+   "T": 332817,
+   "ok": true
+  },
+  "zxmusic__19_Beg_nsum.pt3": {
+   "raw": 5398,
+   "packed": 1721,
+   "depsize": 156,
+   "T": 720974,
+   "ok": true
+  },
+  "zxmusic__20_Fret.pt3": {
+   "raw": 2098,
+   "packed": 771,
+   "depsize": 156,
+   "T": 304603,
+   "ok": true
+  },
+  "zxmusic__21_Golubka.pt3": {
+   "raw": 4144,
+   "packed": 1505,
+   "depsize": 156,
+   "T": 629430,
+   "ok": true
+  },
+  "zxmusic__22_Ma9w_nds.pt3": {
+   "raw": 2637,
+   "packed": 1053,
+   "depsize": 156,
+   "T": 407028,
+   "ok": true
+  },
+  "zxmusic__23_Minimal.pt3": {
+   "raw": 3981,
+   "packed": 1210,
+   "depsize": 156,
+   "T": 472105,
+   "ok": true
+  }
+ },
+ "LZ4 (spke)": {
+  "calgary__bib": {
+   "raw": 24576,
+   "packed": 11227,
+   "depsize": 103,
+   "T": 983986,
+   "ok": true
+  },
+  "calgary__book1": {
+   "raw": 24576,
+   "packed": 14880,
+   "depsize": 103,
+   "T": 1220642,
+   "ok": true
+  },
+  "calgary__book2": {
+   "raw": 24576,
+   "packed": 12728,
+   "depsize": 103,
+   "T": 1102958,
+   "ok": true
+  },
+  "calgary__geo": {
+   "raw": 24576,
+   "packed": 23001,
+   "depsize": 103,
+   "T": 679878,
+   "ok": true
+  },
+  "calgary__news": {
+   "raw": 24576,
+   "packed": 13623,
+   "depsize": 103,
+   "T": 1068255,
+   "ok": true
+  },
+  "calgary__obj1": {
+   "raw": 21504,
+   "packed": 12362,
+   "depsize": 103,
+   "T": 742109,
+   "ok": true
+  },
+  "calgary__obj2": {
+   "raw": 24576,
+   "packed": 11115,
+   "depsize": 103,
+   "T": 826397,
+   "ok": true
+  },
+  "calgary__paper1": {
+   "raw": 24576,
+   "packed": 12171,
+   "depsize": 103,
+   "T": 1081560,
+   "ok": true
+  },
+  "calgary__paper2": {
+   "raw": 24576,
+   "packed": 13270,
+   "depsize": 103,
+   "T": 1144165,
+   "ok": true
+  },
+  "calgary__paper3": {
+   "raw": 24576,
+   "packed": 13358,
+   "depsize": 103,
+   "T": 1133445,
+   "ok": true
+  },
+  "calgary__paper4": {
+   "raw": 13286,
+   "packed": 7464,
+   "depsize": 103,
+   "T": 590154,
+   "ok": true
+  },
+  "calgary__paper5": {
+   "raw": 11954,
+   "packed": 6731,
+   "depsize": 103,
+   "T": 527694,
+   "ok": true
+  },
+  "calgary__paper6": {
+   "raw": 24576,
+   "packed": 11652,
+   "depsize": 103,
+   "T": 1055950,
+   "ok": true
+  },
+  "calgary__pic": {
+   "raw": 24576,
+   "packed": 133,
+   "depsize": 103,
+   "T": 523256,
+   "ok": true
+  },
+  "calgary__progc": {
+   "raw": 24576,
+   "packed": 11706,
+   "depsize": 103,
+   "T": 1033458,
+   "ok": true
+  },
+  "calgary__progl": {
+   "raw": 24576,
+   "packed": 7714,
+   "depsize": 103,
+   "T": 874182,
+   "ok": true
+  },
+  "calgary__progp": {
+   "raw": 24576,
+   "packed": 7855,
+   "depsize": 103,
+   "T": 857246,
+   "ok": true
+  },
+  "calgary__trans": {
+   "raw": 24576,
+   "packed": 9352,
+   "depsize": 103,
+   "T": 883430,
+   "ok": true
+  },
+  "canterbury__alice29.txt": {
+   "raw": 24576,
+   "packed": 13150,
+   "depsize": 103,
+   "T": 1148643,
+   "ok": true
+  },
+  "canterbury__asyoulik.txt": {
+   "raw": 24576,
+   "packed": 13543,
+   "depsize": 103,
+   "T": 1168941,
+   "ok": true
+  },
+  "canterbury__cp.html": {
+   "raw": 24576,
+   "packed": 10296,
+   "depsize": 103,
+   "T": 889002,
+   "ok": true
+  },
+  "canterbury__fields.c": {
+   "raw": 11150,
+   "packed": 4217,
+   "depsize": 103,
+   "T": 422500,
+   "ok": true
+  },
+  "canterbury__grammar.lsp": {
+   "raw": 3721,
+   "packed": 1733,
+   "depsize": 103,
+   "T": 141682,
+   "ok": true
+  },
+  "canterbury__kennedy.xls": {
+   "raw": 24576,
+   "packed": 9270,
+   "depsize": 103,
+   "T": 1006455,
+   "ok": true
+  },
+  "canterbury__lcet10.txt": {
+   "raw": 24576,
+   "packed": 12676,
+   "depsize": 103,
+   "T": 1088566,
+   "ok": true
+  },
+  "canterbury__plrabn12.txt": {
+   "raw": 24576,
+   "packed": 15030,
+   "depsize": 103,
+   "T": 1230956,
+   "ok": true
+  },
+  "canterbury__ptt5": {
+   "raw": 24576,
+   "packed": 133,
+   "depsize": 103,
+   "T": 523256,
+   "ok": true
+  },
+  "canterbury__sum": {
+   "raw": 24576,
+   "packed": 12555,
+   "depsize": 103,
+   "T": 983160,
+   "ok": true
+  },
+  "canterbury__xargs.1": {
+   "raw": 4227,
+   "packed": 2416,
+   "depsize": 103,
+   "T": 172098,
+   "ok": true
+  },
+  "zxgfx__00_47111.scr": {
+   "raw": 6912,
+   "packed": 6878,
+   "depsize": 103,
+   "T": 157140,
+   "ok": true
+  },
+  "zxgfx__01_44968.scr": {
+   "raw": 6912,
+   "packed": 5642,
+   "depsize": 103,
+   "T": 222856,
+   "ok": true
+  },
+  "zxgfx__02_45313.scr": {
+   "raw": 6912,
+   "packed": 6687,
+   "depsize": 103,
+   "T": 183778,
+   "ok": true
+  },
+  "zxgfx__03_54076.scr": {
+   "raw": 6912,
+   "packed": 6245,
+   "depsize": 103,
+   "T": 216509,
+   "ok": true
+  },
+  "zxgfx__04_2573.scr": {
+   "raw": 6912,
+   "packed": 6389,
+   "depsize": 103,
+   "T": 220198,
+   "ok": true
+  },
+  "zxgfx__05_190723.scr": {
+   "raw": 6912,
+   "packed": 6768,
+   "depsize": 103,
+   "T": 178152,
+   "ok": true
+  },
+  "zxgfx__06_91595.scr": {
+   "raw": 6912,
+   "packed": 6129,
+   "depsize": 103,
+   "T": 210861,
+   "ok": true
+  },
+  "zxgfx__07_90802.scr": {
+   "raw": 6912,
+   "packed": 6779,
+   "depsize": 103,
+   "T": 177684,
+   "ok": true
+  },
+  "zxgfx__08_87976.scr": {
+   "raw": 6912,
+   "packed": 4569,
+   "depsize": 103,
+   "T": 246273,
+   "ok": true
+  },
+  "zxgfx__09_358613.scr": {
+   "raw": 6912,
+   "packed": 5115,
+   "depsize": 103,
+   "T": 271175,
+   "ok": true
+  },
+  "zxgfx__10_4986.scr": {
+   "raw": 6912,
+   "packed": 6779,
+   "depsize": 103,
+   "T": 183319,
+   "ok": true
+  },
+  "zxgfx__11_3308.scr": {
+   "raw": 6912,
+   "packed": 6223,
+   "depsize": 103,
+   "T": 215982,
+   "ok": true
+  },
+  "zxgfx__12_327899.scr": {
+   "raw": 6912,
+   "packed": 6819,
+   "depsize": 103,
+   "T": 166842,
+   "ok": true
+  },
+  "zxgfx__13_14322.scr": {
+   "raw": 6912,
+   "packed": 6606,
+   "depsize": 103,
+   "T": 197473,
+   "ok": true
+  },
+  "zxgfx__14_5125.scr": {
+   "raw": 6912,
+   "packed": 5995,
+   "depsize": 103,
+   "T": 227008,
+   "ok": true
+  },
+  "zxgfx__15_54233.scr": {
+   "raw": 6912,
+   "packed": 6306,
+   "depsize": 103,
+   "T": 216089,
+   "ok": true
+  },
+  "zxgfx__16_58303.scr": {
+   "raw": 6912,
+   "packed": 6500,
+   "depsize": 103,
+   "T": 208155,
+   "ok": true
+  },
+  "zxgfx__17_81471.scr": {
+   "raw": 6912,
+   "packed": 5966,
+   "depsize": 103,
+   "T": 247720,
+   "ok": true
+  },
+  "zxgfx__18_3588.scr": {
+   "raw": 6912,
+   "packed": 6731,
+   "depsize": 103,
+   "T": 185716,
+   "ok": true
+  },
+  "zxgfx__19_3642.scr": {
+   "raw": 6912,
+   "packed": 6564,
+   "depsize": 103,
+   "T": 205739,
+   "ok": true
+  },
+  "zxgfx__20_47109.scr": {
+   "raw": 6912,
+   "packed": 6377,
+   "depsize": 103,
+   "T": 210779,
+   "ok": true
+  },
+  "zxgfx__21_91761.scr": {
+   "raw": 6912,
+   "packed": 6870,
+   "depsize": 103,
+   "T": 157943,
+   "ok": true
+  },
+  "zxgfx__22_194042.scr": {
+   "raw": 6912,
+   "packed": 6898,
+   "depsize": 103,
+   "T": 156979,
+   "ok": true
+  },
+  "zxgfx__23_193091.scr": {
+   "raw": 6912,
+   "packed": 6848,
+   "depsize": 103,
+   "T": 160402,
+   "ok": true
+  },
+  "zxgfx__24_2569.scr": {
+   "raw": 6912,
+   "packed": 6738,
+   "depsize": 103,
+   "T": 193780,
+   "ok": true
+  },
+  "zxgfx__25_91118.scr": {
+   "raw": 6912,
+   "packed": 5673,
+   "depsize": 103,
+   "T": 232119,
+   "ok": true
+  },
+  "zxgfx__26_359820.scr": {
+   "raw": 6912,
+   "packed": 3641,
+   "depsize": 103,
+   "T": 215209,
+   "ok": true
+  },
+  "zxgfx__27_61442.scr": {
+   "raw": 6912,
+   "packed": 5420,
+   "depsize": 103,
+   "T": 260649,
+   "ok": true
+  },
+  "zxgfx__28_89361.scr": {
+   "raw": 6912,
+   "packed": 4768,
+   "depsize": 103,
+   "T": 241305,
+   "ok": true
+  },
+  "zxgfx__29_13080.scr": {
+   "raw": 6912,
+   "packed": 5952,
+   "depsize": 103,
+   "T": 226520,
+   "ok": true
+  },
+  "zxmusic__00_019-bg-cryin_world.pt3": {
+   "raw": 3632,
+   "packed": 1974,
+   "depsize": 103,
+   "T": 117055,
+   "ok": true
+  },
+  "zxmusic__01_042-bg-compilated_dreams.pt3": {
+   "raw": 3692,
+   "packed": 1738,
+   "depsize": 103,
+   "T": 127956,
+   "ok": true
+  },
+  "zxmusic__02_051-bg-feels_like_flyin.pt3": {
+   "raw": 8207,
+   "packed": 3735,
+   "depsize": 103,
+   "T": 280224,
+   "ok": true
+  },
+  "zxmusic__03_BQK.pt3": {
+   "raw": 1571,
+   "packed": 1069,
+   "depsize": 103,
+   "T": 54777,
+   "ok": true
+  },
+  "zxmusic__04_IIkrolik.pt3": {
+   "raw": 5440,
+   "packed": 2094,
+   "depsize": 103,
+   "T": 176112,
+   "ok": true
+  },
+  "zxmusic__05_Infini_.pt3": {
+   "raw": 10383,
+   "packed": 4346,
+   "depsize": 103,
+   "T": 374978,
+   "ok": true
+  },
+  "zxmusic__06_Kruk2_23.pt3": {
+   "raw": 4059,
+   "packed": 2764,
+   "depsize": 103,
+   "T": 137295,
+   "ok": true
+  },
+  "zxmusic__07_Kruk2_28.pt3": {
+   "raw": 7592,
+   "packed": 2870,
+   "depsize": 103,
+   "T": 258104,
+   "ok": true
+  },
+  "zxmusic__08_Chuta.pt3": {
+   "raw": 10000,
+   "packed": 4611,
+   "depsize": 103,
+   "T": 353323,
+   "ok": true
+  },
+  "zxmusic__09_NeOtpusk.pt3": {
+   "raw": 3480,
+   "packed": 2215,
+   "depsize": 103,
+   "T": 119530,
+   "ok": true
+  },
+  "zxmusic__10_TrafOfD.pt3": {
+   "raw": 11302,
+   "packed": 5491,
+   "depsize": 103,
+   "T": 398601,
+   "ok": true
+  },
+  "zxmusic__11_UckA__a.pt3": {
+   "raw": 11049,
+   "packed": 3367,
+   "depsize": 103,
+   "T": 327486,
+   "ok": true
+  },
+  "zxmusic__12_m_entryO.pt3": {
+   "raw": 3678,
+   "packed": 2580,
+   "depsize": 103,
+   "T": 112328,
+   "ok": true
+  },
+  "zxmusic__13_SNA1_.pt3": {
+   "raw": 5373,
+   "packed": 2330,
+   "depsize": 103,
+   "T": 172319,
+   "ok": true
+  },
+  "zxmusic__14_smario.pt3": {
+   "raw": 2538,
+   "packed": 1402,
+   "depsize": 103,
+   "T": 89569,
+   "ok": true
+  },
+  "zxmusic__15___can_be.pt3": {
+   "raw": 5724,
+   "packed": 2410,
+   "depsize": 103,
+   "T": 194051,
+   "ok": true
+  },
+  "zxmusic__16__ndiffer.pt3": {
+   "raw": 6392,
+   "packed": 1940,
+   "depsize": 103,
+   "T": 196726,
+   "ok": true
+  },
+  "zxmusic__17_After2.pt3": {
+   "raw": 3732,
+   "packed": 1343,
+   "depsize": 103,
+   "T": 113150,
+   "ok": true
+  },
+  "zxmusic__18_Backhome.pt3": {
+   "raw": 2721,
+   "packed": 1134,
+   "depsize": 103,
+   "T": 86815,
+   "ok": true
+  },
+  "zxmusic__19_Beg_nsum.pt3": {
+   "raw": 5398,
+   "packed": 2305,
+   "depsize": 103,
+   "T": 174350,
+   "ok": true
+  },
+  "zxmusic__20_Fret.pt3": {
+   "raw": 2098,
+   "packed": 1054,
+   "depsize": 103,
+   "T": 66215,
+   "ok": true
+  },
+  "zxmusic__21_Golubka.pt3": {
+   "raw": 4144,
+   "packed": 2064,
+   "depsize": 103,
+   "T": 149391,
+   "ok": true
+  },
+  "zxmusic__22_Ma9w_nds.pt3": {
+   "raw": 2637,
+   "packed": 1395,
+   "depsize": 103,
+   "T": 89175,
+   "ok": true
+  },
+  "zxmusic__23_Minimal.pt3": {
+   "raw": 3981,
+   "packed": 1640,
+   "depsize": 103,
+   "T": 120354,
+   "ok": true
+  }
+ },
+ "Exomizer (deexo, -P0)": {
+  "calgary__bib": {
+   "raw": 24576,
+   "packed": 9179,
+   "depsize": 169,
+   "T": 7033107,
+   "ok": true
+  },
+  "calgary__book1": {
+   "raw": 24576,
+   "packed": 11520,
+   "depsize": 169,
+   "T": 9425284,
+   "ok": true
+  },
+  "calgary__book2": {
+   "raw": 24576,
+   "packed": 9977,
+   "depsize": 169,
+   "T": 8026996,
+   "ok": true
+  },
+  "calgary__geo": {
+   "raw": 24576,
+   "packed": 16839,
+   "depsize": 169,
+   "T": 9952360,
+   "ok": true
+  },
+  "calgary__news": {
+   "raw": 24576,
+   "packed": 10790,
+   "depsize": 169,
+   "T": 8333509,
+   "ok": true
+  },
+  "calgary__obj1": {
+   "raw": 21504,
+   "packed": 10124,
+   "depsize": 169,
+   "T": 5817869,
+   "ok": true
+  },
+  "calgary__obj2": {
+   "raw": 24576,
+   "packed": 9066,
+   "depsize": 169,
+   "T": 5782991,
+   "ok": true
+  },
+  "calgary__paper1": {
+   "raw": 24576,
+   "packed": 9537,
+   "depsize": 169,
+   "T": 7599669,
+   "ok": true
+  },
+  "calgary__paper2": {
+   "raw": 24576,
+   "packed": 10296,
+   "depsize": 169,
+   "T": 8384261,
+   "ok": true
+  },
+  "calgary__paper3": {
+   "raw": 24576,
+   "packed": 10424,
+   "depsize": 169,
+   "T": 8400129,
+   "ok": true
+  },
+  "calgary__paper4": {
+   "raw": 13286,
+   "packed": 5716,
+   "depsize": 169,
+   "T": 4505198,
+   "ok": true
+  },
+  "calgary__paper5": {
+   "raw": 11954,
+   "packed": 5164,
+   "depsize": 169,
+   "T": 4004624,
+   "ok": true
+  },
+  "calgary__paper6": {
+   "raw": 24576,
+   "packed": 9133,
+   "depsize": 169,
+   "T": 7257721,
+   "ok": true
+  },
+  "calgary__pic": {
+   "raw": 24576,
+   "packed": 38,
+   "depsize": 169,
+   "T": 546350,
+   "ok": true
+  },
+  "calgary__progc": {
+   "raw": 24576,
+   "packed": 9165,
+   "depsize": 169,
+   "T": 7134362,
+   "ok": true
+  },
+  "calgary__progl": {
+   "raw": 24576,
+   "packed": 5913,
+   "depsize": 169,
+   "T": 4943372,
+   "ok": true
+  },
+  "calgary__progp": {
+   "raw": 24576,
+   "packed": 6041,
+   "depsize": 169,
+   "T": 4897213,
+   "ok": true
+  },
+  "calgary__trans": {
+   "raw": 24576,
+   "packed": 7424,
+   "depsize": 169,
+   "T": 5699119,
+   "ok": true
+  },
+  "canterbury__alice29.txt": {
+   "raw": 24576,
+   "packed": 10265,
+   "depsize": 169,
+   "T": 8352691,
+   "ok": true
+  },
+  "canterbury__asyoulik.txt": {
+   "raw": 24576,
+   "packed": 10477,
+   "depsize": 169,
+   "T": 8625307,
+   "ok": true
+  },
+  "canterbury__cp.html": {
+   "raw": 24576,
+   "packed": 8344,
+   "depsize": 169,
+   "T": 6598747,
+   "ok": true
+  },
+  "canterbury__fields.c": {
+   "raw": 11150,
+   "packed": 3171,
+   "depsize": 169,
+   "T": 2498801,
+   "ok": true
+  },
+  "canterbury__grammar.lsp": {
+   "raw": 3721,
+   "packed": 1294,
+   "depsize": 169,
+   "T": 994052,
+   "ok": true
+  },
+  "canterbury__kennedy.xls": {
+   "raw": 24576,
+   "packed": 5256,
+   "depsize": 169,
+   "T": 4749344,
+   "ok": true
+  },
+  "canterbury__lcet10.txt": {
+   "raw": 24576,
+   "packed": 9967,
+   "depsize": 169,
+   "T": 8044197,
+   "ok": true
+  },
+  "canterbury__plrabn12.txt": {
+   "raw": 24576,
+   "packed": 11622,
+   "depsize": 169,
+   "T": 9516281,
+   "ok": true
+  },
+  "canterbury__ptt5": {
+   "raw": 24576,
+   "packed": 38,
+   "depsize": 169,
+   "T": 546350,
+   "ok": true
+  },
+  "canterbury__sum": {
+   "raw": 24576,
+   "packed": 9331,
+   "depsize": 169,
+   "T": 6142686,
+   "ok": true
+  },
+  "canterbury__xargs.1": {
+   "raw": 4227,
+   "packed": 1829,
+   "depsize": 169,
+   "T": 1440177,
+   "ok": true
+  },
+  "zxgfx__00_47111.scr": {
+   "raw": 6912,
+   "packed": 6654,
+   "depsize": 169,
+   "T": 1217257,
+   "ok": true
+  },
+  "zxgfx__01_44968.scr": {
+   "raw": 6912,
+   "packed": 4812,
+   "depsize": 169,
+   "T": 2504050,
+   "ok": true
+  },
+  "zxgfx__02_45313.scr": {
+   "raw": 6912,
+   "packed": 5996,
+   "depsize": 169,
+   "T": 2927571,
+   "ok": true
+  },
+  "zxgfx__03_54076.scr": {
+   "raw": 6912,
+   "packed": 5267,
+   "depsize": 169,
+   "T": 2992092,
+   "ok": true
+  },
+  "zxgfx__04_2573.scr": {
+   "raw": 6912,
+   "packed": 5419,
+   "depsize": 169,
+   "T": 3214505,
+   "ok": true
+  },
+  "zxgfx__05_190723.scr": {
+   "raw": 6912,
+   "packed": 6289,
+   "depsize": 169,
+   "T": 2499325,
+   "ok": true
+  },
+  "zxgfx__06_91595.scr": {
+   "raw": 6912,
+   "packed": 5562,
+   "depsize": 169,
+   "T": 2715455,
+   "ok": true
+  },
+  "zxgfx__07_90802.scr": {
+   "raw": 6912,
+   "packed": 6215,
+   "depsize": 169,
+   "T": 3061432,
+   "ok": true
+  },
+  "zxgfx__08_87976.scr": {
+   "raw": 6912,
+   "packed": 3715,
+   "depsize": 169,
+   "T": 2022746,
+   "ok": true
+  },
+  "zxgfx__09_358613.scr": {
+   "raw": 6912,
+   "packed": 4065,
+   "depsize": 169,
+   "T": 2407780,
+   "ok": true
+  },
+  "zxgfx__10_4986.scr": {
+   "raw": 6912,
+   "packed": 6208,
+   "depsize": 169,
+   "T": 2923290,
+   "ok": true
+  },
+  "zxgfx__11_3308.scr": {
+   "raw": 6912,
+   "packed": 5426,
+   "depsize": 169,
+   "T": 2766386,
+   "ok": true
+  },
+  "zxgfx__12_327899.scr": {
+   "raw": 6912,
+   "packed": 6212,
+   "depsize": 169,
+   "T": 3011919,
+   "ok": true
+  },
+  "zxgfx__13_14322.scr": {
+   "raw": 6912,
+   "packed": 5876,
+   "depsize": 169,
+   "T": 2863675,
+   "ok": true
+  },
+  "zxgfx__14_5125.scr": {
+   "raw": 6912,
+   "packed": 5083,
+   "depsize": 169,
+   "T": 2886327,
+   "ok": true
+  },
+  "zxgfx__15_54233.scr": {
+   "raw": 6912,
+   "packed": 5292,
+   "depsize": 169,
+   "T": 3168016,
+   "ok": true
+  },
+  "zxgfx__16_58303.scr": {
+   "raw": 6912,
+   "packed": 5654,
+   "depsize": 169,
+   "T": 3047852,
+   "ok": true
+  },
+  "zxgfx__17_81471.scr": {
+   "raw": 6912,
+   "packed": 4840,
+   "depsize": 169,
+   "T": 2700902,
+   "ok": true
+  },
+  "zxgfx__18_3588.scr": {
+   "raw": 6912,
+   "packed": 5846,
+   "depsize": 169,
+   "T": 3502912,
+   "ok": true
+  },
+  "zxgfx__19_3642.scr": {
+   "raw": 6912,
+   "packed": 5572,
+   "depsize": 169,
+   "T": 3300672,
+   "ok": true
+  },
+  "zxgfx__20_47109.scr": {
+   "raw": 6912,
+   "packed": 5574,
+   "depsize": 169,
+   "T": 2895665,
+   "ok": true
+  },
+  "zxgfx__21_91761.scr": {
+   "raw": 6912,
+   "packed": 6646,
+   "depsize": 169,
+   "T": 1389560,
+   "ok": true
+  },
+  "zxgfx__22_194042.scr": {
+   "raw": 6912,
+   "packed": 6592,
+   "depsize": 169,
+   "T": 2384660,
+   "ok": true
+  },
+  "zxgfx__23_193091.scr": {
+   "raw": 6912,
+   "packed": 6513,
+   "depsize": 169,
+   "T": 2126710,
+   "ok": true
+  },
+  "zxgfx__24_2569.scr": {
+   "raw": 6912,
+   "packed": 5807,
+   "depsize": 169,
+   "T": 3364144,
+   "ok": true
+  },
+  "zxgfx__25_91118.scr": {
+   "raw": 6912,
+   "packed": 4732,
+   "depsize": 169,
+   "T": 2790307,
+   "ok": true
+  },
+  "zxgfx__26_359820.scr": {
+   "raw": 6912,
+   "packed": 3114,
+   "depsize": 169,
+   "T": 1535122,
+   "ok": true
+  },
+  "zxgfx__27_61442.scr": {
+   "raw": 6912,
+   "packed": 4350,
+   "depsize": 169,
+   "T": 2448884,
+   "ok": true
+  },
+  "zxgfx__28_89361.scr": {
+   "raw": 6912,
+   "packed": 4024,
+   "depsize": 169,
+   "T": 1922923,
+   "ok": true
+  },
+  "zxgfx__29_13080.scr": {
+   "raw": 6912,
+   "packed": 4969,
+   "depsize": 169,
+   "T": 3139909,
+   "ok": true
+  },
+  "zxmusic__00_019-bg-cryin_world.pt3": {
+   "raw": 3632,
+   "packed": 1444,
+   "depsize": 169,
+   "T": 920004,
+   "ok": true
+  },
+  "zxmusic__01_042-bg-compilated_dreams.pt3": {
+   "raw": 3692,
+   "packed": 1271,
+   "depsize": 169,
+   "T": 880039,
+   "ok": true
+  },
+  "zxmusic__02_051-bg-feels_like_flyin.pt3": {
+   "raw": 8207,
+   "packed": 2693,
+   "depsize": 169,
+   "T": 1901504,
+   "ok": true
+  },
+  "zxmusic__03_BQK.pt3": {
+   "raw": 1571,
+   "packed": 774,
+   "depsize": 169,
+   "T": 562704,
+   "ok": true
+  },
+  "zxmusic__04_IIkrolik.pt3": {
+   "raw": 5440,
+   "packed": 1583,
+   "depsize": 169,
+   "T": 1067134,
+   "ok": true
+  },
+  "zxmusic__05_Infini_.pt3": {
+   "raw": 10383,
+   "packed": 3335,
+   "depsize": 169,
+   "T": 2439121,
+   "ok": true
+  },
+  "zxmusic__06_Kruk2_23.pt3": {
+   "raw": 4059,
+   "packed": 2007,
+   "depsize": 169,
+   "T": 1316314,
+   "ok": true
+  },
+  "zxmusic__07_Kruk2_28.pt3": {
+   "raw": 7592,
+   "packed": 2148,
+   "depsize": 169,
+   "T": 1518282,
+   "ok": true
+  },
+  "zxmusic__08_Chuta.pt3": {
+   "raw": 10000,
+   "packed": 3515,
+   "depsize": 169,
+   "T": 2360387,
+   "ok": true
+  },
+  "zxmusic__09_NeOtpusk.pt3": {
+   "raw": 3480,
+   "packed": 1656,
+   "depsize": 169,
+   "T": 1069469,
+   "ok": true
+  },
+  "zxmusic__10_TrafOfD.pt3": {
+   "raw": 11302,
+   "packed": 4167,
+   "depsize": 169,
+   "T": 2858401,
+   "ok": true
+  },
+  "zxmusic__11_UckA__a.pt3": {
+   "raw": 11049,
+   "packed": 2664,
+   "depsize": 169,
+   "T": 1878895,
+   "ok": true
+  },
+  "zxmusic__12_m_entryO.pt3": {
+   "raw": 3678,
+   "packed": 2051,
+   "depsize": 169,
+   "T": 1334049,
+   "ok": true
+  },
+  "zxmusic__13_SNA1_.pt3": {
+   "raw": 5373,
+   "packed": 1790,
+   "depsize": 169,
+   "T": 1239561,
+   "ok": true
+  },
+  "zxmusic__14_smario.pt3": {
+   "raw": 2538,
+   "packed": 1038,
+   "depsize": 169,
+   "T": 674160,
+   "ok": true
+  },
+  "zxmusic__15___can_be.pt3": {
+   "raw": 5724,
+   "packed": 1839,
+   "depsize": 169,
+   "T": 1304648,
+   "ok": true
+  },
+  "zxmusic__16__ndiffer.pt3": {
+   "raw": 6392,
+   "packed": 1461,
+   "depsize": 169,
+   "T": 1036964,
+   "ok": true
+  },
+  "zxmusic__17_After2.pt3": {
+   "raw": 3732,
+   "packed": 1009,
+   "depsize": 169,
+   "T": 675990,
+   "ok": true
+  },
+  "zxmusic__18_Backhome.pt3": {
+   "raw": 2721,
+   "packed": 846,
+   "depsize": 169,
+   "T": 595134,
+   "ok": true
+  },
+  "zxmusic__19_Beg_nsum.pt3": {
+   "raw": 5398,
+   "packed": 1744,
+   "depsize": 169,
+   "T": 1253880,
+   "ok": true
+  },
+  "zxmusic__20_Fret.pt3": {
+   "raw": 2098,
+   "packed": 778,
+   "depsize": 169,
+   "T": 527850,
+   "ok": true
+  },
+  "zxmusic__21_Golubka.pt3": {
+   "raw": 4144,
+   "packed": 1520,
+   "depsize": 169,
+   "T": 1051395,
+   "ok": true
+  },
+  "zxmusic__22_Ma9w_nds.pt3": {
+   "raw": 2637,
+   "packed": 1064,
+   "depsize": 169,
+   "T": 696609,
+   "ok": true
+  },
+  "zxmusic__23_Minimal.pt3": {
+   "raw": 3981,
+   "packed": 1215,
+   "depsize": 169,
+   "T": 798908,
+   "ok": true
+  }
+ },
+ "Exomizer (deexo, -P0 -c)": {
+  "calgary__bib": {
+   "raw": 24576,
+   "packed": 9179,
+   "depsize": 169,
+   "T": 7033107,
+   "ok": true
+  },
+  "calgary__book1": {
+   "raw": 24576,
+   "packed": 11520,
+   "depsize": 169,
+   "T": 9425284,
+   "ok": true
+  },
+  "calgary__book2": {
+   "raw": 24576,
+   "packed": 9977,
+   "depsize": 169,
+   "T": 8026996,
+   "ok": true
+  },
+  "calgary__geo": {
+   "raw": 24576,
+   "packed": 16839,
+   "depsize": 169,
+   "T": 9952360,
+   "ok": true
+  },
+  "calgary__news": {
+   "raw": 24576,
+   "packed": 10790,
+   "depsize": 169,
+   "T": 8333509,
+   "ok": true
+  },
+  "calgary__obj1": {
+   "raw": 21504,
+   "packed": 10152,
+   "depsize": 169,
+   "T": 5843098,
+   "ok": true
+  },
+  "calgary__obj2": {
+   "raw": 24576,
+   "packed": 9070,
+   "depsize": 169,
+   "T": 5826381,
+   "ok": true
+  },
+  "calgary__paper1": {
+   "raw": 24576,
+   "packed": 9537,
+   "depsize": 169,
+   "T": 7599669,
+   "ok": true
+  },
+  "calgary__paper2": {
+   "raw": 24576,
+   "packed": 10296,
+   "depsize": 169,
+   "T": 8384261,
+   "ok": true
+  },
+  "calgary__paper3": {
+   "raw": 24576,
+   "packed": 10424,
+   "depsize": 169,
+   "T": 8400129,
+   "ok": true
+  },
+  "calgary__paper4": {
+   "raw": 13286,
+   "packed": 5716,
+   "depsize": 169,
+   "T": 4505198,
+   "ok": true
+  },
+  "calgary__paper5": {
+   "raw": 11954,
+   "packed": 5164,
+   "depsize": 169,
+   "T": 4004624,
+   "ok": true
+  },
+  "calgary__paper6": {
+   "raw": 24576,
+   "packed": 9133,
+   "depsize": 169,
+   "T": 7257721,
+   "ok": true
+  },
+  "calgary__pic": {
+   "raw": 24576,
+   "packed": 38,
+   "depsize": 169,
+   "T": 546350,
+   "ok": true
+  },
+  "calgary__progc": {
+   "raw": 24576,
+   "packed": 9165,
+   "depsize": 169,
+   "T": 7134362,
+   "ok": true
+  },
+  "calgary__progl": {
+   "raw": 24576,
+   "packed": 5913,
+   "depsize": 169,
+   "T": 4943372,
+   "ok": true
+  },
+  "calgary__progp": {
+   "raw": 24576,
+   "packed": 6041,
+   "depsize": 169,
+   "T": 4897213,
+   "ok": true
+  },
+  "calgary__trans": {
+   "raw": 24576,
+   "packed": 7424,
+   "depsize": 169,
+   "T": 5699119,
+   "ok": true
+  },
+  "canterbury__alice29.txt": {
+   "raw": 24576,
+   "packed": 10265,
+   "depsize": 169,
+   "T": 8352691,
+   "ok": true
+  },
+  "canterbury__asyoulik.txt": {
+   "raw": 24576,
+   "packed": 10477,
+   "depsize": 169,
+   "T": 8625307,
+   "ok": true
+  },
+  "canterbury__cp.html": {
+   "raw": 24576,
+   "packed": 8344,
+   "depsize": 169,
+   "T": 6598747,
+   "ok": true
+  },
+  "canterbury__fields.c": {
+   "raw": 11150,
+   "packed": 3171,
+   "depsize": 169,
+   "T": 2498801,
+   "ok": true
+  },
+  "canterbury__grammar.lsp": {
+   "raw": 3721,
+   "packed": 1294,
+   "depsize": 169,
+   "T": 994052,
+   "ok": true
+  },
+  "canterbury__kennedy.xls": {
+   "raw": 24576,
+   "packed": 5256,
+   "depsize": 169,
+   "T": 4749344,
+   "ok": true
+  },
+  "canterbury__lcet10.txt": {
+   "raw": 24576,
+   "packed": 9967,
+   "depsize": 169,
+   "T": 8044197,
+   "ok": true
+  },
+  "canterbury__plrabn12.txt": {
+   "raw": 24576,
+   "packed": 11622,
+   "depsize": 169,
+   "T": 9516281,
+   "ok": true
+  },
+  "canterbury__ptt5": {
+   "raw": 24576,
+   "packed": 38,
+   "depsize": 169,
+   "T": 546350,
+   "ok": true
+  },
+  "canterbury__sum": {
+   "raw": 24576,
+   "packed": 9331,
+   "depsize": 169,
+   "T": 6142686,
+   "ok": true
+  },
+  "canterbury__xargs.1": {
+   "raw": 4227,
+   "packed": 1829,
+   "depsize": 169,
+   "T": 1440177,
+   "ok": true
+  },
+  "zxgfx__00_47111.scr": {
+   "raw": 6912,
+   "packed": 6769,
+   "depsize": 169,
+   "T": 2774427,
+   "ok": true
+  },
+  "zxgfx__01_44968.scr": {
+   "raw": 6912,
+   "packed": 4812,
+   "depsize": 169,
+   "T": 2504050,
+   "ok": true
+  },
+  "zxgfx__02_45313.scr": {
+   "raw": 6912,
+   "packed": 5996,
+   "depsize": 169,
+   "T": 2927571,
+   "ok": true
+  },
+  "zxgfx__03_54076.scr": {
+   "raw": 6912,
+   "packed": 5267,
+   "depsize": 169,
+   "T": 2992092,
+   "ok": true
+  },
+  "zxgfx__04_2573.scr": {
+   "raw": 6912,
+   "packed": 5419,
+   "depsize": 169,
+   "T": 3214505,
+   "ok": true
+  },
+  "zxgfx__05_190723.scr": {
+   "raw": 6912,
+   "packed": 6322,
+   "depsize": 169,
+   "T": 2890085,
+   "ok": true
+  },
+  "zxgfx__06_91595.scr": {
+   "raw": 6912,
+   "packed": 5562,
+   "depsize": 169,
+   "T": 2715455,
+   "ok": true
+  },
+  "zxgfx__07_90802.scr": {
+   "raw": 6912,
+   "packed": 6215,
+   "depsize": 169,
+   "T": 3061432,
+   "ok": true
+  },
+  "zxgfx__08_87976.scr": {
+   "raw": 6912,
+   "packed": 3715,
+   "depsize": 169,
+   "T": 2022746,
+   "ok": true
+  },
+  "zxgfx__09_358613.scr": {
+   "raw": 6912,
+   "packed": 4065,
+   "depsize": 169,
+   "T": 2407780,
+   "ok": true
+  },
+  "zxgfx__10_4986.scr": {
+   "raw": 6912,
+   "packed": 6217,
+   "depsize": 169,
+   "T": 3031231,
+   "ok": true
+  },
+  "zxgfx__11_3308.scr": {
+   "raw": 6912,
+   "packed": 5426,
+   "depsize": 169,
+   "T": 2766386,
+   "ok": true
+  },
+  "zxgfx__12_327899.scr": {
+   "raw": 6912,
+   "packed": 6212,
+   "depsize": 169,
+   "T": 3011919,
+   "ok": true
+  },
+  "zxgfx__13_14322.scr": {
+   "raw": 6912,
+   "packed": 5876,
+   "depsize": 169,
+   "T": 2863675,
+   "ok": true
+  },
+  "zxgfx__14_5125.scr": {
+   "raw": 6912,
+   "packed": 5083,
+   "depsize": 169,
+   "T": 2886327,
+   "ok": true
+  },
+  "zxgfx__15_54233.scr": {
+   "raw": 6912,
+   "packed": 5292,
+   "depsize": 169,
+   "T": 3168016,
+   "ok": true
+  },
+  "zxgfx__16_58303.scr": {
+   "raw": 6912,
+   "packed": 5654,
+   "depsize": 169,
+   "T": 3047852,
+   "ok": true
+  },
+  "zxgfx__17_81471.scr": {
+   "raw": 6912,
+   "packed": 4840,
+   "depsize": 169,
+   "T": 2700902,
+   "ok": true
+  },
+  "zxgfx__18_3588.scr": {
+   "raw": 6912,
+   "packed": 5846,
+   "depsize": 169,
+   "T": 3502912,
+   "ok": true
+  },
+  "zxgfx__19_3642.scr": {
+   "raw": 6912,
+   "packed": 5572,
+   "depsize": 169,
+   "T": 3300672,
+   "ok": true
+  },
+  "zxgfx__20_47109.scr": {
+   "raw": 6912,
+   "packed": 5574,
+   "depsize": 169,
+   "T": 2895665,
+   "ok": true
+  },
+  "zxgfx__21_91761.scr": {
+   "raw": 6912,
+   "packed": 6766,
+   "depsize": 169,
+   "T": 2771244,
+   "ok": true
+  },
+  "zxgfx__22_194042.scr": {
+   "raw": 6912,
+   "packed": 6617,
+   "depsize": 169,
+   "T": 3011215,
+   "ok": true
+  },
+  "zxgfx__23_193091.scr": {
+   "raw": 6912,
+   "packed": 6557,
+   "depsize": 169,
+   "T": 3075816,
+   "ok": true
+  },
+  "zxgfx__24_2569.scr": {
+   "raw": 6912,
+   "packed": 5807,
+   "depsize": 169,
+   "T": 3364144,
+   "ok": true
+  },
+  "zxgfx__25_91118.scr": {
+   "raw": 6912,
+   "packed": 4732,
+   "depsize": 169,
+   "T": 2790307,
+   "ok": true
+  },
+  "zxgfx__26_359820.scr": {
+   "raw": 6912,
+   "packed": 3114,
+   "depsize": 169,
+   "T": 1535122,
+   "ok": true
+  },
+  "zxgfx__27_61442.scr": {
+   "raw": 6912,
+   "packed": 4350,
+   "depsize": 169,
+   "T": 2448884,
+   "ok": true
+  },
+  "zxgfx__28_89361.scr": {
+   "raw": 6912,
+   "packed": 4024,
+   "depsize": 169,
+   "T": 1922923,
+   "ok": true
+  },
+  "zxgfx__29_13080.scr": {
+   "raw": 6912,
+   "packed": 4969,
+   "depsize": 169,
+   "T": 3139909,
+   "ok": true
+  },
+  "zxmusic__00_019-bg-cryin_world.pt3": {
+   "raw": 3632,
+   "packed": 1444,
+   "depsize": 169,
+   "T": 920004,
+   "ok": true
+  },
+  "zxmusic__01_042-bg-compilated_dreams.pt3": {
+   "raw": 3692,
+   "packed": 1271,
+   "depsize": 169,
+   "T": 880039,
+   "ok": true
+  },
+  "zxmusic__02_051-bg-feels_like_flyin.pt3": {
+   "raw": 8207,
+   "packed": 2693,
+   "depsize": 169,
+   "T": 1901504,
+   "ok": true
+  },
+  "zxmusic__03_BQK.pt3": {
+   "raw": 1571,
+   "packed": 774,
+   "depsize": 169,
+   "T": 562704,
+   "ok": true
+  },
+  "zxmusic__04_IIkrolik.pt3": {
+   "raw": 5440,
+   "packed": 1583,
+   "depsize": 169,
+   "T": 1067134,
+   "ok": true
+  },
+  "zxmusic__05_Infini_.pt3": {
+   "raw": 10383,
+   "packed": 3335,
+   "depsize": 169,
+   "T": 2439121,
+   "ok": true
+  },
+  "zxmusic__06_Kruk2_23.pt3": {
+   "raw": 4059,
+   "packed": 2007,
+   "depsize": 169,
+   "T": 1316314,
+   "ok": true
+  },
+  "zxmusic__07_Kruk2_28.pt3": {
+   "raw": 7592,
+   "packed": 2148,
+   "depsize": 169,
+   "T": 1518282,
+   "ok": true
+  },
+  "zxmusic__08_Chuta.pt3": {
+   "raw": 10000,
+   "packed": 3515,
+   "depsize": 169,
+   "T": 2360387,
+   "ok": true
+  },
+  "zxmusic__09_NeOtpusk.pt3": {
+   "raw": 3480,
+   "packed": 1656,
+   "depsize": 169,
+   "T": 1069469,
+   "ok": true
+  },
+  "zxmusic__10_TrafOfD.pt3": {
+   "raw": 11302,
+   "packed": 4167,
+   "depsize": 169,
+   "T": 2858401,
+   "ok": true
+  },
+  "zxmusic__11_UckA__a.pt3": {
+   "raw": 11049,
+   "packed": 2664,
+   "depsize": 169,
+   "T": 1878895,
+   "ok": true
+  },
+  "zxmusic__12_m_entryO.pt3": {
+   "raw": 3678,
+   "packed": 2052,
+   "depsize": 169,
+   "T": 1337446,
+   "ok": true
+  },
+  "zxmusic__13_SNA1_.pt3": {
+   "raw": 5373,
+   "packed": 1790,
+   "depsize": 169,
+   "T": 1239561,
+   "ok": true
+  },
+  "zxmusic__14_smario.pt3": {
+   "raw": 2538,
+   "packed": 1038,
+   "depsize": 169,
+   "T": 674160,
+   "ok": true
+  },
+  "zxmusic__15___can_be.pt3": {
+   "raw": 5724,
+   "packed": 1839,
+   "depsize": 169,
+   "T": 1304648,
+   "ok": true
+  },
+  "zxmusic__16__ndiffer.pt3": {
+   "raw": 6392,
+   "packed": 1461,
+   "depsize": 169,
+   "T": 1036964,
+   "ok": true
+  },
+  "zxmusic__17_After2.pt3": {
+   "raw": 3732,
+   "packed": 1009,
+   "depsize": 169,
+   "T": 675990,
+   "ok": true
+  },
+  "zxmusic__18_Backhome.pt3": {
+   "raw": 2721,
+   "packed": 846,
+   "depsize": 169,
+   "T": 595134,
+   "ok": true
+  },
+  "zxmusic__19_Beg_nsum.pt3": {
+   "raw": 5398,
+   "packed": 1744,
+   "depsize": 169,
+   "T": 1253880,
+   "ok": true
+  },
+  "zxmusic__20_Fret.pt3": {
+   "raw": 2098,
+   "packed": 778,
+   "depsize": 169,
+   "T": 527850,
+   "ok": true
+  },
+  "zxmusic__21_Golubka.pt3": {
+   "raw": 4144,
+   "packed": 1520,
+   "depsize": 169,
+   "T": 1051395,
+   "ok": true
+  },
+  "zxmusic__22_Ma9w_nds.pt3": {
+   "raw": 2637,
+   "packed": 1064,
+   "depsize": 169,
+   "T": 696609,
+   "ok": true
+  },
+  "zxmusic__23_Minimal.pt3": {
+   "raw": 3981,
+   "packed": 1215,
+   "depsize": 169,
+   "T": 798908,
+   "ok": true
+  }
+ }
+}

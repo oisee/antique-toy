@@ -595,7 +595,7 @@ zx0 build/intro4k.bin build/intro4k.zx0
 ls -l build/intro4k.zx0    # this is the number that must be <= 4096
 ```
 
-The decompressor stub prepended to the final file must also fit within the 4096-byte limit. Total file = decompressor stub + compressed payload. A typical ZX0 decompressor is about 70 bytes in its smallest form, leaving roughly 4026 bytes for compressed data.
+The decompressor stub prepended to the final file must also fit within the 4096-byte limit. Total file = decompressor stub + compressed payload. The standard ZX0 decompressor is 68 bytes, leaving 4,028 bytes for compressed data.
 
 ### Four Lessons from Taking 4K Intros Apart
 

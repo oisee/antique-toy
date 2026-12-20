@@ -1,0 +1,551 @@
+Source: Jogos 80, Edicao 09 (Julho/2012), pp. 16-19, section Curiosidades.
+Einar Saukas, "Multicolor no ZX Spectrum".
+OCR text from https://archive.org/details/jogos80 (Jogos80_09_djvu.txt); OCR errors left as found.
+The author gave permission to reuse or build on this text in the book (LinkedIn message, 4 Dec 2026).
+
+Uma  nova  técnica  de  programação  torna  muito  fácil  aumentar  as  combinações  de 
+cores  por  caractere  no  ZX  Spectrum,  algo  considerado  impossível! 
+
+MULT100L03  no  zx  spectrum 
+
+
+Einar  Saukas 
+
+
+Considerando-se  a  incrível  variedade  de  jogos 
+para  a  linha  ZX  Spectrum,  fica  difícil  acre¬ 
+ditar  que  todos  os  desenvolvedores  tiveram 
+que  enfrentar  uma  enorme  limitação  gráfica:  Para 
+economizar  memória,  nesses  computadores  cada 
+bloco  de  8x8  pixels  (correspondente  à  posição  de 
+um  caractere)  possui  um  único  "atributo",  podendo 
+portanto  exibir  apenas  2  cores.  Isso  significa  que 
+todo  jogo  precisa  ser  planejado  com  muito  cuidado 
+para  evitar  que  personagens  ou  objetos  com  cores 
+diferentes  ocupem  partes  de  um  mesmo  bloco  na 
+tela.  Quando  isso  acontece,  ocorre  uma  "colisão  de 
+cores"  (attribute  clash),  algo  que  nem  sempre  é  pos¬ 
+sível  evitar  dependendo  do  estilo  de  jogo.  Um  bom 
+exemplo  é  Three  Weeks  in  Paradise,  que  até  per¬ 
+mite  ao  jogador  escolher  se  prefere  usar  as  cores  do 
+personagem  ou  do  cenário  em  caso  de  conflito. 
+
+
+Jogo  “Three  Weeks  in  Paradise":  à  esquerda ,  com 
+opção  de  cores  do  personagem;  à  direita,  com 
+opção  de  cores  do  cenário 
+
+
+Tecnicamente,  essa  restrição  de  cores  do  ZX 
+Spectrum  pode  ser  visualizada  na  próxima  figura, 
+onde  os  caracteres  foram  impressos  na  tela  da  for¬ 
+ma  mais  colorida  possível. 
+
+Nos  E.U.A.,  uma  variante  mais  sofisticada  do 
+ZX  Spectrum  chegou  a  ser  lançada  pela  Timex  Sin¬ 
+
+
+clair,  uma  parceria  entre  as  empresas  Timex  Cor¬ 
+poration  e  Sinclair  Research.  O  hardware  do  TS2068 
+suportava  um  modo  adicional  de  vídeo  chamado 
+"Extended  Color",  que  ocupava  o  dobro  de  memória 
+para  a  área  de  vídeo  e  permitia  um  atributo  difer¬ 
+ente  para  cada  grupo  de  1x8  pixels.  Na  prática,  isso 
+fazia  uma  enorme  diferença,  oferecendo  uma  liber¬ 
+dade  gráfica  muito  maior,  como  ilustrado  na  figura 
+abaixo:  . 
+
+
+I 
+
+
+1L> 
+
+
+1 
+
+
+curiosiimdes 
+
+V^V^U^V^^ULr/Zrvlr/Uzi^d/ 
+
+
+Infelizmente  o  TS2068  fracassou  no  mercado 
+norte-americano,  por  isso  pouquíssimos  programas 
+chegaram  a  ser  desenvolvidos  para  ele.  Imagine  a 
+ótima  qualidade  visual  dos  jogos  que  poderiam  ter 
+sido  produzidos  caso  uma  plataforma  tão  popular 
+quanto  o  ZX  Spectrum  pudesse  magicamente  fazer 
+algo  parecido  com  o  hardware  do  TS2068... 
+
+À  Solução  Mágica 
+
+Até  certo  ponto,  é  possível  implementar  algo 
+muito  parecido  com  "Extended  Color"  no  ZX  Spec¬ 
+trum  sem  nenhuma  hardware  especial,  usando 
+apenas  técnicas  sofisticadas  de  programação.  Mas 
+primeiro  deve-se  entender  como  a  geração  de  ima¬ 
+gens  funciona. 
+
+Nos  antigos  monitores  e  TVs  do  tipo  CRT  ("Cath- 
+ode  Ray  Tube",  ou  Tubo  de  Raios  Catódicos),  a  ima¬ 
+gem  na  tela  é  produzida  por  um  feixe  de  elétrons 
+que  percorre  a  tela  da  esquerda  para  a  direita  "de¬ 
+senhando"  uma  linha  de  cada  vez,  de  cima  para 
+baixo,  até  montar  um  frame  completo.  Em  seguida, 
+esse  feixe  retorna  para  o  canto  superior  esquerdo  e 
+recomeça  a  geração  do  frame  seguinte,  repetindo  o 
+processo  50  ou  60  vezes  por  segundo  (50Hz  ou  60Hz) 
+dependendo  do  país. 
+
+
+Caminho  do  feixe  de  elétrons  na  geração 
+de  imagem  CRT 
+
+
+Enquanto  o  feixe  de  elétrons  percorre  a  tela,  a 
+ULA  do  ZX  Spectmm  encarrega-se  de  ler  os  dados 
+na  memória  de  vídeo  do  micro  e  informar  qual  a  cor 
+que  deve  ser  "desenhada"  no  ponto  (pixel)  seguinte. 
+Como  cada  caractere  tem  8  pixels  de  altura,  a  ima¬ 
+gem  do  caractere  leva  8  "passagens"  do  feixe  de 
+elétrons  para  ser  "desenhada". 
+
+
+- ► 
+
+- ■ - ► 
+
+_ ►  mm 
+
+(a) 
+
+(b> 
+
+- • — • - ► 
+
+(o)  (d) 
+
+• 
+
+• 
+
+m ^ 
+
+—m - • - ► 
+
+(e) 
+
+(f) 
+
+(a)  (h) 
+
+Geração  da  imagem  de  um  caractere 
+
+no  ZX  Spectrum 
+
+Uma  vez  que  existe  um  único  atributo  de 
+cores  para  cada  caractere,  em  cada  "passagem" 
+a  ULA  consulta  a  mesma  posição  de  memória 
+para  descobrir  qual  deve  ser  a  cor  do  desenho  e 
+do  fundo  daquele  caractere.  O  comportamento  da 
+ULA  não  pode  ser  alterado,  mas  exatamente  nesse 
+ponto  pode-se  usar  um  truque  teoricamente  muito 
+simples:  entre  uma  "passagem"  e  outra  do  feixe  de 
+elétrons,  basta  trocar  o  valor  dos  atributos  para  que 
+cada  linha  de  pixels  tenha  cores  diferentes! 
+
+Na  verdade  essa  técnica  não  é  nenhuma 
+novidade.  Conhecida  genericamente  como  “mul¬ 
+ticolor",  ela  foi  utilizada  pela  primeira  vez  pelo 
+famoso  programador  Jonathan  “Jo  ff  a"  Smith  no 
+jogo  "Hyper  Sports"  em  1985  e  difundida  pelo  tam¬ 
+bém  famoso  Dominic  Robinson,  que  utilizou  algo 
+semelhante  em  Uridium  no  ano  seguinte.  Porém 
+esse  truque  sempre  ficou  limitado  a  efeitos  visuais 
+em  telas  de  menus  e  créditos,  porque  utilizá-lo  para 
+qualquer  tarefa  mais  complexa  de  um  jogo  sempre 
+foi  considerado  praticamente  impossível. 
+
+> 
+
+
+ã 
+
+
+I 
+
+
+17 
+
+
+1 
+
+
+curiosiimdes 
+
+V^V^U^V^^ULr/Zrvlr/Uzi^d/ 
+
+
+À  esquerda,  efeito  multicolor  no  título  de  Hyper  Sports;  à 
+direita,  efeito  multicolor  no  título  de  Uridium. 
+
+
+O  problema  é  que,  na  prática,  as  dificuldades 
+técnicas  são  imensas.  O  código  para  substituir  cada 
+atributo  no  instante  exato  exige  uma  sincronização 
+perfeita  com  o  feixe  de  elétrons,  o  que  não  é  nada 
+fácil  considerando-se  os  atrasos  causados  por  con¬ 
+tenção  de  memória  e  as  diferenças  de  hardware  en¬ 
+tre  os  diversos  modelos  do  ZX  Spectmm.  Para  piorar, 
+um  mesmo  computador  pode  mudar  de  comporta¬ 
+mento  depois  que  ele  esquenta,  alterando  os  tem¬ 
+pos  das  interrupções  após  alguns  minutos  de  uso. 
+Além  disso,  o  feixe  de  elétrons  percorre  a  tela  tão 
+rápido  que  não  dá  tempo  de  processar  muita  coisa, 
+por  isso  só  dá  para  alterar  uma  parte  da  tela  dessa 
+forma.  Mesmo  assim,  o  processador  fica  tão  ocu¬ 
+pado  trocando  cores  durante  cada  frame  que  não 
+sobra  muito  tempo  para  executar  o  resto  do  jogo. 
+
+Por  conta  de  tantos  problemas,  até  agora  só 
+foram  produzidos  2  títulos  que  usam  a  técnica  mul¬ 
+ticolor  como  parte  do  próprio  jogo,  ambos  lançados 
+
+
+quase  ao  mesmo  tempo  na  primeira  semana  de 
+outubro  de  2011.  Um  deles  é  Bozx/e  do  autor  Po- 
+lomint,  projeto  do  qual  também  participei,  que  foi 
+codificado  em  apenas  uma  semana  e  baseia-se  no 
+clássico  game  Sokoban.  O  outro  é  Buzzsaw+  de  Ja- 
+son  “joefish”  Railton,  que  levou  dois  anos  para  ser 
+desenvolvido  e  baseia-se  no  desconhecido,  porém 
+divertidíssimo,  jogo  eletrônico  Cosmo  Gang  The 
+Puzzle. 
+
+Mas  peraí:  se  multicolor  é  tão  complicado, 
+como  Bozxle  foi  criado  em  apenas  uma  semana? 
+
+
+Mais  Fácil  Impossível! 
+
+Em  Bozxle,  o  segredo  da  produtividade  foi 
+uma  biblioteca  chamada  ZXodus  Engine,  lança¬ 
+da  por  Andrew  Owen  no  mês  anterior,  que  facilita 
+muito  esse  processo.  Essa  biblioteca  assume  o  con¬ 
+trole  de  uma  parte  na  tela,  realizando  as  trocas  de 
+cores  necessárias  durante  todos  os  frames  de  vídeo 
+para  garantir  que  os  gráficos  multicolor  sejam  con¬ 
+tinuamente  exibidos  nessa  área. 
+
+Para  utilizá-la,  o  desenvolvedor  deve  primeiro 
+criar  uma  coleção  de  "tiles"  (pequenas  imagens  col¬ 
+oridas  com  tamanho  de  1  óxl  6  pixels)  usando  algum 
+editor  gráfico  compatível  com  o  "Extended  Color"  da 
+Timex  Sinclair  (como  a  ferramenta  ZX  Paintbrush). 
+
+> 
+
+
+À  esquerda.  Multicolor  no  jogo  Bozxle;  à  direita,  Multicolor  no  jogo  Buzzsaw+ 
+
+
+ã 
+
+
+I 
+
+
+k 
+
+
+1 
+
+
+Üó 
+
+
+CURIOSIIMDES 
+
+V^V^U^V^^ULr/Zrvlií/Uzi^d/ 
+
+
+00 
+
+01 
+
+02 
+
+03 
+
+0M 
+
+05 
+
+0í 
+
+07 
+
+OS 
+
+09 
+
+10 
+
+11 
+
+12 
+
+13 
+
+1M 
+
+15 
+
+lí 
+
+17 
+
+1$ 
+
+19 
+
+20 
+
+21 
+
+22 
+
+23 
+
+2M 
+
+25 
+
+2í 
+
+27 
+
+2$ 
+
+29 
+
+30 
+
+31 
+
+32 
+
+33 
+
+3M 
+
+35 
+
+3í 
+
+37 
+
+3$ 
+
+39 
+
+M0 
+
+Ml 
+
+M2 
+
+M3 
+
+MM 
+
+M5 
+
+Mí 
+
+M7 
+
+MS 
+
+M9 
+
+50 
+
+51 
+
+52 
+
+53 
+
+5M 
+
+55 
+
+5<S 
+
+57 
+
+5S 
+
+59 
+
+<S0 
+
+<S1 
+
+Í2 
+
+Í3 
+
+ÍM 
+
+í5 
+
+íí 
+
+Í7 
+
+ÍS 
+
+Í9 
+
+70 
+
+71 
+
+72 
+
+73 
+
+7M 
+
+75 
+
+7<S 
+
+77 
+
+7S 
+
+79 
+
+SO 
+
+Numeração  de  posições  na  área  multicolor 
+
+
+Depois  disso,  durante  seu  programa  basta  executar 
+um  único  comando  POKE  especificando  um  desses 
+"tiles"  e  o  número  da  posição  desejada,  para  que 
+essa  imagem  seja  automaticamente  desenhada 
+por  ZXodus  na  tela. 
+
+Porém  toda  essa  facilidade  é  obtida  à  custa 
+de  certas  restrições.  ZXodus  consome  tanta  CPU  que 
+torna  os  programas  ó  vezes  mais  lentos  que  o  nor¬ 
+mal.  Ela  só  trabalha  com  imagens  estáticas,  que  po¬ 
+dem  demorar  mais  de  meio  segundo  para  aparecer 
+na  tela.  Existe  suporte  apenas  para  o  ZX  Spectrum 
+modelo  48K  e,  mesmo  assim,  o  sincronismo  não  é 
+perfeito,  por  isso  Bozxle  produz  uma  imagem  multi¬ 
+color  com  tremores  nas  laterais. 
+
+
+Essas  limitações  me 
+motivaram  a  desenvolver 
+uma  nova  biblioteca  mais 
+sofisticada,  sucessora  de 
+ZXodus.  Lançada  em  mar¬ 
+ço  de  2012  com  o  título  Bl- 
+FROST*  ENGINE,  ela  teve 
+aprovação  até  do  próprio 
+autor  de  ZXodus,  com  o 
+qual  passei  a  colaborar 
+desde  então  em  outros  pro¬ 
+jetos. 
+
+
+A  nova  biblioteca  BIFROST*  funciona  de  for¬ 
+ma  semelhante  à  ZXodus,  porém  com  diversas  van¬ 
+tagens.  Em  primeiro  lugar,  sua  implementação  é 
+muito  mais  eficiente,  consumindo  o  mínimo  possível 
+de  CPU,  o  que  permite  que  os  programas  fiquem 
+"apenas"  3,5  vezes  mais  lentos.  Ela  é  capaz  de  re¬ 
+alizar  animações  em  multicolor,  além  de  gráficos  es¬ 
+táticos  que  são  atualizados  em  metade  do  tempo  (a 
+próxima  versão  também  permitirá  fazer  alterações 
+instantâneas  direto  na  tela).  Além  disso,  suporta  to¬ 
+dos  os  modelos  oficiais  do  ZX  Spectrum,  graças  a 
+um  novo  mecanismo  de  sincronização  que  garan¬ 
+te  a  geração  de  imagens  multicolor  perfeitas  em 
+qualquer  situação.  Para  facilitar,  possui  interfaces 
+específicas  para  utilização  com  BASIC  interpretado, 
+
+compilador  ZX  BASIC,  As- 
+sembly  e  até  programas 
+em  C.  Enfim,  ela  fornece  to¬ 
+dos  os  recursos  necessários 
+para  produzir  jogos  com 
+gráficos  multicolor  anima¬ 
+dos,  comparáveis  à  Buzz- 
+saw+,  mas  com  um  tempo 
+de  desenvolvimento  reduz¬ 
+ido  como  em  Bozxle. 
+
+> 
+
+
+ã 
+
+
+Biblioteca  BIFROST*  ENGINE 
+
+
+1 
+
+
+O  Que  Vem  Por  Aí... 
+
+Até  agora  ainda  não  foi  lançado  mais  nen¬ 
+hum  jogo  multicolor,  embora  vários  autores  tenham 
+manifestado  interesse  em  BIFROST*.  Enquanto  isso, 
+eu  mesmo  comecei  a  desenvolver  alguns  novos  títu¬ 
+los  para  o  ZX  Spectrum  usando  essa  tecnologia.  Já 
+está  quase  pronto  Midnight  Riders  Fanclub,  um  jogo 
+de  quebra-cabeça  que  resolvi  criar  em  homenag¬ 
+em  aos  personagens  da  série  Left4Dead.  Também 
+está  bastante  adiantado  meu  trabalho  em  Zexed, 
+adaptação  do  clássico  Vexed  com  animações  de 
+monstrinhos  alienígenas.  E  isso  é  só  o  começo! 
+
+
+Acima,  versão  preliminar  de  “Midnight  Riders  Fanclub”; 
+abaixo,  versão  preliminar  de  Zexed 
+
+
+Para  quem  estiver  interessado  em  mais  in¬ 
+formações,  recomendo  ler  a  documentação  de  BI¬ 
+FROST*  que  explica  detalhadamente  esse  assunto. 
+Todos  os  programas  aqui  citados  estão  disponíveis 
+gratuitamente  em  World  of  Spectrum  no  endereço 
+WWW.WOrldofspectriJm.or9 
+
+Mas  afinal,  por  que  o  nome  "BIFROST"?  Na  mi¬ 
+tologia  nórdica  (como  nas  histórias  de  Thor),  Bifrôst  é 
+a  ponte  arco-íris  entre  o  reino  dos  deuses  (Asgard)  e 
+o  nosso  mundo  (Midgard).  Analogamente,  BIFROST* 
+ENGINE  faz  uma  "ponte"  para  a  geração  de  gráficos 
+multicolor,  funcionando  como  uma  camada  inter¬ 
+mediária  de  software  entre  o  controle  de  vídeo  e  os 
+programas  dos  jogos.  Nos  anos  80,  esse  tipo  de  ima¬ 
+gem  era  chamado  justamente  de  "Rainbow  Graph¬ 
+ics",  ou  seja,  gráficos  de  arco-íris. 
+
+#89 
+
+
+I 
+
+
+2D 

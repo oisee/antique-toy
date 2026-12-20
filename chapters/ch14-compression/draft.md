@@ -26,158 +26,9 @@ Suppose an effect needs 2 KB of data per frame. Store it compressed to 800 bytes
 
 ---
 
-## The Benchmark
-
-Introspec did not simply run each compressor on a few files and eyeball the results. He designed a corpus and measured systematically.
-
-### The corpus
-
-The test data totalled 1,233,995 bytes across five categories:
-
-- **Calgary corpus** --- the standard academic compression benchmark (text, binary, mixed)
-- **Canterbury corpus** --- a more modern academic standard
-- **30 ZX Spectrum graphics** --- loading screens, multicolour images, game screens
-- **24 music files** --- PT3 patterns, AY register dumps, sample data
-- **Miscellaneous ZX data** --- tilemaps, lookup tables, mixed demo data
-
-This mix matters. A compressor that excels on English text may struggle with ZX graphics, where long runs of zeros in the pixel area alternate with near-random attribute data. Testing on real Spectrum data --- the data you will actually compress --- is essential.
-
-### The results
-
-Ten tools. Measured on total compressed size (lower is better), decompression speed in T-states per output byte (lower is faster), and decompressor code size in bytes (smaller is better for size-coded productions).
-
-| Tool | Compressed (bytes) | Ratio | Speed (T/byte) | Decompressor Size | Notes |
-|------|-------------------|-------|-----------------|-------------------|-------|
-| **Exomizer** | 596,161 | 48.3% | ~250 | ~170 bytes | Best compression ratio |
-| **ApLib** | 606,833 | 49.2% | ~105 | 199 bytes | Good balance |
-| PuCrunch | 616,855 | 50.0% | --- | --- | Complex LZ alternative |
-| Hrust 1 | 613,602 | 49.7% | --- | --- | Relocatable stack depacker |
-| **Pletter 5** | 635,797 | 51.5% | ~69 | ~120 bytes | Fast + decent compression |
-| MegaLZ | 636,910 | 51.6% | ~130 | ~110 bytes | Revived by Introspec in 2019 |
-| **ZX7** | 653,879 | 53.0% | ~107 | **69 bytes** | Tiny decompressor |
-| **ZX0** | --- | ~52% | ~100 | **~70 bytes** | Successor to ZX7 |
-| **LZ4** | 722,522 | 58.6% | **~34** | ~100 bytes | Fastest decompression |
-| Hrum | --- | ~52% | --- | --- | Declared obsolete |
-
-Only Exomizer broke the 600,000-byte barrier across the full corpus. But Exomizer's decompression speed --- roughly 250 T-states per output byte --- makes it impractical for anything that needs to decompress during playback.
-
-### The tradeoff triangle
-
-Every compressor makes a tradeoff between three qualities:
-
-1. **Compression ratio** --- how small the compressed data gets
-2. **Decompression speed** --- how many T-states per output byte
-3. **Decompressor code size** --- how many bytes the decompression routine occupies
-
-You cannot have all three. Exomizer wins on ratio but is slow to decompress and has a large decompressor. LZ4 is the fastest to decompress but wastes 10 percentage points of compression ratio. ZX7 has a 69-byte decompressor but compresses less aggressively than Exomizer.
-
-Introspec's genius was to map these tradeoffs on a Pareto frontier --- a curve where no tool can improve on one dimension without losing on another. If a compressor is dominated on all three axes by another tool, it is obsolete. If it sits on the frontier, it is the right choice for some use case.
-
-<!-- figure: ch14_compression_tradeoff -->
-```mermaid id:ch14_the_tradeoff_triangle
-graph LR
-    SRC["Source Data<br>(raw bytes)"] --> EXO["Exomizer<br>48.3% ratio<br>~250 T/byte<br>170B decompressor"]
-    SRC --> APL["ApLib<br>49.2% ratio<br>~105 T/byte<br>199B decompressor"]
-    SRC --> PLT["Pletter 5<br>51.5% ratio<br>~69 T/byte<br>~120B decompressor"]
-    SRC --> ZX0["ZX0<br>~52% ratio<br>~100 T/byte<br>~70B decompressor"]
-    SRC --> LZ4["LZ4<br>58.6% ratio<br>~34 T/byte<br>~100B decompressor"]
-
-    EXO --> T1["Best ratio<br>Slowest decompression"]
-    LZ4 --> T2["Worst ratio<br>Fastest decompression"]
-    ZX0 --> T3["Smallest decompressor<br>Good all-around"]
-
-    style EXO fill:#fdd,stroke:#333
-    style LZ4 fill:#ddf,stroke:#333
-    style ZX0 fill:#dfd,stroke:#333
-    style T1 fill:#fdd,stroke:#933
-    style T2 fill:#ddf,stroke:#339
-    style T3 fill:#dfd,stroke:#393
-```
-
-> **The tradeoff:** Smaller compressed size = slower decompression. No compressor wins on all three axes (ratio, speed, decompressor size). Choose based on your use case: Exomizer for one-time loads, LZ4 for real-time streaming, ZX0 for size-coded intros.
-
-His practical recommendations are crisp:
-
-- **Maximum compression, speed irrelevant:** Exomizer. Use for one-time decompression at load time --- loading screens, level data, anything you unpack once into a buffer and use repeatedly.
-- **Good compression, moderate speed (~105 T/byte):** ApLib. A solid general-purpose choice when you need decent ratio and can afford ~105 T-states per byte.
-- **Fast decompression (~69 T/byte):** Pletter 5. When you need to decompress during gameplay or between scenes and cannot afford Exomizer's sluggish unpacking.
-- **Fastest decompression (~34 T/byte):** LZ4. The only choice for real-time streaming --- decompressing data as you play it back. At 34 T-states per output byte, LZ4 can decompress over 2,000 bytes per frame. That is a 2 KB/frame data pipe.
-- **Smallest decompressor (69--70 bytes):** ZX7 or ZX0. When the decompressor itself must be tiny --- in 256-byte, 512-byte, or 1K intros where every byte of code counts.
-
-Let these numbers guide your decisions. There is no universally "best" compressor. There is only the best compressor for your specific constraints.
-
----
-
-## How LZ Compression Works
-
-All of the compressors in the table above belong to the Lempel-Ziv family. Understanding the core idea helps you predict which data compresses well and which does not.
-
-LZ compression replaces repeated byte sequences with back-references. A match says: "copy N bytes from position P bytes back in the already-decoded stream." The compressed stream alternates between **literals** (raw bytes with no useful match) and **matches** (offset + length pairs that reference earlier output).
-
-![LZ compression: a byte stream with literals and back-references. Repeated sequences are replaced by (offset, length) tokens, reducing the stream from 16 bytes to 10 tokens.](../../illustrations/output/ch14_lz_algorithm.png)
-
-The differences between compressors come down to encoding: how many bits for the offset, how many for the length, how to signal literal vs match. Exomizer uses sophisticated variable-length bit-level codes that compress tightly but require careful bit-extraction to decode --- hence the ~250 T-states per byte. LZ4 uses byte-aligned tokens that the Z80 processes with simple shifts and masks --- hence ~34 T-states per byte at the cost of 10 percentage points of ratio. ZX0 uses single-bit flags (0 = literal, 1 = match) with Elias interlaced codes for lengths, hitting a sweet spot between size and speed.
-
-ZX Spectrum data compresses well because it has structure: large areas of identical bytes (black backgrounds, blank attributes), repeated patterns (tiles, fonts, UI), and correlated pixel data at regular offsets. Music compresses well too --- PT3 patterns are full of repeated note sequences and empty rows. What compresses poorly: random data, already-compressed data, and very short files where encoding overhead exceeds savings.
-
----
-
-## ZX0 --- The Size Coder's Choice
-
-ZX0, created by Einar Saukas, is the spiritual successor to ZX7 and has become the default compressor for modern ZX Spectrum development. It deserves special attention.
-
-### Why ZX0 exists
-
-ZX7 was already remarkable: a 69-byte decompressor that achieved respectable compression ratios. But Saukas saw room for improvement. ZX0 uses an optimal parsing algorithm --- it does not just find good matches, it finds the *best possible sequence* of matches and literals for the entire file. The result is compression ratios close to much larger compressors, with a decompressor that stays in the 70-byte range.
-
-### The decompressor
-
-The Z80 decompressor for ZX0 is hand-optimised assembly, designed specifically for the Z80's instruction set. It exploits the Z80's flag register, its block transfer instructions, and the exact timing of conditional jumps to squeeze maximum functionality into minimum bytes. Here is the kind of code we are talking about:
-
-```z80 id:ch14_the_decompressor
-; ZX0 decompressor — standard version
-; HL = source (compressed data)
-; DE = destination (output buffer)
-; Uses: AF, BC, DE, HL
-dzx0_standard:
-        ld      bc, $ffff       ; initial offset = -1
-        push    bc
-        inc     bc              ; BC = 0 (literal length counter)
-        ld      a, $80          ; bit buffer: only flag bit set
-dzx0s_literals:
-        call    dzx0s_elias     ; read literal length
-        ldir                    ; copy literals
-        add     a, a            ; read flag bit
-        jr      c, dzx0s_new_offset
-        call    dzx0s_elias     ; read match length
-        ex      (sp), hl        ; retrieve offset from stack
-        push    hl              ; put it back
-        add     hl, de          ; calculate match address
-        ldir                    ; copy match
-        add     a, a            ; read flag bit
-        jr      nc, dzx0s_literals
-dzx0s_new_offset:
-        ; ... offset decoding continues ...
-```
-
-Every instruction pulls double duty. The accumulator serves as both a bit buffer and a working register. The stack holds the last-used offset for repeated matches. The LDIR instruction handles both literal copying and match copying, keeping the code small.
-
-At roughly 70 bytes, the entire decompressor fits in less space than a single ZX Spectrum character row. For a 256-byte intro, that leaves 186 bytes for everything else --- the effect, the animation, the music. For a 4K intro, 70 bytes is negligible overhead. This is why ZX0 has become ubiquitous.
-
-### When to use ZX0
-
-- **256-byte to 1K intros:** The tiny decompressor is essential. Every byte saved on the decompressor is a byte available for content.
-- **4K intros:** ZX0 can decompress 4,096 bytes into 15--30 KB of code and data. SerzhSoft's Megademica (1st place, Revision 2019) used this exact strategy to fit what reviewers called "a full new-school demo" into a 4K intro.
-- **General demo and game development:** When you need a solid all-around compressor with a small footprint. ZX0 is not the fastest decompressor, but it is fast enough for one-time decompression at load time, and its ratio is competitive with tools that have much larger decompressors.
-- **RED REDUX** (2025) used the newer ZX2 variant (also by Saukas) to achieve the remarkable feat of including Protracker music in a 256-byte intro.
-
-ZX0 is not the right choice for real-time streaming (use LZ4) or for maximum compression at any cost (use Exomizer). But for the vast majority of ZX Spectrum projects, it is the correct default.
-
----
-
 ## RLE and Delta Coding
 
-Not everything needs a full LZ compressor. Two simpler techniques handle specific data types more effectively.
+Start with the two simplest ideas. Neither needs a general-purpose packer, and each handles one kind of data very well.
 
 ### RLE: Run-Length Encoding
 
@@ -272,9 +123,239 @@ RLE also benefits from **data transposition**: if your data is a 2D block (e.g.,
 
 ### Delta coding: store what changed
 
-Delta coding stores differences between consecutive values rather than absolute values. Two animation frames that are 90% identical? Store only the changed bytes --- a list of (position, new_value) pairs. If only 691 bytes differ out of 6,912, the delta is 2,073 bytes (3 bytes per change) instead of a full frame. Apply LZ on top of the delta stream and it compresses further --- the difference stream has more zeros and repeated small values than raw frame data.
+Delta coding stores differences between consecutive values rather than absolute values. Two animation frames that are 90% identical? Store only the changed bytes --- a list of (position, new_value) pairs. If only 691 bytes differ out of 6,912, the delta is 2,073 bytes (3 bytes per change) instead of a full frame. Apply an LZ packer (the next section) on top of the delta stream and it compresses further --- the difference stream has more zeros and repeated small values than raw frame data.
 
 The Break Space Magen Fractal exploits this: 122 frames at 6,912 bytes each, compressed to 10,512 bytes total, because each frame differs from the previous by a small amount. Delta + LZ is the standard pipeline for multi-frame animations, scrolling tilemaps, and sprite animations where the figure changes pose but the background stays fixed.
+
+---
+
+## How LZ Compression Works
+
+Every general-purpose compressor in this chapter belongs to the Lempel-Ziv family. Understanding the core idea helps you predict which data compresses well and which does not.
+
+LZ compression replaces repeated byte sequences with back-references. A match says: "copy N bytes from position P bytes back in the already-decoded stream." The compressed stream alternates between **literals** (raw bytes with no useful match) and **matches** (offset + length pairs that reference earlier output).
+
+![LZ compression: a byte stream with literals and back-references. Repeated sequences are replaced by (offset, length) tokens, reducing the stream from 16 bytes to 10 tokens.](../../illustrations/output/ch14_lz_algorithm.png)
+
+The differences between compressors come down to encoding: how many bits for the offset, how many for the length, how to signal literal vs match. Exomizer uses sophisticated variable-length bit-level codes that compress tightly but require careful bit-extraction to decode --- hence the ~250 T-states per byte. LZ4 uses byte-aligned tokens that the Z80 processes with simple shifts and masks --- hence ~34 T-states per byte at the cost of 10 percentage points of ratio. ZX0 uses single-bit flags (0 = literal, 1 = match) with Elias interlaced codes for lengths, hitting a sweet spot between size and speed.
+
+ZX Spectrum data compresses well because it has structure: large areas of identical bytes (black backgrounds, blank attributes), repeated patterns (tiles, fonts, UI), and correlated pixel data at regular offsets. Music compresses well too --- PT3 patterns are full of repeated note sequences and empty rows. What compresses poorly: random data, already-compressed data, and very short files where encoding overhead exceeds savings.
+
+---
+
+## The MegaLZ Revival
+
+One LZ packer shows especially clearly what is format and what is implementation. MegaLZ (LVD, 2005) was the first Spectrum compressor to use an optimal parser, with Elias gamma codes and a slightly larger window than its contemporary Pletter 5. In his 2017 benchmark (below), Introspec declared it "morally obsolete." Two years later, he resurrected it himself.
+
+The insight: the compression *format* and the *decompressor implementation* are separable problems. MegaLZ's format was good. What was bad was the Z80 decompressor. Introspec wrote two new ones:
+
+- **Compact:** 92 bytes, ~98 T-states per byte
+- **Fast:** 234 bytes, ~63 T-states per byte --- faster than three consecutive LDIRs
+
+With these decompressors, MegaLZ "handily beats Pletter 5 and ZX7" on the combined ratio-plus-speed metric. The lesson: do not assume a compressor is dead. The format is the hard part. The decompressor is Z80 code, and Z80 code can always be rewritten.
+
+The revival lasted two years. The next section is about the packer that overtook it on ratio, speed and decompressor size at once --- and whose author applied the same lesson, shipping one format with four decompressors.
+
+---
+
+## ZX0 --- The Size Coder's Choice
+
+ZX0, created by Einar Saukas, is the spiritual successor to ZX7 and has become the default compressor for modern ZX Spectrum development. It deserves special attention.
+
+### Why ZX0 exists
+
+ZX7 was already remarkable: a 69-byte decompressor that achieved respectable compression ratios. But Saukas saw room for improvement. ZX0 uses an optimal parsing algorithm --- it does not just find good matches, it finds the *best possible sequence* of matches and literals for the entire file. The result is compression ratios close to much larger compressors, with a standard decompressor of 68 bytes. It was released in 2021.
+
+### The decompressor
+
+The Z80 decompressor for ZX0 is hand-optimised assembly, designed specifically for the Z80's instruction set. It exploits the Z80's flag register, its block transfer instructions, and the exact timing of conditional jumps to squeeze maximum functionality into minimum bytes. Here is the kind of code we are talking about:
+
+```z80 id:ch14_the_decompressor
+; ZX0 decompressor — standard version
+; HL = source (compressed data)
+; DE = destination (output buffer)
+; Uses: AF, BC, DE, HL
+dzx0_standard:
+        ld      bc, $ffff       ; initial offset = -1
+        push    bc
+        inc     bc              ; BC = 0 (literal length counter)
+        ld      a, $80          ; bit buffer: only flag bit set
+dzx0s_literals:
+        call    dzx0s_elias     ; read literal length
+        ldir                    ; copy literals
+        add     a, a            ; read flag bit
+        jr      c, dzx0s_new_offset
+        call    dzx0s_elias     ; read match length
+        ex      (sp), hl        ; retrieve offset from stack
+        push    hl              ; put it back
+        add     hl, de          ; calculate match address
+        ldir                    ; copy match
+        add     a, a            ; read flag bit
+        jr      nc, dzx0s_literals
+dzx0s_new_offset:
+        ; ... offset decoding continues ...
+```
+
+Every instruction pulls double duty. The accumulator serves as both a bit buffer and a working register. The stack holds the last-used offset for repeated matches. The LDIR instruction handles both literal copying and match copying, keeping the code small.
+
+At 68 bytes, the entire decompressor fits in less space than a single ZX Spectrum character row. For a 256-byte intro, that leaves 188 bytes for everything else --- the effect, the animation, the music. For a 4K intro, 68 bytes is negligible overhead. This is why ZX0 has become ubiquitous.
+
+The same compressed file can be unpacked by any of four decompressors from the ZX0 repository, which trade size for speed by unrolling loops:
+
+| Decompressor | Size | Speed relative to Standard |
+|--------------|-----:|----------------------------|
+| Standard | 68 bytes | --- |
+| Turbo | 126 bytes | about 21% faster |
+| Fast | 187 bytes | about 25% faster |
+| Mega | 673 bytes | about 28% faster |
+
+You choose the decompressor at link time, not at compression time: pack once, and decide later whether 58 bytes are worth a fifth off the unpacking time.
+
+### When to use ZX0
+
+- **256-byte to 1K intros:** The tiny decompressor is essential. Every byte saved on the decompressor is a byte available for content.
+- **4K intros:** ZX0 can decompress 4,096 bytes into 15--30 KB of code and data. Packing the whole intro behind a tiny depacker is the strategy that let SerzhSoft's Megademica (1st place, Revision 2019 --- two years before ZX0) fit what reviewers called "a full new-school demo" into 4K.
+- **General demo and game development:** When you need a solid all-around compressor with a small footprint. ZX0 is not the fastest decompressor, but at about 75 T-states per byte (about 60 with Turbo) it is fast enough for anything short of per-frame streaming, and its ratio matches tools with much larger and slower decompressors.
+- **RED REDUX** (2025) used the newer ZX2 variant (also by Saukas) to achieve the remarkable feat of including Protracker music in a 256-byte intro.
+
+ZX0 is not the right choice for real-time streaming (use LZ4) or for maximum compression at any cost (Shrinkler, if you can wait for it). But for the vast majority of ZX Spectrum projects, it is the correct default.
+
+---
+
+## The Benchmark
+
+We have met RLE, the LZ idea, and two packers. Now the numbers. Introspec did not simply run each compressor on a few files and eyeball the results. He designed a corpus and measured systematically.
+
+### The corpus
+
+The test data totalled 1,233,995 bytes across five categories:
+
+- **Calgary corpus** --- the standard academic compression benchmark (text, binary, mixed)
+- **Canterbury corpus** --- a more modern academic standard
+- **30 ZX Spectrum graphics** --- loading screens, multicolour images, game screens
+- **24 music files** --- PT3 patterns, AY register dumps, sample data
+- **Miscellaneous ZX data** --- tilemaps, lookup tables, mixed demo data
+
+This mix matters. A compressor that excels on English text may struggle with ZX graphics, where long runs of zeros in the pixel area alternate with near-random attribute data. Testing on real Spectrum data --- the data you will actually compress --- is essential.
+
+### The results
+
+Measured on total compressed size (lower is better), decompression speed in T-states per output byte (lower is faster), and decompressor code size in bytes (smaller is better for size-coded productions). The 2017 article is the base; the table adds what came after it --- ZX0 (2021) with two of its decompressors, and Shrinkler --- sorted by ratio.
+
+| Tool | Compressed (bytes) | Ratio | Speed (T/byte) | Decompressor Size | Notes |
+|------|-------------------|-------|-----------------|-------------------|-------|
+| **Shrinkler** | 548,324 | 44.4% | ~6,200 | 209 bytes | Best ratio, by far the slowest (our measurement; reported as ~44.5%, ~10,000 T/byte) |
+| **ZX0** | 592,694 | 48.0% | ~75 | **68 bytes** | Standard decompressor |
+| **ZX0 Turbo** | 592,694 | 48.0% | ~60 | 126 bytes | Same compressed data, unrolled decompressor |
+| **Exomizer** | 596,161 | 48.3% | ~250 | ~170 bytes | Wins on some files, loses on others |
+| ApLib | 606,833 | 49.2% | ~105 | 199 bytes | |
+| Hrust 1 | 613,602 | 49.7% | ~120 | ~250 bytes | Relocatable stack depacker |
+| PuCrunch | 616,855 | 50.0% | --- | --- | Complex LZ alternative |
+| Pletter 5 | 635,797 | 51.5% | ~69 | ~120 bytes | |
+| MegaLZ | 636,910 | 51.6% | ~130 | ~110 bytes | 2019 decompressors: 92 bytes at ~98 T, 234 bytes at ~63 T |
+| Hrum | 641,658 | 52.0% | ~97 | 119 bytes | |
+| ZX7 | 653,879 | 53.0% | ~107 | 69 bytes | Predecessor of ZX0 |
+| **LZ4** | 722,522 | 58.6% | **~34** | ~100 bytes | Fastest decompression |
+
+> **Where the numbers come from.** The compressed sizes for the 2017 tools are from Introspec's article. The ZX0 and ZX0 Turbo rows, the exact Hrum size, and the speed and decompressor size of Hrum and Hrust 1 were supplied by Einar Saukas (December 2026), who cites the comparison Introspec posted on the CPCWiki forum when ZX0 was released. Einar Saukas is the author of ZX0, so we did not take the new rows on trust: the next section re-runs the benchmark. Earlier versions of this chapter gave ZX0 as "~52%, ~100 T/byte", which was wrong by any measure.
+
+In 2017 only Exomizer broke the 600,000-byte barrier, and it paid for that with roughly 250 T-states per output byte. ZX0 packs the same corpus slightly smaller and unpacks it more than three times faster, with a decompressor less than half the size.
+
+### Checking it ourselves
+
+Introspec published his test files with the 2017 article (`compression2017.7z`), and the 77 files in its corpus folders add up to exactly the 1,233,995 bytes he reports. We packed all of them with current builds of every packer we could compile, assembled each Z80 depacker from its published source with sjasmplus, ran it in `mze` on every file that fits in a 64K machine together with its packed form (69 of the 77; the eight largest are counted for size only), counted T-states from the CALL to the RET, and compared every output with the original byte for byte.
+
+| Format (packer) | Packed (bytes) | Ratio | Z80 depacker | Bytes | T/byte |
+|-----------------|---------------:|------:|--------------|------:|-------:|
+| Shrinkler (`-d -9`) | 548,324 | 44.4% | Madram/OVL "recall" | 209 + 2.5 KB tables | 6,228 |
+| ZX0 (2.2) | 592,694 | 48.0% | Standard | 68 | 74.6 |
+| | | | Turbo | 126 | 59.0 |
+| | | | Fast | 187 | 56.0 |
+| | | | Mega | 673 | 53.6 |
+| Exomizer (3.1.3, `raw -P0`) | 593,586 | 48.1% | `deexo`, Metalbrain et al. | 169 + 156-byte table | 273 |
+| ApLib (apultra 1.4.8) | 601,117 | 48.7% | spke, size-optimised | 139 | 126 |
+| | | | spke, speed-optimised | 235 | 81 |
+| | | | Metalbrain | 156 | 161 |
+| ZX7 | 653,879 | 53.0% | Standard | 69 | 107.5 |
+| | | | Turbo | 88 | 81.3 |
+| LZ4 (1.9.4, `-16`) | 722,512 | 58.6% | spke | 103 | 34.9 |
+
+What the re-run shows:
+
+- **The ZX0 row is exact.** 592,694 bytes, to the byte; 74.6 T/byte against the reported ~75; Turbo 59.0 against ~60; decompressors of 68 and 126 bytes. ZX7 and LZ4 also land on the 2017 figures (653,879 bytes exactly, 107.5 T/byte; 722,512 bytes against 722,522, 34.9 T/byte).
+- **ZX0 is ahead of Exomizer on this corpus, narrowly.** Today's Exomizer is better than the 2017 one (593,586 bytes against 596,161) and ZX0 still beats it by 892 bytes, winning on 47 of the 77 files. Exomizer wins on most of the text and binary files (11 of 13), ZX0 on most of the Spectrum files (45 of 64). Exomizer unpacked 3.7 times slower.
+- **ApLib has improved too, and is still behind.** apultra packs the corpus 5,716 bytes smaller than the 2017 ApLib packer, to 48.7%. ZX0 is smaller on all 30 graphics files and 22 of the 24 music files, and its depackers are smaller and faster at each size point (68 bytes at 75 T against 139 at 126; 126 at 59 against 235 at 81).
+- **Shrinkler's ratio is as reported, its speed is better than reported.** 44.4% (44.2% with its `-b` option and a 202-byte depacker), smaller than ZX0 on every one of the 77 files. The current 209-byte depacker needed about 6,200 T-states per byte, not ~10,000 --- still 83 times slower than standard ZX0, and it needs about 2.5 KB of work area for its probability tables.
+- **Not re-run:** Hrum, Hrust 1, MegaLZ and Pletter 5. Their packers are in the 2017 archive only as Windows programs; those rows of the table above remain as published and as reported.
+
+To see how much depends on the choice of files, we repeated the test on a second corpus of our own: 83 files, 967,273 bytes --- the 18 Calgary and 11 Canterbury files cut to their first 24,576 bytes, the 30 top-voted standard pictures on ZX-Art, and 24 Pro Tracker 3 modules from the Vortex Tracker test set.
+
+| | Calgary | Canterbury | ZX-Art screens | PT3 music | All | T/byte |
+|---|---:|---:|---:|---:|---:|---:|
+| Exomizer | 37.6% | 33.2% | 78.3% | 33.9% | 44.9% | 295 |
+| ZX0 | 38.5% | 34.4% | 78.3% | 32.7% | 45.3% | 81 (Turbo 64) |
+| ApLib | 37.9% | 33.8% | 80.4% | 33.1% | 45.5% | 131 / 85 |
+| ZX7 | 44.0% | 39.2% | 81.2% | 37.2% | 50.0% | 118 |
+| LZ4 | 48.2% | 44.1% | 89.2% | 44.9% | 55.6% | 37 |
+
+Here Exomizer comes out 1.0% ahead of ZX0 in total: this corpus is 65% text and binary data, where Exomizer won 23 of 29 files, while ZX0 won all 24 music modules and the two split the screens 15 to 15. So "ZX0 compresses better than Exomizer" is true of Introspec's Spectrum-heavy corpus and not of every corpus; "sometimes better, sometimes worse, depending on the file" is the accurate statement, and the two are never more than about a percentage point apart. Everything else --- the ordering of the other packers, the speed ratios, the decompressor sizes --- is the same on both corpora. The speeds are a little lower here (ZX0 Standard 81 T/byte) because the data is different; per file, ZX0 Standard ranged from 21 T/byte on almost incompressible data to 115.
+
+### The tradeoff triangle
+
+Every compressor makes a tradeoff between three qualities:
+
+1. **Compression ratio** --- how small the compressed data gets
+2. **Decompression speed** --- how many T-states per output byte
+3. **Decompressor code size** --- how many bytes the decompression routine occupies
+
+You cannot have all three. Shrinkler wins on ratio but needs about six thousand T-states for every byte it produces. LZ4 is the fastest to decompress but gives up 10 percentage points of compression ratio. ZX0 has the smallest decompressor and sits close to the best ratio, but it is neither the tightest nor the fastest.
+
+Introspec's genius was to map these tradeoffs on a Pareto frontier --- a curve where no tool can improve on one dimension without losing on another. If a compressor is dominated on all three axes by another tool, it is obsolete. If it sits on the frontier, it is the right choice for some use case.
+
+<!-- figure: ch14_compression_tradeoff -->
+```mermaid id:ch14_the_tradeoff_triangle
+graph LR
+    SRC["Source Data<br>(raw bytes)"] --> SHR["Shrinkler<br>44.4% ratio<br>~6,200 T/byte<br>209B decompressor"]
+    SRC --> ZX0["ZX0<br>48.0% ratio<br>~75 T/byte<br>68B decompressor"]
+    SRC --> ZXT["ZX0 Turbo<br>48.0% ratio<br>~60 T/byte<br>126B decompressor"]
+    SRC --> LZ4["LZ4<br>58.6% ratio<br>~34 T/byte<br>~100B decompressor"]
+
+    SHR --> T1["Best ratio<br>Slowest decompression"]
+    ZX0 --> T3["Smallest decompressor<br>Good all-around"]
+    ZXT --> T4["Same ratio<br>Larger but faster decompressor"]
+    LZ4 --> T2["Worst ratio<br>Fastest decompression"]
+
+    style SHR fill:#fdd,stroke:#333
+    style LZ4 fill:#ddf,stroke:#333
+    style ZX0 fill:#dfd,stroke:#333
+    style ZXT fill:#dfd,stroke:#333
+    style T1 fill:#fdd,stroke:#933
+    style T2 fill:#ddf,stroke:#339
+    style T3 fill:#dfd,stroke:#393
+    style T4 fill:#dfd,stroke:#393
+```
+
+> **The tradeoff:** Smaller compressed size = slower decompression. No compressor wins on all three axes (ratio, speed, decompressor size). Choose based on your use case: Shrinkler when only size matters, LZ4 for real-time streaming, ZX0 for nearly everything in between.
+
+### What the frontier looks like now
+
+In 2017 the frontier had a tool for each niche: Exomizer for maximum ratio, ApLib for balance, Pletter 5 for fast unpacking, ZX7 for the smallest decompressor, LZ4 for streaming. Read the table again with ZX0 in it:
+
+- **ApLib, Hrust 1, Hrum, ZX7 and MegaLZ** are each behind ZX0 on all three axes at once in this table --- worse ratio, slower, larger decompressor. Our re-run confirms it for ZX7 and for ApLib (the latter by a smaller margin on ratio once it has a modern packer); the other three we could not re-run. (MegaLZ's 2019 decompressors are 92 bytes at ~98 T and 234 bytes at ~63 T; ZX0 offers 68 bytes at ~75 T and 126 bytes at ~60 T, with a ratio 3.6 points better.)
+- **Pletter 5** is the near miss: about 6 T/byte faster than standard ZX0, but 3.5 points worse on ratio, and ZX0 Turbo is faster again for six more bytes of decompressor.
+- **Exomizer** stays relevant. Its ratio is within half a percentage point of ZX0's on either corpus --- just behind on Introspec's, ahead on ours --- and on text and binary data it usually wins. The price is unpacking more than three times slower.
+- **LZ4** keeps the fast end to itself.
+- **Shrinkler** extends the frontier at the other end: a ratio nothing else here approaches, at a speed nearly two orders of magnitude below ZX0's.
+
+This is also how Einar Saukas summarised Introspec's updated comparison to us: since ZX0, the older general-purpose packers are obsolete for new work, with Exomizer the exception. We could not read that post ourselves, but what we measured agrees with it. So the practical recommendations are short:
+
+- **The default:** ZX0. Loading screens, level data, code, tables --- anything unpacked at load time or between scenes.
+- **Same data, less time:** ZX0 Turbo. 58 more bytes of decompressor, 21% faster.
+- **Fastest decompression (~34 T/byte):** LZ4. The only choice for real-time streaming --- decompressing data as you play it back. At 34 T-states per output byte, LZ4 can decompress over 2,000 bytes per frame. That is a 2 KB/frame data pipe.
+- **Maximum compression, time irrelevant:** Shrinkler. At ~6,200 T/byte a kilobyte takes just under two seconds at 3.5 MHz and a full screen about twelve, and the depacker wants 2.5 KB of scratch memory. That is acceptable once, behind a title, and nowhere else.
+- **A middle step:** pack with Exomizer as well as ZX0 and keep whichever is smaller, file by file, if ~270--300 T/byte is acceptable where it is unpacked. On code and text it is usually Exomizer; on Spectrum graphics and music it is usually ZX0.
+
+There is still no universally "best" compressor --- only fewer of them worth considering than there used to be.
 
 ---
 
@@ -377,7 +458,7 @@ The decision tree: (1) Can you generate it from a formula in fewer bytes than co
 | Bitmap font data | Separate bit-planes, or store as 1-bit + RLE | Lots of zero bytes in descenders |
 | Particle positions | Sort by one axis, then delta-encode each axis | Sorted order maximises delta compression |
 
-The key insight: **every byte you save with a free pre-transform is a byte you do not need a more expensive packer to save**. Transpose + delta + Pletter 5 (fast decompressor) often beats raw Exomizer (slow decompressor) on structured data. You get a better ratio *and* faster decompression.
+The key insight: **every byte you save with a free pre-transform is a byte you do not need a more expensive packer to save**. Transpose + delta + ZX0 (fast decompressor) often beats raw Exomizer (slow decompressor) on structured data. You get a better ratio *and* faster decompression.
 
 ---
 
@@ -446,7 +527,7 @@ compressed_screen:
 
 ![ZX0 decompression demo -- a compressed loading screen unpacked to video memory in real time](../../build/screenshots/ch14_decompress.png)
 
-Use sjasmplus's DISPLAY directive to print size information during assembly. Always know exactly how large your compressed data is --- the difference between ZX0 and Exomizer on a single loading screen can be 400 bytes, and over 8 scenes that adds up.
+Use sjasmplus's DISPLAY directive to print size information during assembly. Always know exactly how large your compressed data is --- the choice of packer, or of the pre-transform in the next section, can move a single loading screen by several hundred bytes, and over 8 scenes that adds up.
 
 ### Reorder the screen first: RCS
 
@@ -475,6 +556,8 @@ We measured it on thirteen loading screens of the games discussed in Chapter 8, 
 
 Every one of the thirteen gained more than 100 bytes; the median saving is 372 bytes. A screen captured from Eager went from 854 to 629 bytes.
 
+The 30 ZX-Art pictures of this chapter's second benchmark corpus are a harder case --- dense, dithered competition artwork that ZX0 only gets down to 78% --- and the result is the same: every one came out smaller with RCS, by 267 to 995 bytes (162,372 bytes in total without it, 145,962 with it, 10.1% saved). Exomizer without RCS needed 162,324 bytes for the same pictures, and RCS + ZX0 beat it on all 30. The 19 plain screens in Introspec's corpus behave the same way: 284 to 748 bytes saved on each, 11.7% in total.
+
 **When it does not help.** We ran the same comparison on the 21 screens this book's own examples leave on the display (fills, stripes, plasma, a wireframe cube, scrolling text). These are generated patterns that ZX0 already squeezes to between 7 and 778 bytes. Nine came out the same size, eight smaller (the wireframe cube by 128 bytes, the dot scroller by 75), and four larger, by 3 to 17 bytes; a screen captured from the Rain demo grew from 193 to 211. The losers were already tiny after ZX0 --- a single line of scrolling text, a repeated fill pattern --- and reordering by cell only breaks up runs that were already long. RCS is for real artwork laid out on the character grid, which is what most loading screens and game screens are. When in doubt, compress both ways in the Makefile and keep the smaller.
 
 **What the decoder costs.** The reordering has to be undone on the Spectrum. The RCS repository offers several decoders; we assembled them with sjasmplus and timed a full screen in `mze`:
@@ -500,32 +583,19 @@ Against savings of 110 to 775 bytes per screen, a 44-byte decoder pays for itsel
 
 ### Choosing the right compressor
 
-Ask in order: (1) Size-coded intro? ZX0/ZX7 --- the 69--70 byte decompressor is non-negotiable. (2) Real-time streaming? LZ4 --- nothing else is fast enough. (3) One-time load? Exomizer --- maximum ratio, speed irrelevant. (4) Need a balance? ApLib or Pletter 5, both on the Pareto frontier. (5) Data full of identical runs? Custom RLE. (6) Sequential animation frames? Delta coding first, then LZ. (7) A full Spectrum screen drawn on the character grid? RCS first (we measured it with ZX0; RCS's documentation recommends it before any compressor).
-
----
-
-## The MegaLZ Revival
-
-In 2017, Introspec declared MegaLZ "morally obsolete." Two years later, he resurrected it himself.
-
-The insight: the compression *format* and the *decompressor implementation* are separable problems. MegaLZ's format was good --- the first Spectrum compressor to use an optimal parser (LVD, 2005), with Elias gamma codes and a slightly larger window than Pletter 5. What was bad was the Z80 decompressor. Introspec wrote two new ones:
-
-- **Compact:** 92 bytes, ~98 T-states per byte
-- **Fast:** 234 bytes, ~63 T-states per byte --- faster than three consecutive LDIRs
-
-With these decompressors, MegaLZ "handily beats Pletter 5 and ZX7" on the combined ratio-plus-speed metric. The lesson: do not assume a compressor is dead. The format is the hard part. The decompressor is Z80 code, and Z80 code can always be rewritten.
+Ask in order: (1) Size-coded intro? ZX0 --- the 68-byte decompressor is non-negotiable. (2) Real-time streaming? LZ4 --- nothing else is fast enough. (3) One-time load where every byte counts and seconds do not? Shrinkler --- maximum ratio, ~6,200 T/byte. (4) Need a balance? ZX0, or ZX0 Turbo when the unpacking time shows. (5) Data full of identical runs? Custom RLE. (6) Sequential animation frames? Delta coding first, then LZ. (7) A full Spectrum screen drawn on the character grid? RCS first (we measured it with ZX0; RCS's documentation recommends it before any compressor).
 
 ---
 
 ## What the Numbers Mean in Practice
 
-**4K intro:** 4,096 bytes total. ZX0 decompressor: ~70 bytes. Engine + music + effects: ~2,400 bytes. That leaves ~1,626 bytes for compressed data, which decompress to ~3,127 bytes of raw assets. SerzhSoft's Megademica (1st place, Revision 2019) compressed tunnel effects, transitions, AY music, and rapid scene changes into exactly 4,096 bytes. It was nominated for Outstanding Technical Achievement at the Meteoriks.
+**4K intro:** 4,096 bytes total. ZX0 decompressor: 68 bytes. Engine + music + effects: ~2,400 bytes. That leaves ~1,628 bytes for compressed data, which at the benchmark's average ratio decompress to ~3,400 bytes of raw assets. SerzhSoft's Megademica (1st place, Revision 2019) compressed tunnel effects, transitions, AY music, and rapid scene changes into exactly 4,096 bytes. It was nominated for Outstanding Technical Achievement at the Meteoriks.
 
-**Real-time streaming:** You need 2 KB of data per frame at 50 fps. LZ4 at 34 T/byte decompresses 2,048 bytes in 69,632 T-states --- almost exactly one frame (69,888 T-states on 48K). Tight but feasible with overlapped border-time decompression. ApLib would need 215,040 T-states for the same data --- over three frames. Exomizer over seven. For streaming, LZ4 is the only option.
+**Real-time streaming:** You need 2 KB of data per frame at 50 fps. LZ4 at 34 T/byte decompresses 2,048 bytes in 69,632 T-states --- almost exactly one frame (69,888 T-states on 48K). Tight but feasible with overlapped border-time decompression. At the speeds we measured, ZX0 Turbo would need about 121,000 T-states for the same data --- nearly two frames --- and standard ZX0 153,000. Exomizer needs eight frames, Shrinkler three and a half seconds. And LZ4 itself measured 35 to 37 T/byte on our two corpora rather than 34, which puts 2,048 bytes just over a 48K frame: measure on your own data before promising 2 KB per frame. For streaming, LZ4 is still the only option.
 
-**128K multi-scene demo:** Eight scenes, each with a 6,912-byte loading screen. Exomizer compresses each to ~3,338 bytes; ZX0 to ~3,594 bytes. The difference: 256 bytes per screen, 2,048 bytes across 8 scenes. When decompression happens during scene transitions, Exomizer's slow decompression is invisible. The 2 KB savings is not.
+**128K multi-scene demo:** Eight scenes, each with a 6,912-byte picture. On the 30 ZX-Art pictures we measured, the average was 5,412 bytes with ZX0, 5,411 with Exomizer, and 4,865 with RCS + ZX0. The choice between the two packers is worth one byte a screen; the reordering is worth 547 bytes a screen, about 4.4 KB across eight scenes, and the screen then unpacks in a fraction of Exomizer's time. (Game loading screens are far more compressible than competition artwork --- the thirteen in the RCS section averaged 2,065 bytes with RCS --- but the direction is the same.)
 
-**256-byte intro:** ZX0's 70-byte decompressor leaves 186 bytes for everything. More commonly at this size, you skip LZ and generate data procedurally with LFSR generators and ROM calculator calls. But when you need specific non-algorithmic data --- a colour ramp, a bitmap fragment --- ZX0 remains the tool.
+**256-byte intro:** ZX0's 68-byte decompressor leaves 188 bytes for everything. More commonly at this size, you skip LZ and generate data procedurally with LFSR generators and ROM calculator calls. But when you need specific non-algorithmic data --- a colour ramp, a bitmap fragment --- ZX0 remains the tool.
 
 ---
 
@@ -533,22 +603,24 @@ With these decompressors, MegaLZ "handily beats Pletter 5 and ZX7" on the combin
 
 | Your situation | Use this | Why |
 |---|---|---|
-| One-time load, maximum ratio | Exomizer | 48.3% ratio, speed irrelevant |
-| General purpose, good balance | ApLib | 49.2% ratio, ~105 T/byte |
-| Need speed + decent ratio | Pletter 5 | 51.5% ratio, ~69 T/byte |
-| Real-time streaming | LZ4 | ~34 T/byte, 2+ KB per frame |
-| Size-coded intro (256b--1K) | ZX0 / ZX7 | 69--70 byte decompressor |
+| General purpose, good balance | ZX0 | 48.0% ratio, ~75 T/byte, 68-byte decompressor |
+| Size-coded intro (256b--1K) | ZX0 | 68-byte decompressor |
 | 4K intro | ZX0 | Tiny decompressor + good ratio |
+| Compressed screen | RCS + ZX0 | Reordering saved 10--16%, on 62 of 62 real screens |
+| Need speed + decent ratio | ZX0 Turbo | Same data, ~59 T/byte, 126-byte decompressor |
+| Real-time streaming | LZ4 | ~35 T/byte, about 2 KB per frame |
+| One-time load, maximum ratio | Shrinkler | 44.4% ratio, ~6,200 T/byte: two seconds per kilobyte, 2.5 KB of tables |
+| One-time load, every byte counts, no seconds to spare | Exomizer and ZX0, keep the smaller | Exomizer usually wins on code and text, ZX0 on Spectrum data; 3.7x slower to unpack |
 | Runs of identical bytes | RLE (custom) | Decompressor under 30 bytes |
 | Sequential animation frames | Delta + LZ | Exploit inter-frame redundancy |
 
-The numbers are the answer. Not opinions, not folklore, not "I heard Exomizer is the best." Introspec tested ten compressors across 1.2 megabytes of real Spectrum data and published the results. Use his numbers. Choose the compressor that fits your constraints. Then move on to the hard part --- making something worth compressing.
+The numbers are the answer. Not opinions, not folklore, not "I heard Exomizer is the best." Introspec tested ten compressors across 1.2 megabytes of real Spectrum data, published the results, and updated the comparison when ZX0 arrived. Use his numbers. Choose the compressor that fits your constraints. Then move on to the hard part --- making something worth compressing.
 
 ---
 
 ## Try It Yourself
 
-1. **Compress a loading screen.** Take any ZX Spectrum .scr file (grab one from zxart.ee or create your own in Multipaint). Compress it with ZX0 and Exomizer. Compare the sizes. Then write the minimal loader shown in this chapter to decompress and display it. Time the decompression using border-colour timing from Chapter 1.
+1. **Compress a loading screen.** Take any ZX Spectrum .scr file (grab one from zxart.ee or create your own in Multipaint). Compress it with ZX0 and Exomizer, then run it through RCS and compress it with ZX0 again. Compare the three sizes. Then write the minimal loader shown in this chapter to decompress and display it. Time the decompression using border-colour timing from Chapter 1.
 
 2. **Measure the streaming limit.** Write a tight loop that decompresses data with the ZX0 standard decompressor and measures how many bytes it can decompress per frame. Compare with the LZ4 decompressor. Verify the numbers from the benchmark table against your own measurements.
 
@@ -560,4 +632,4 @@ The numbers are the answer. Not opinions, not folklore, not "I heard Exomizer is
 
 6. **The quadratic substitution.** Generate a 256-byte sine table and a 256-byte quadratic approximation (fit `ax² + bx + c` to one quarter-wave, mirror for the full cycle). Plot both --- they should be visually identical. Now compute the second derivative of each. The sine's second derivative has entropy ~1.5 bits/byte; the quadratic's is exactly 0. Compress both with ZX0. The quadratic version is smaller, and the animation looks the same.
 
-> **Sources:** Introspec "Data Compression for Modern Z80 Coding" (Hype, 2017); Introspec "Compression on the Spectrum: MegaLZ" (Hype, 2019); Break Space NFO (Thesuper, 2016); Einar Saukas, ZX0 (github.com/einar-saukas/ZX0) and RCS (github.com/einar-saukas/RCS); loading screens from the Spectrum Computing catalogue entries listed in Chapter 8; Ped7g (Peter Helcmanovsky), self-modifying RLE depacker (contributed with permission, 2026)
+> **Sources:** Introspec "Data Compression for Modern Z80 Coding" (Hype, 2017); Introspec "Compression on the Spectrum: MegaLZ" (Hype, 2019); Break Space NFO (Thesuper, 2016); Einar Saukas, ZX0 (github.com/einar-saukas/ZX0) and RCS (github.com/einar-saukas/RCS); Einar Saukas, corrections to the benchmark figures and the section order (personal communication, December 2026), citing Introspec's comparison in the "New cruncher: ZX0" thread on the CPCWiki forum (2021); our own benchmark of 20 December 2026 (`tools/depack_bench/`; Introspec's corpus from introspec.retroscene.org/hype/compression2017.7z; depackers from github.com/uniabis/z80depacker and the ZX0 repository; Exomizer 3.1.3, apultra 1.4.8, LZ4 1.9.4, Shrinkler built from github.com/askeksa/Shrinkler; second corpus from corpus.canterbury.ac.nz, zxart.ee and the Vortex Tracker test modules); loading screens from the Spectrum Computing catalogue entries listed in Chapter 8; Ped7g (Peter Helcmanovsky), self-modifying RLE depacker (contributed with permission, 2026)

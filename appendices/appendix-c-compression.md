@@ -13,22 +13,30 @@ All numbers come from Introspec's 2017 benchmark ("Data Compression for Modern Z
 
 | Compressor | Author | Compressed (bytes) | Ratio | Decompressor Size | Speed (T/byte) | Backwards | Notes |
 |------------|--------|--------------------|-------|--------------------|-----------------|-----------|-------|
-| **Exomizer 2** | Magnus Lind | 596,161 | 48.3% | ~170 bytes | ~250 | Yes | Best ratio. Slow to decompress. |
-| **ApLib** | Joergen Ibsen | 606,833 | 49.2% | ~199 bytes | ~105 | No | Good all-rounder. |
-| **Hrust 1** | Alone Coder | 613,602 | 49.7% | ~150 bytes | ~120 | Yes | Relocatable stack depacker. Popular in Russian scene. |
+| **Shrinkler** | Blueberry (Aske Simon Christensen) | 548,324‡ | 44.4% | 209 bytes + 2.5 KB tables | ~6,200 | --- | Best ratio by far; two seconds per kilobyte. Load-time only. |
+| **ZX0** | Einar Saukas | 592,694† | 48.0% | **68 bytes** | ~75 | Yes | Successor to ZX7 (2021). Optimal parser. Modern default. |
+| **ZX0 Turbo** | Einar Saukas | 592,694† | 48.0% | 126 bytes | ~60 | Yes | Same compressed data; unrolled decompressor. Fast (187 bytes) and Mega (673 bytes) are a little faster still. |
+| **Exomizer 2** | Magnus Lind | 596,161 | 48.3% | ~170 bytes | ~250 | Yes | Beats ZX0 on some files. Slow to decompress. |
+| **ApLib** | Joergen Ibsen | 606,833 | 49.2% | ~199 bytes | ~105 | No | Slower and larger depacker than ZX0; with the apultra packer the ratio is close to ZX0's. |
+| **Hrust 1** | Alone Coder | 613,602 | 49.7% | ~250 bytes† | ~120 | Yes | Relocatable stack depacker. Popular in Russian scene. |
 | **PuCrunch** | Pasi Ojala | 616,855 | 50.0% | ~200 bytes | ~140 | No | Originally for C64. |
-| **Pletter 5** | XL2S | 635,797 | 51.5% | ~120 bytes | ~69 | No | Fast + decent ratio. |
+| **Pletter 5** | XL2S | 635,797 | 51.5% | ~120 bytes | ~69 | No | Fast, but ZX0 Turbo is faster with a better ratio. |
 | **MegaLZ** | LVD / Introspec | 636,910 | 51.6% | 92 bytes (compact) | ~98 (compact) | No | Optimal parser. Revived 2019 with new decompressors. |
 | **MegaLZ fast** | LVD / Introspec | 636,910 | 51.6% | 234 bytes | ~63 | No | Fastest MegaLZ variant. Faster than 3x LDIR. |
-| **ZX0** | Einar Saukas | ~642,000* | ~52% | ~70 bytes | ~100 | Yes | Successor to ZX7. Optimal parser. Modern default. |
-| **ZX7** | Einar Saukas | 653,879 | 53.0% | **69 bytes** | ~107 | Yes | Tiny decompressor. The classic size-coder tool. |
+| **Hrum** | Hrumer | 641,658† | 52.0% | 119 bytes† | ~97† | No | Popular in Russian scene. Declared obsolete by Introspec. |
+| **ZX7** | Einar Saukas | 653,879 | 53.0% | 69 bytes | ~107 | Yes | The classic size-coder tool; superseded by ZX0. |
 | **Bitbuster** | Team Bomba | ~660,000* | ~53.5% | ~90 bytes | ~80 | No | Simple. Good for first projects. |
 | **LZ4** | Yann Collet (Z80 port) | 722,522 | 58.6% | ~100 bytes | **~34** | No | Fastest decompression. Byte-aligned tokens. |
-| **Hrum** | Hrumer | ~642,000* | ~52% | ~130 bytes | ~110 | No | Popular in Russian scene. Declared obsolete by Introspec. |
-| **ZX1** | Einar Saukas | --- | ~51% | ~80 bytes | ~90 | Yes | ZX0 variant. Slightly better ratio, slightly larger decompressor. |
+| **ZX1** | Einar Saukas | --- | --- | --- | --- | Yes | Simpler ZX0 variant: gives up about 1.5% of compression to run about 15% faster (ZX0 repository). |
 | **ZX2** | Einar Saukas | --- | ~50% | ~100 bytes | ~85 | Yes | Used in RED REDUX 256b intro (2025). Best ZXn ratio. |
 
-\* Approximate. ZX0, Bitbuster, and Hrum were not in the original 2017 benchmark; values are estimated from independent tests on similar corpora.
+\* Approximate; Bitbuster was not in the 2017 benchmark and its values are estimates.
+
+† Supplied by Einar Saukas (December 2026), citing the comparison Introspec posted in the "New cruncher: ZX0" thread on the CPCWiki forum in 2021. ZX0's decompressor sizes are those of its repository. Earlier versions of this table gave ZX0 as "~52%, ~100 T/byte", which was wrong.
+
+‡ Our measurement on the same corpus (reported to us as ~44.5%, ~10,000 T/byte, ~200 bytes).
+
+**Our own check (December 2026).** We re-ran the benchmark on Introspec's published corpus (Chapter 14, "Checking it ourselves"). ZX0 reproduces exactly: 592,694 bytes, 74.6 T/byte (Turbo 59.0, Fast 56.0, Mega 53.6). ZX7: 653,879 bytes, 107.5 T/byte. LZ4: 722,512 bytes, 34.9 T/byte. Exomizer 3.1.3: 593,586 bytes, 273 T/byte. ApLib packed by apultra: 601,117 bytes, 126 T/byte with a 139-byte depacker or 81 with 235 bytes. Shrinkler: 548,324 bytes, about 6,200 T/byte. On a second, text-heavier 967,273-byte corpus of our own we measured: ZX0 45.3% at 81 T/byte (Turbo 64, Fast 61, Mega 58); Exomizer 3.1.3 44.9% at 295 T/byte; ApLib packed by apultra 45.5% at 131 T/byte (139-byte depacker) or 85 (235 bytes); ZX7 50.0% at 118; LZ4 55.6% at 37. ZX0's decompressor sizes are exact. Exomizer led ZX0 in total on that corpus and on most text and binary files; ZX0 led on all music and, with RCS, on every screen. Hrum, Hrust 1, MegaLZ and Pletter 5 were not re-run.
 
 **Reading the table:**
 
@@ -47,7 +55,7 @@ Follow top-to-bottom. Take the first branch that matches your situation.
 START
   |
   +-- Is this a 256-byte or 512-byte intro?
-  |     YES --> ZX0 (70-byte decompressor) or custom RLE (<30 bytes)
+  |     YES --> ZX0 (68-byte decompressor) or custom RLE (<30 bytes)
   |
   +-- Is this a 1K or 4K intro?
   |     YES --> ZX0 (best ratio-to-decompressor-size)
@@ -55,14 +63,18 @@ START
   +-- Do you need real-time streaming (decompress during playback)?
   |     YES --> LZ4 (~34 T/byte = 2+ KB per frame at 50fps)
   |
+  +-- Is it a full screen drawn on the character grid?
+  |     YES --> RCS first, then ZX0 (Chapter 14)
+  |
   +-- Do you need fast decompression between scenes?
-  |     YES --> MegaLZ fast (~63 T/byte) or Pletter 5 (~69 T/byte)
+  |     YES --> ZX0 Turbo (~60 T/byte, 126-byte decompressor)
   |
   +-- Is decompression speed irrelevant (one-time load at startup)?
-  |     YES --> Exomizer (48.3% ratio, nothing beats it)
+  |     YES --> ZX0; Shrinkler (44.4%) if two seconds per kilobyte are acceptable;
+  |             try Exomizer too on a file that matters
   |
   +-- Need a good balance of ratio and speed?
-  |     YES --> ApLib (~105 T/byte, 49.2% ratio)
+  |     YES --> ZX0 (~75 T/byte, 48.0% ratio)
   |
   +-- Is the data mostly runs of identical bytes?
   |     YES --> Custom RLE (decompressor < 30 bytes, trivial)
@@ -163,7 +175,7 @@ This naive RLE expands data with no runs (worst case: 2 bytes per 1 byte of inpu
 
 ## ZX0 Standard Decompressor (Z80)
 
-The full standard forward decompressor by Einar Saukas. Approximately 70 bytes. This is the version you will use in most projects.
+The full standard forward decompressor by Einar Saukas. 68 bytes. This is the version you will use in most projects.
 
 ```z80
 ; ZX0 decompressor - standard forward version
@@ -379,11 +391,13 @@ bytes_per_frame = 69,888 / speed_t_per_byte
 |------------|--------|-------------------|-----------------------------|
 | LZ4 | 34 | 2,055 | 2,108 |
 | MegaLZ fast | 63 | 1,109 | 1,138 |
+| ZX0 Turbo | 60 | 1,164 | 1,194 |
 | Pletter 5 | 69 | 1,012 | 1,038 |
-| ZX0 | 100 | 698 | 716 |
+| ZX0 | 75 | 931 | 955 |
 | ApLib | 105 | 665 | 682 |
 | Hrust 1 | 120 | 582 | 597 |
 | Exomizer | 250 | 279 | 286 |
+| Shrinkler | ~6,200 | 11 | 11 |
 
 (128K Pentagon frame = 71,680 T-states)
 

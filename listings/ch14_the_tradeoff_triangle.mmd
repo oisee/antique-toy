@@ -1,17 +1,19 @@
 graph LR
-    SRC["Source Data<br>(raw bytes)"] --> EXO["Exomizer<br>48.3% ratio<br>~250 T/byte<br>170B decompressor"]
-    SRC --> APL["ApLib<br>49.2% ratio<br>~105 T/byte<br>199B decompressor"]
-    SRC --> PLT["Pletter 5<br>51.5% ratio<br>~69 T/byte<br>~120B decompressor"]
-    SRC --> ZX0["ZX0<br>~52% ratio<br>~100 T/byte<br>~70B decompressor"]
+    SRC["Source Data<br>(raw bytes)"] --> SHR["Shrinkler<br>44.4% ratio<br>~6,200 T/byte<br>209B decompressor"]
+    SRC --> ZX0["ZX0<br>48.0% ratio<br>~75 T/byte<br>68B decompressor"]
+    SRC --> ZXT["ZX0 Turbo<br>48.0% ratio<br>~60 T/byte<br>126B decompressor"]
     SRC --> LZ4["LZ4<br>58.6% ratio<br>~34 T/byte<br>~100B decompressor"]
 
-    EXO --> T1["Best ratio<br>Slowest decompression"]
-    LZ4 --> T2["Worst ratio<br>Fastest decompression"]
+    SHR --> T1["Best ratio<br>Slowest decompression"]
     ZX0 --> T3["Smallest decompressor<br>Good all-around"]
+    ZXT --> T4["Same ratio<br>Larger but faster decompressor"]
+    LZ4 --> T2["Worst ratio<br>Fastest decompression"]
 
-    style EXO fill:#fdd,stroke:#333
+    style SHR fill:#fdd,stroke:#333
     style LZ4 fill:#ddf,stroke:#333
     style ZX0 fill:#dfd,stroke:#333
+    style ZXT fill:#dfd,stroke:#333
     style T1 fill:#fdd,stroke:#933
     style T2 fill:#ddf,stroke:#339
     style T3 fill:#dfd,stroke:#393
+    style T4 fill:#dfd,stroke:#393

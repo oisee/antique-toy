@@ -1,0 +1,7462 @@
+{
+ "ZX0 standard": {
+  "obj1": {
+   "raw": 21504,
+   "packed": 9596,
+   "depsize": 68,
+   "T": 1595813,
+   "ok": true
+  },
+  "paper1": {
+   "raw": 53161,
+   "packed": 19936,
+   "depsize": 68,
+   "err": "too big for memory layout"
+  },
+  "paper3": {
+   "raw": 46526,
+   "packed": 19656,
+   "depsize": 68,
+   "err": "too big for memory layout"
+  },
+  "paper4": {
+   "raw": 13286,
+   "packed": 5873,
+   "depsize": 68,
+   "T": 1319432,
+   "ok": true
+  },
+  "paper5": {
+   "raw": 11954,
+   "packed": 5265,
+   "depsize": 68,
+   "T": 1157215,
+   "ok": true
+  },
+  "paper6": {
+   "raw": 38105,
+   "packed": 14022,
+   "depsize": 68,
+   "T": 3369896,
+   "ok": true
+  },
+  "progc": {
+   "raw": 39611,
+   "packed": 14092,
+   "depsize": 68,
+   "T": 3371129,
+   "ok": true
+  },
+  "progp": {
+   "raw": 49379,
+   "packed": 11561,
+   "depsize": 68,
+   "T": 3121068,
+   "ok": true
+  },
+  "cp.html": {
+   "raw": 24603,
+   "packed": 8567,
+   "depsize": 68,
+   "T": 1966846,
+   "ok": true
+  },
+  "fields.c": {
+   "raw": 11150,
+   "packed": 3214,
+   "depsize": 68,
+   "T": 781706,
+   "ok": true
+  },
+  "grammar.lsp": {
+   "raw": 3721,
+   "packed": 1304,
+   "depsize": 68,
+   "T": 278315,
+   "ok": true
+  },
+  "sum": {
+   "raw": 38240,
+   "packed": 11415,
+   "depsize": 68,
+   "T": 2496108,
+   "ok": true
+  },
+  "xargs.1": {
+   "raw": 4227,
+   "packed": 1842,
+   "depsize": 68,
+   "T": 382887,
+   "ok": true
+  },
+  "agyagos_graphics-robin_(2000).mc": {
+   "raw": 12288,
+   "packed": 3239,
+   "depsize": 68,
+   "T": 668438,
+   "ok": true
+  },
+  "bfox-dont_go_away_(2010).mg1": {
+   "raw": 19456,
+   "packed": 6525,
+   "depsize": 68,
+   "T": 1286749,
+   "ok": true
+  },
+  "craig_stevenson-rewind_to_side_a_(2015).ch$": {
+   "raw": 13831,
+   "packed": 4255,
+   "depsize": 68,
+   "T": 817845,
+   "ok": true
+  },
+  "darklight_when_i_sleep_i_see_demons_(2016).scr": {
+   "raw": 6912,
+   "packed": 4136,
+   "depsize": 68,
+   "T": 568139,
+   "ok": true
+  },
+  "dimidrol_bear_(2014).scr": {
+   "raw": 6912,
+   "packed": 6285,
+   "depsize": 68,
+   "T": 507018,
+   "ok": true
+  },
+  "dimidrol_good_morning_(2014).scr": {
+   "raw": 6912,
+   "packed": 4250,
+   "depsize": 68,
+   "T": 548577,
+   "ok": true
+  },
+  "diver_mercenary_3_(2013).bsc": {
+   "raw": 11136,
+   "packed": 3597,
+   "depsize": 68,
+   "T": 704705,
+   "ok": true
+  },
+  "diver_mercenary_4_(2014).scr": {
+   "raw": 6912,
+   "packed": 4811,
+   "depsize": 68,
+   "T": 637868,
+   "ok": true
+  },
+  "diver_tbk_logo_(2001).img": {
+   "raw": 13824,
+   "packed": 3223,
+   "depsize": 68,
+   "T": 725094,
+   "ok": true
+  },
+  "diver_underwood_(2002).scr": {
+   "raw": 6912,
+   "packed": 2897,
+   "depsize": 68,
+   "T": 419464,
+   "ok": true
+  },
+  "jose_a_casarrubios_humphrey_bogart_(1989).scr": {
+   "raw": 6912,
+   "packed": 3297,
+   "depsize": 68,
+   "T": 530285,
+   "ok": true
+  },
+  "karen_davies_firefly_(1988).scr": {
+   "raw": 6912,
+   "packed": 5333,
+   "depsize": 68,
+   "T": 543251,
+   "ok": true
+  },
+  "m_stawicki_exolon_(1987).scr": {
+   "raw": 6912,
+   "packed": 5195,
+   "depsize": 68,
+   "T": 598242,
+   "ok": true
+  },
+  "mac_cauldron_ii_(2016).scr": {
+   "raw": 6912,
+   "packed": 2788,
+   "depsize": 68,
+   "T": 388809,
+   "ok": true
+  },
+  "mac_phantis_(2014).scr": {
+   "raw": 6912,
+   "packed": 6614,
+   "depsize": 68,
+   "T": 361594,
+   "ok": true
+  },
+  "mixer_strelka_(1997).scr": {
+   "raw": 6912,
+   "packed": 4002,
+   "depsize": 68,
+   "T": 628063,
+   "ok": true
+  },
+  "moroz1999_vyplivaya_(2017).scr": {
+   "raw": 6912,
+   "packed": 4839,
+   "depsize": 68,
+   "T": 733734,
+   "ok": true
+  },
+  "oleg_origin_saboteur_ii_(2015).scr": {
+   "raw": 6912,
+   "packed": 5677,
+   "depsize": 68,
+   "T": 618373,
+   "ok": true
+  },
+  "pheel_stellar_contour_(2001).img": {
+   "raw": 13824,
+   "packed": 10545,
+   "depsize": 68,
+   "T": 1430559,
+   "ok": true
+  },
+  "piesiu_yoyo_bear_(2014).scr": {
+   "raw": 12288,
+   "packed": 8321,
+   "depsize": 68,
+   "T": 1206246,
+   "ok": true
+  },
+  "prof4d_4th_dimension_(2002).scr": {
+   "raw": 6912,
+   "packed": 3716,
+   "depsize": 68,
+   "T": 468614,
+   "ok": true
+  },
+  "prof4d_fairy_(2011).mg4": {
+   "raw": 15616,
+   "packed": 8847,
+   "depsize": 68,
+   "T": 1319497,
+   "ok": true
+  },
+  "prof4d_fructus_(2015).img": {
+   "raw": 13824,
+   "packed": 9108,
+   "depsize": 68,
+   "T": 1077853,
+   "ok": true
+  },
+  "r0bat_kotodrocherstvo_(2012).scr": {
+   "raw": 6912,
+   "packed": 4205,
+   "depsize": 68,
+   "T": 685797,
+   "ok": true
+  },
+  "r0m_dark_apprehensions_(2010).mg2": {
+   "raw": 18688,
+   "packed": 8119,
+   "depsize": 68,
+   "T": 1255748,
+   "ok": true
+  },
+  "rion_unreal_(2003).scr": {
+   "raw": 6912,
+   "packed": 5928,
+   "depsize": 68,
+   "T": 674357,
+   "ok": true
+  },
+  "riskej_sceners_gallery_(2008).img": {
+   "raw": 13824,
+   "packed": 7760,
+   "depsize": 68,
+   "T": 1152477,
+   "ok": true
+  },
+  "samanasuke_na_yug_poleteli_(2011).scr": {
+   "raw": 6912,
+   "packed": 5917,
+   "depsize": 68,
+   "T": 533670,
+   "ok": true
+  },
+  "slayer_stars_die_(2011).scr": {
+   "raw": 6912,
+   "packed": 4931,
+   "depsize": 68,
+   "T": 694734,
+   "ok": true
+  },
+  "vassa_gnezdo_(2016).scr": {
+   "raw": 6912,
+   "packed": 5317,
+   "depsize": 68,
+   "T": 583519,
+   "ok": true
+  },
+  "alterego.tzx": {
+   "raw": 38948,
+   "packed": 13278,
+   "depsize": 68,
+   "T": 2602881,
+   "ok": true
+  },
+  "avalon.bin": {
+   "raw": 39000,
+   "packed": 22537,
+   "depsize": 68,
+   "T": 3180102,
+   "ok": true
+  },
+  "bomb.tap": {
+   "raw": 61264,
+   "packed": 33035,
+   "depsize": 68,
+   "err": "too big for memory layout"
+  },
+  "chronos.bin": {
+   "raw": 49152,
+   "packed": 21530,
+   "depsize": 68,
+   "err": "too big for memory layout"
+  },
+  "eyeache.scl": {
+   "raw": 38953,
+   "packed": 36736,
+   "depsize": 68,
+   "err": "too big for memory layout"
+  },
+  "glooptroop.tap": {
+   "raw": 47449,
+   "packed": 24668,
+   "depsize": 68,
+   "err": "too big for memory layout"
+  },
+  "manicminer.tzx": {
+   "raw": 33205,
+   "packed": 13244,
+   "depsize": 68,
+   "T": 2257259,
+   "ok": true
+  },
+  "pariboro.tap": {
+   "raw": 33356,
+   "packed": 13646,
+   "depsize": 68,
+   "T": 2263571,
+   "ok": true
+  },
+  "prelimonty.tap": {
+   "raw": 53778,
+   "packed": 28238,
+   "depsize": 68,
+   "err": "too big for memory layout"
+  },
+  "rage.scl": {
+   "raw": 41839,
+   "packed": 37350,
+   "depsize": 68,
+   "err": "too big for memory layout"
+  },
+  "4mat_bomb_(2007).pt3": {
+   "raw": 7942,
+   "packed": 2414,
+   "depsize": 68,
+   "T": 478826,
+   "ok": true
+  },
+  "ben_daglish_dark_fusion_(1988).ay": {
+   "raw": 2811,
+   "packed": 1960,
+   "depsize": 68,
+   "T": 233480,
+   "ok": true
+  },
+  "c-jeff_fatal_snipe-my_lalka_is_back_(2005).pt3": {
+   "raw": 6806,
+   "packed": 2615,
+   "depsize": 68,
+   "T": 465976,
+   "ok": true
+  },
+  "d-juice_sentimental_motives_(1999).pt3": {
+   "raw": 4270,
+   "packed": 1624,
+   "depsize": 68,
+   "T": 300499,
+   "ok": true
+  },
+  "david_whittaker_savage_part_3_(1988).ay": {
+   "raw": 8425,
+   "packed": 3855,
+   "depsize": 68,
+   "T": 590802,
+   "ok": true
+  },
+  "evolver_krytexho_(1996).stc": {
+   "raw": 4453,
+   "packed": 1504,
+   "depsize": 68,
+   "T": 293461,
+   "ok": true
+  },
+  "factor6_tailwind_(2016).pt3": {
+   "raw": 8333,
+   "packed": 2914,
+   "depsize": 68,
+   "T": 575948,
+   "ok": true
+  },
+  "fatal_snipe_machined.pt2": {
+   "raw": 5339,
+   "packed": 1844,
+   "depsize": 68,
+   "T": 336539,
+   "ok": true
+  },
+  "frankt_carlos_michelis_theme_(2012).ay": {
+   "raw": 10928,
+   "packed": 6277,
+   "depsize": 68,
+   "T": 954134,
+   "ok": true
+  },
+  "imp_vibrations_outro_(1996).stc": {
+   "raw": 3022,
+   "packed": 904,
+   "depsize": 68,
+   "T": 181085,
+   "ok": true
+  },
+  "karbofos_wat_is_luv_(2016).pt3": {
+   "raw": 4073,
+   "packed": 1384,
+   "depsize": 68,
+   "T": 269647,
+   "ok": true
+  },
+  "kenotron_voodoo_soundtrack_(2000).pt3": {
+   "raw": 6430,
+   "packed": 1906,
+   "depsize": 68,
+   "T": 380914,
+   "ok": true
+  },
+  "keyjee_der_flaum_(2004).pt3": {
+   "raw": 10848,
+   "packed": 3870,
+   "depsize": 68,
+   "T": 782091,
+   "ok": true
+  },
+  "ksa_19_mng.w_(1996).stp": {
+   "raw": 4710,
+   "packed": 2178,
+   "depsize": 68,
+   "T": 373808,
+   "ok": true
+  },
+  "mmcm_assured_(2000).pt3": {
+   "raw": 2822,
+   "packed": 1433,
+   "depsize": 68,
+   "T": 227434,
+   "ok": true
+  },
+  "nq_recycler_(2012).pt3": {
+   "raw": 7892,
+   "packed": 2668,
+   "depsize": 68,
+   "T": 506913,
+   "ok": true
+  },
+  "nq_synchronization_(2015).pt3": {
+   "raw": 11147,
+   "packed": 3449,
+   "depsize": 68,
+   "T": 693794,
+   "ok": true
+  },
+  "sairoos_inbetween_(2002).psc": {
+   "raw": 10048,
+   "packed": 2217,
+   "depsize": 68,
+   "T": 530539,
+   "ok": true
+  },
+  "scratcher_trashe2_(1997).psc": {
+   "raw": 5755,
+   "packed": 2076,
+   "depsize": 68,
+   "T": 386568,
+   "ok": true
+  },
+  "siril_olia_iz_lukoila_(2001).pt3": {
+   "raw": 3678,
+   "packed": 1997,
+   "depsize": 68,
+   "T": 299303,
+   "ok": true
+  },
+  "special_erase_firefly_title_1_(1988).ay": {
+   "raw": 7027,
+   "packed": 4510,
+   "depsize": 68,
+   "T": 554659,
+   "ok": true
+  },
+  "tdm_electric_city_(2002).sqt": {
+   "raw": 6344,
+   "packed": 1957,
+   "depsize": 68,
+   "T": 391934,
+   "ok": true
+  },
+  "tim_follin_chronos_(1987).ay": {
+   "raw": 6186,
+   "packed": 2153,
+   "depsize": 68,
+   "T": 377524,
+   "ok": true
+  },
+  "ziutek_shock7_(1992).stc": {
+   "raw": 2368,
+   "packed": 703,
+   "depsize": 68,
+   "T": 128769,
+   "ok": true
+  }
+ },
+ "ZX0 turbo": {
+  "obj1": {
+   "raw": 21504,
+   "packed": 9596,
+   "depsize": 126,
+   "T": 1261954,
+   "ok": true
+  },
+  "paper1": {
+   "raw": 53161,
+   "packed": 19936,
+   "depsize": 126,
+   "err": "too big for memory layout"
+  },
+  "paper3": {
+   "raw": 46526,
+   "packed": 19656,
+   "depsize": 126,
+   "err": "too big for memory layout"
+  },
+  "paper4": {
+   "raw": 13286,
+   "packed": 5873,
+   "depsize": 126,
+   "T": 1021493,
+   "ok": true
+  },
+  "paper5": {
+   "raw": 11954,
+   "packed": 5265,
+   "depsize": 126,
+   "T": 897450,
+   "ok": true
+  },
+  "paper6": {
+   "raw": 38105,
+   "packed": 14022,
+   "depsize": 126,
+   "T": 2603679,
+   "ok": true
+  },
+  "progc": {
+   "raw": 39611,
+   "packed": 14092,
+   "depsize": 126,
+   "T": 2608575,
+   "ok": true
+  },
+  "progp": {
+   "raw": 49379,
+   "packed": 11561,
+   "depsize": 126,
+   "T": 2492173,
+   "ok": true
+  },
+  "cp.html": {
+   "raw": 24603,
+   "packed": 8567,
+   "depsize": 126,
+   "T": 1536147,
+   "ok": true
+  },
+  "fields.c": {
+   "raw": 11150,
+   "packed": 3214,
+   "depsize": 126,
+   "T": 619207,
+   "ok": true
+  },
+  "grammar.lsp": {
+   "raw": 3721,
+   "packed": 1304,
+   "depsize": 126,
+   "T": 220885,
+   "ok": true
+  },
+  "sum": {
+   "raw": 38240,
+   "packed": 11415,
+   "depsize": 126,
+   "T": 1996278,
+   "ok": true
+  },
+  "xargs.1": {
+   "raw": 4227,
+   "packed": 1842,
+   "depsize": 126,
+   "T": 300273,
+   "ok": true
+  },
+  "agyagos_graphics-robin_(2000).mc": {
+   "raw": 12288,
+   "packed": 3239,
+   "depsize": 126,
+   "T": 542385,
+   "ok": true
+  },
+  "bfox-dont_go_away_(2010).mg1": {
+   "raw": 19456,
+   "packed": 6525,
+   "depsize": 126,
+   "T": 1030412,
+   "ok": true
+  },
+  "craig_stevenson-rewind_to_side_a_(2015).ch$": {
+   "raw": 13831,
+   "packed": 4255,
+   "depsize": 126,
+   "T": 663720,
+   "ok": true
+  },
+  "darklight_when_i_sleep_i_see_demons_(2016).scr": {
+   "raw": 6912,
+   "packed": 4136,
+   "depsize": 126,
+   "T": 445888,
+   "ok": true
+  },
+  "dimidrol_bear_(2014).scr": {
+   "raw": 6912,
+   "packed": 6285,
+   "depsize": 126,
+   "T": 402249,
+   "ok": true
+  },
+  "dimidrol_good_morning_(2014).scr": {
+   "raw": 6912,
+   "packed": 4250,
+   "depsize": 126,
+   "T": 430938,
+   "ok": true
+  },
+  "diver_mercenary_3_(2013).bsc": {
+   "raw": 11136,
+   "packed": 3597,
+   "depsize": 126,
+   "T": 567644,
+   "ok": true
+  },
+  "diver_mercenary_4_(2014).scr": {
+   "raw": 6912,
+   "packed": 4811,
+   "depsize": 126,
+   "T": 497954,
+   "ok": true
+  },
+  "diver_tbk_logo_(2001).img": {
+   "raw": 13824,
+   "packed": 3223,
+   "depsize": 126,
+   "T": 593077,
+   "ok": true
+  },
+  "diver_underwood_(2002).scr": {
+   "raw": 6912,
+   "packed": 2897,
+   "depsize": 126,
+   "T": 335704,
+   "ok": true
+  },
+  "jose_a_casarrubios_humphrey_bogart_(1989).scr": {
+   "raw": 6912,
+   "packed": 3297,
+   "depsize": 126,
+   "T": 418977,
+   "ok": true
+  },
+  "karen_davies_firefly_(1988).scr": {
+   "raw": 6912,
+   "packed": 5333,
+   "depsize": 126,
+   "T": 428669,
+   "ok": true
+  },
+  "m_stawicki_exolon_(1987).scr": {
+   "raw": 6912,
+   "packed": 5195,
+   "depsize": 126,
+   "T": 468714,
+   "ok": true
+  },
+  "mac_cauldron_ii_(2016).scr": {
+   "raw": 6912,
+   "packed": 2788,
+   "depsize": 126,
+   "T": 313815,
+   "ok": true
+  },
+  "mac_phantis_(2014).scr": {
+   "raw": 6912,
+   "packed": 6614,
+   "depsize": 126,
+   "T": 297939,
+   "ok": true
+  },
+  "mixer_strelka_(1997).scr": {
+   "raw": 6912,
+   "packed": 4002,
+   "depsize": 126,
+   "T": 491772,
+   "ok": true
+  },
+  "moroz1999_vyplivaya_(2017).scr": {
+   "raw": 6912,
+   "packed": 4839,
+   "depsize": 126,
+   "T": 571177,
+   "ok": true
+  },
+  "oleg_origin_saboteur_ii_(2015).scr": {
+   "raw": 6912,
+   "packed": 5677,
+   "depsize": 126,
+   "T": 483865,
+   "ok": true
+  },
+  "pheel_stellar_contour_(2001).img": {
+   "raw": 13824,
+   "packed": 10545,
+   "depsize": 126,
+   "T": 1112717,
+   "ok": true
+  },
+  "piesiu_yoyo_bear_(2014).scr": {
+   "raw": 12288,
+   "packed": 8321,
+   "depsize": 126,
+   "T": 941937,
+   "ok": true
+  },
+  "prof4d_4th_dimension_(2002).scr": {
+   "raw": 6912,
+   "packed": 3716,
+   "depsize": 126,
+   "T": 372957,
+   "ok": true
+  },
+  "prof4d_fairy_(2011).mg4": {
+   "raw": 15616,
+   "packed": 8847,
+   "depsize": 126,
+   "T": 1034387,
+   "ok": true
+  },
+  "prof4d_fructus_(2015).img": {
+   "raw": 13824,
+   "packed": 9108,
+   "depsize": 126,
+   "T": 847911,
+   "ok": true
+  },
+  "r0bat_kotodrocherstvo_(2012).scr": {
+   "raw": 6912,
+   "packed": 4205,
+   "depsize": 126,
+   "T": 535424,
+   "ok": true
+  },
+  "r0m_dark_apprehensions_(2010).mg2": {
+   "raw": 18688,
+   "packed": 8119,
+   "depsize": 126,
+   "T": 998667,
+   "ok": true
+  },
+  "rion_unreal_(2003).scr": {
+   "raw": 6912,
+   "packed": 5928,
+   "depsize": 126,
+   "T": 526239,
+   "ok": true
+  },
+  "riskej_sceners_gallery_(2008).img": {
+   "raw": 13824,
+   "packed": 7760,
+   "depsize": 126,
+   "T": 902296,
+   "ok": true
+  },
+  "samanasuke_na_yug_poleteli_(2011).scr": {
+   "raw": 6912,
+   "packed": 5917,
+   "depsize": 126,
+   "T": 422086,
+   "ok": true
+  },
+  "slayer_stars_die_(2011).scr": {
+   "raw": 6912,
+   "packed": 4931,
+   "depsize": 126,
+   "T": 541965,
+   "ok": true
+  },
+  "vassa_gnezdo_(2016).scr": {
+   "raw": 6912,
+   "packed": 5317,
+   "depsize": 126,
+   "T": 457214,
+   "ok": true
+  },
+  "alterego.tzx": {
+   "raw": 38948,
+   "packed": 13278,
+   "depsize": 126,
+   "T": 2079643,
+   "ok": true
+  },
+  "avalon.bin": {
+   "raw": 39000,
+   "packed": 22537,
+   "depsize": 126,
+   "T": 2506712,
+   "ok": true
+  },
+  "bomb.tap": {
+   "raw": 61264,
+   "packed": 33035,
+   "depsize": 126,
+   "err": "too big for memory layout"
+  },
+  "chronos.bin": {
+   "raw": 49152,
+   "packed": 21530,
+   "depsize": 126,
+   "err": "too big for memory layout"
+  },
+  "eyeache.scl": {
+   "raw": 38953,
+   "packed": 36736,
+   "depsize": 126,
+   "err": "too big for memory layout"
+  },
+  "glooptroop.tap": {
+   "raw": 47449,
+   "packed": 24668,
+   "depsize": 126,
+   "err": "too big for memory layout"
+  },
+  "manicminer.tzx": {
+   "raw": 33205,
+   "packed": 13244,
+   "depsize": 126,
+   "T": 1792584,
+   "ok": true
+  },
+  "pariboro.tap": {
+   "raw": 33356,
+   "packed": 13646,
+   "depsize": 126,
+   "T": 1817331,
+   "ok": true
+  },
+  "prelimonty.tap": {
+   "raw": 53778,
+   "packed": 28238,
+   "depsize": 126,
+   "err": "too big for memory layout"
+  },
+  "rage.scl": {
+   "raw": 41839,
+   "packed": 37350,
+   "depsize": 126,
+   "err": "too big for memory layout"
+  },
+  "4mat_bomb_(2007).pt3": {
+   "raw": 7942,
+   "packed": 2414,
+   "depsize": 126,
+   "T": 386630,
+   "ok": true
+  },
+  "ben_daglish_dark_fusion_(1988).ay": {
+   "raw": 2811,
+   "packed": 1960,
+   "depsize": 126,
+   "T": 184488,
+   "ok": true
+  },
+  "c-jeff_fatal_snipe-my_lalka_is_back_(2005).pt3": {
+   "raw": 6806,
+   "packed": 2615,
+   "depsize": 126,
+   "T": 371451,
+   "ok": true
+  },
+  "d-juice_sentimental_motives_(1999).pt3": {
+   "raw": 4270,
+   "packed": 1624,
+   "depsize": 126,
+   "T": 239643,
+   "ok": true
+  },
+  "david_whittaker_savage_part_3_(1988).ay": {
+   "raw": 8425,
+   "packed": 3855,
+   "depsize": 126,
+   "T": 469414,
+   "ok": true
+  },
+  "evolver_krytexho_(1996).stc": {
+   "raw": 4453,
+   "packed": 1504,
+   "depsize": 126,
+   "T": 235177,
+   "ok": true
+  },
+  "factor6_tailwind_(2016).pt3": {
+   "raw": 8333,
+   "packed": 2914,
+   "depsize": 126,
+   "T": 460339,
+   "ok": true
+  },
+  "fatal_snipe_machined.pt2": {
+   "raw": 5339,
+   "packed": 1844,
+   "depsize": 126,
+   "T": 271370,
+   "ok": true
+  },
+  "frankt_carlos_michelis_theme_(2012).ay": {
+   "raw": 10928,
+   "packed": 6277,
+   "depsize": 126,
+   "T": 747702,
+   "ok": true
+  },
+  "imp_vibrations_outro_(1996).stc": {
+   "raw": 3022,
+   "packed": 904,
+   "depsize": 126,
+   "T": 146757,
+   "ok": true
+  },
+  "karbofos_wat_is_luv_(2016).pt3": {
+   "raw": 4073,
+   "packed": 1384,
+   "depsize": 126,
+   "T": 216268,
+   "ok": true
+  },
+  "kenotron_voodoo_soundtrack_(2000).pt3": {
+   "raw": 6430,
+   "packed": 1906,
+   "depsize": 126,
+   "T": 308627,
+   "ok": true
+  },
+  "keyjee_der_flaum_(2004).pt3": {
+   "raw": 10848,
+   "packed": 3870,
+   "depsize": 126,
+   "T": 619901,
+   "ok": true
+  },
+  "ksa_19_mng.w_(1996).stp": {
+   "raw": 4710,
+   "packed": 2178,
+   "depsize": 126,
+   "T": 294702,
+   "ok": true
+  },
+  "mmcm_assured_(2000).pt3": {
+   "raw": 2822,
+   "packed": 1433,
+   "depsize": 126,
+   "T": 179507,
+   "ok": true
+  },
+  "nq_recycler_(2012).pt3": {
+   "raw": 7892,
+   "packed": 2668,
+   "depsize": 126,
+   "T": 407534,
+   "ok": true
+  },
+  "nq_synchronization_(2015).pt3": {
+   "raw": 11147,
+   "packed": 3449,
+   "depsize": 126,
+   "T": 558613,
+   "ok": true
+  },
+  "sairoos_inbetween_(2002).psc": {
+   "raw": 10048,
+   "packed": 2217,
+   "depsize": 126,
+   "T": 435146,
+   "ok": true
+  },
+  "scratcher_trashe2_(1997).psc": {
+   "raw": 5755,
+   "packed": 2076,
+   "depsize": 126,
+   "T": 308844,
+   "ok": true
+  },
+  "siril_olia_iz_lukoila_(2001).pt3": {
+   "raw": 3678,
+   "packed": 1997,
+   "depsize": 126,
+   "T": 236058,
+   "ok": true
+  },
+  "special_erase_firefly_title_1_(1988).ay": {
+   "raw": 7027,
+   "packed": 4510,
+   "depsize": 126,
+   "T": 439200,
+   "ok": true
+  },
+  "tdm_electric_city_(2002).sqt": {
+   "raw": 6344,
+   "packed": 1957,
+   "depsize": 126,
+   "T": 316476,
+   "ok": true
+  },
+  "tim_follin_chronos_(1987).ay": {
+   "raw": 6186,
+   "packed": 2153,
+   "depsize": 126,
+   "T": 307137,
+   "ok": true
+  },
+  "ziutek_shock7_(1992).stc": {
+   "raw": 2368,
+   "packed": 703,
+   "depsize": 126,
+   "T": 105709,
+   "ok": true
+  }
+ },
+ "ZX0 fast": {
+  "obj1": {
+   "raw": 21504,
+   "packed": 9596,
+   "depsize": 187,
+   "T": 1197291,
+   "ok": true
+  },
+  "paper1": {
+   "raw": 53161,
+   "packed": 19936,
+   "depsize": 187,
+   "err": "too big for memory layout"
+  },
+  "paper3": {
+   "raw": 46526,
+   "packed": 19656,
+   "depsize": 187,
+   "err": "too big for memory layout"
+  },
+  "paper4": {
+   "raw": 13286,
+   "packed": 5873,
+   "depsize": 187,
+   "T": 966819,
+   "ok": true
+  },
+  "paper5": {
+   "raw": 11954,
+   "packed": 5265,
+   "depsize": 187,
+   "T": 848592,
+   "ok": true
+  },
+  "paper6": {
+   "raw": 38105,
+   "packed": 14022,
+   "depsize": 187,
+   "T": 2499813,
+   "ok": true
+  },
+  "progc": {
+   "raw": 39611,
+   "packed": 14092,
+   "depsize": 187,
+   "T": 2507392,
+   "ok": true
+  },
+  "progp": {
+   "raw": 49379,
+   "packed": 11561,
+   "depsize": 187,
+   "T": 2407126,
+   "ok": true
+  },
+  "cp.html": {
+   "raw": 24603,
+   "packed": 8567,
+   "depsize": 187,
+   "T": 1476216,
+   "ok": true
+  },
+  "fields.c": {
+   "raw": 11150,
+   "packed": 3214,
+   "depsize": 187,
+   "T": 593333,
+   "ok": true
+  },
+  "grammar.lsp": {
+   "raw": 3721,
+   "packed": 1304,
+   "depsize": 187,
+   "T": 208710,
+   "ok": true
+  },
+  "sum": {
+   "raw": 38240,
+   "packed": 11415,
+   "depsize": 187,
+   "T": 1910811,
+   "ok": true
+  },
+  "xargs.1": {
+   "raw": 4227,
+   "packed": 1842,
+   "depsize": 187,
+   "T": 282420,
+   "ok": true
+  },
+  "agyagos_graphics-robin_(2000).mc": {
+   "raw": 12288,
+   "packed": 3239,
+   "depsize": 187,
+   "T": 523502,
+   "ok": true
+  },
+  "bfox-dont_go_away_(2010).mg1": {
+   "raw": 19456,
+   "packed": 6525,
+   "depsize": 187,
+   "T": 983272,
+   "ok": true
+  },
+  "craig_stevenson-rewind_to_side_a_(2015).ch$": {
+   "raw": 13831,
+   "packed": 4255,
+   "depsize": 187,
+   "T": 636233,
+   "ok": true
+  },
+  "darklight_when_i_sleep_i_see_demons_(2016).scr": {
+   "raw": 6912,
+   "packed": 4136,
+   "depsize": 187,
+   "T": 420339,
+   "ok": true
+  },
+  "dimidrol_bear_(2014).scr": {
+   "raw": 6912,
+   "packed": 6285,
+   "depsize": 187,
+   "T": 379805,
+   "ok": true
+  },
+  "dimidrol_good_morning_(2014).scr": {
+   "raw": 6912,
+   "packed": 4250,
+   "depsize": 187,
+   "T": 406817,
+   "ok": true
+  },
+  "diver_mercenary_3_(2013).bsc": {
+   "raw": 11136,
+   "packed": 3597,
+   "depsize": 187,
+   "T": 539721,
+   "ok": true
+  },
+  "diver_mercenary_4_(2014).scr": {
+   "raw": 6912,
+   "packed": 4811,
+   "depsize": 187,
+   "T": 468202,
+   "ok": true
+  },
+  "diver_tbk_logo_(2001).img": {
+   "raw": 13824,
+   "packed": 3223,
+   "depsize": 187,
+   "T": 573770,
+   "ok": true
+  },
+  "diver_underwood_(2002).scr": {
+   "raw": 6912,
+   "packed": 2897,
+   "depsize": 187,
+   "T": 322627,
+   "ok": true
+  },
+  "jose_a_casarrubios_humphrey_bogart_(1989).scr": {
+   "raw": 6912,
+   "packed": 3297,
+   "depsize": 187,
+   "T": 396900,
+   "ok": true
+  },
+  "karen_davies_firefly_(1988).scr": {
+   "raw": 6912,
+   "packed": 5333,
+   "depsize": 187,
+   "T": 403208,
+   "ok": true
+  },
+  "m_stawicki_exolon_(1987).scr": {
+   "raw": 6912,
+   "packed": 5195,
+   "depsize": 187,
+   "T": 439001,
+   "ok": true
+  },
+  "mac_cauldron_ii_(2016).scr": {
+   "raw": 6912,
+   "packed": 2788,
+   "depsize": 187,
+   "T": 302822,
+   "ok": true
+  },
+  "mac_phantis_(2014).scr": {
+   "raw": 6912,
+   "packed": 6614,
+   "depsize": 187,
+   "T": 285060,
+   "ok": true
+  },
+  "mixer_strelka_(1997).scr": {
+   "raw": 6912,
+   "packed": 4002,
+   "depsize": 187,
+   "T": 460362,
+   "ok": true
+  },
+  "moroz1999_vyplivaya_(2017).scr": {
+   "raw": 6912,
+   "packed": 4839,
+   "depsize": 187,
+   "T": 531151,
+   "ok": true
+  },
+  "oleg_origin_saboteur_ii_(2015).scr": {
+   "raw": 6912,
+   "packed": 5677,
+   "depsize": 187,
+   "T": 453762,
+   "ok": true
+  },
+  "pheel_stellar_contour_(2001).img": {
+   "raw": 13824,
+   "packed": 10545,
+   "depsize": 187,
+   "T": 1038064,
+   "ok": true
+  },
+  "piesiu_yoyo_bear_(2014).scr": {
+   "raw": 12288,
+   "packed": 8321,
+   "depsize": 187,
+   "T": 882041,
+   "ok": true
+  },
+  "prof4d_4th_dimension_(2002).scr": {
+   "raw": 6912,
+   "packed": 3716,
+   "depsize": 187,
+   "T": 355444,
+   "ok": true
+  },
+  "prof4d_fairy_(2011).mg4": {
+   "raw": 15616,
+   "packed": 8847,
+   "depsize": 187,
+   "T": 976311,
+   "ok": true
+  },
+  "prof4d_fructus_(2015).img": {
+   "raw": 13824,
+   "packed": 9108,
+   "depsize": 187,
+   "T": 803172,
+   "ok": true
+  },
+  "r0bat_kotodrocherstvo_(2012).scr": {
+   "raw": 6912,
+   "packed": 4205,
+   "depsize": 187,
+   "T": 498726,
+   "ok": true
+  },
+  "r0m_dark_apprehensions_(2010).mg2": {
+   "raw": 18688,
+   "packed": 8119,
+   "depsize": 187,
+   "T": 951393,
+   "ok": true
+  },
+  "rion_unreal_(2003).scr": {
+   "raw": 6912,
+   "packed": 5928,
+   "depsize": 187,
+   "T": 492209,
+   "ok": true
+  },
+  "riskej_sceners_gallery_(2008).img": {
+   "raw": 13824,
+   "packed": 7760,
+   "depsize": 187,
+   "T": 850838,
+   "ok": true
+  },
+  "samanasuke_na_yug_poleteli_(2011).scr": {
+   "raw": 6912,
+   "packed": 5917,
+   "depsize": 187,
+   "T": 398535,
+   "ok": true
+  },
+  "slayer_stars_die_(2011).scr": {
+   "raw": 6912,
+   "packed": 4931,
+   "depsize": 187,
+   "T": 503208,
+   "ok": true
+  },
+  "vassa_gnezdo_(2016).scr": {
+   "raw": 6912,
+   "packed": 5317,
+   "depsize": 187,
+   "T": 430097,
+   "ok": true
+  },
+  "alterego.tzx": {
+   "raw": 38948,
+   "packed": 13278,
+   "depsize": 187,
+   "T": 1982166,
+   "ok": true
+  },
+  "avalon.bin": {
+   "raw": 39000,
+   "packed": 22537,
+   "depsize": 187,
+   "T": 2359587,
+   "ok": true
+  },
+  "bomb.tap": {
+   "raw": 61264,
+   "packed": 33035,
+   "depsize": 187,
+   "err": "too big for memory layout"
+  },
+  "chronos.bin": {
+   "raw": 49152,
+   "packed": 21530,
+   "depsize": 187,
+   "err": "too big for memory layout"
+  },
+  "eyeache.scl": {
+   "raw": 38953,
+   "packed": 36736,
+   "depsize": 187,
+   "err": "too big for memory layout"
+  },
+  "glooptroop.tap": {
+   "raw": 47449,
+   "packed": 24668,
+   "depsize": 187,
+   "err": "too big for memory layout"
+  },
+  "manicminer.tzx": {
+   "raw": 33205,
+   "packed": 13244,
+   "depsize": 187,
+   "T": 1707544,
+   "ok": true
+  },
+  "pariboro.tap": {
+   "raw": 33356,
+   "packed": 13646,
+   "depsize": 187,
+   "T": 1713626,
+   "ok": true
+  },
+  "prelimonty.tap": {
+   "raw": 53778,
+   "packed": 28238,
+   "depsize": 187,
+   "err": "too big for memory layout"
+  },
+  "rage.scl": {
+   "raw": 41839,
+   "packed": 37350,
+   "depsize": 187,
+   "err": "too big for memory layout"
+  },
+  "4mat_bomb_(2007).pt3": {
+   "raw": 7942,
+   "packed": 2414,
+   "depsize": 187,
+   "T": 368985,
+   "ok": true
+  },
+  "ben_daglish_dark_fusion_(1988).ay": {
+   "raw": 2811,
+   "packed": 1960,
+   "depsize": 187,
+   "T": 171451,
+   "ok": true
+  },
+  "c-jeff_fatal_snipe-my_lalka_is_back_(2005).pt3": {
+   "raw": 6806,
+   "packed": 2615,
+   "depsize": 187,
+   "T": 352184,
+   "ok": true
+  },
+  "d-juice_sentimental_motives_(1999).pt3": {
+   "raw": 4270,
+   "packed": 1624,
+   "depsize": 187,
+   "T": 226556,
+   "ok": true
+  },
+  "david_whittaker_savage_part_3_(1988).ay": {
+   "raw": 8425,
+   "packed": 3855,
+   "depsize": 187,
+   "T": 444539,
+   "ok": true
+  },
+  "evolver_krytexho_(1996).stc": {
+   "raw": 4453,
+   "packed": 1504,
+   "depsize": 187,
+   "T": 223468,
+   "ok": true
+  },
+  "factor6_tailwind_(2016).pt3": {
+   "raw": 8333,
+   "packed": 2914,
+   "depsize": 187,
+   "T": 436062,
+   "ok": true
+  },
+  "fatal_snipe_machined.pt2": {
+   "raw": 5339,
+   "packed": 1844,
+   "depsize": 187,
+   "T": 258371,
+   "ok": true
+  },
+  "frankt_carlos_michelis_theme_(2012).ay": {
+   "raw": 10928,
+   "packed": 6277,
+   "depsize": 187,
+   "T": 702937,
+   "ok": true
+  },
+  "imp_vibrations_outro_(1996).stc": {
+   "raw": 3022,
+   "packed": 904,
+   "depsize": 187,
+   "T": 138995,
+   "ok": true
+  },
+  "karbofos_wat_is_luv_(2016).pt3": {
+   "raw": 4073,
+   "packed": 1384,
+   "depsize": 187,
+   "T": 205318,
+   "ok": true
+  },
+  "kenotron_voodoo_soundtrack_(2000).pt3": {
+   "raw": 6430,
+   "packed": 1906,
+   "depsize": 187,
+   "T": 294488,
+   "ok": true
+  },
+  "keyjee_der_flaum_(2004).pt3": {
+   "raw": 10848,
+   "packed": 3870,
+   "depsize": 187,
+   "T": 590117,
+   "ok": true
+  },
+  "ksa_19_mng.w_(1996).stp": {
+   "raw": 4710,
+   "packed": 2178,
+   "depsize": 187,
+   "T": 278083,
+   "ok": true
+  },
+  "mmcm_assured_(2000).pt3": {
+   "raw": 2822,
+   "packed": 1433,
+   "depsize": 187,
+   "T": 168118,
+   "ok": true
+  },
+  "nq_recycler_(2012).pt3": {
+   "raw": 7892,
+   "packed": 2668,
+   "depsize": 187,
+   "T": 388625,
+   "ok": true
+  },
+  "nq_synchronization_(2015).pt3": {
+   "raw": 11147,
+   "packed": 3449,
+   "depsize": 187,
+   "T": 532360,
+   "ok": true
+  },
+  "sairoos_inbetween_(2002).psc": {
+   "raw": 10048,
+   "packed": 2217,
+   "depsize": 187,
+   "T": 418975,
+   "ok": true
+  },
+  "scratcher_trashe2_(1997).psc": {
+   "raw": 5755,
+   "packed": 2076,
+   "depsize": 187,
+   "T": 292648,
+   "ok": true
+  },
+  "siril_olia_iz_lukoila_(2001).pt3": {
+   "raw": 3678,
+   "packed": 1997,
+   "depsize": 187,
+   "T": 221778,
+   "ok": true
+  },
+  "special_erase_firefly_title_1_(1988).ay": {
+   "raw": 7027,
+   "packed": 4510,
+   "depsize": 187,
+   "T": 410375,
+   "ok": true
+  },
+  "tdm_electric_city_(2002).sqt": {
+   "raw": 6344,
+   "packed": 1957,
+   "depsize": 187,
+   "T": 300822,
+   "ok": true
+  },
+  "tim_follin_chronos_(1987).ay": {
+   "raw": 6186,
+   "packed": 2153,
+   "depsize": 187,
+   "T": 290364,
+   "ok": true
+  },
+  "ziutek_shock7_(1992).stc": {
+   "raw": 2368,
+   "packed": 703,
+   "depsize": 187,
+   "T": 100556,
+   "ok": true
+  }
+ },
+ "ZX0 mega": {
+  "obj1": {
+   "raw": 21504,
+   "packed": 9596,
+   "depsize": 673,
+   "T": 1139550,
+   "ok": true
+  },
+  "paper1": {
+   "raw": 53161,
+   "packed": 19936,
+   "depsize": 673,
+   "err": "too big for memory layout"
+  },
+  "paper3": {
+   "raw": 46526,
+   "packed": 19656,
+   "depsize": 673,
+   "err": "too big for memory layout"
+  },
+  "paper4": {
+   "raw": 13286,
+   "packed": 5873,
+   "depsize": 673,
+   "T": 929581,
+   "ok": true
+  },
+  "paper5": {
+   "raw": 11954,
+   "packed": 5265,
+   "depsize": 673,
+   "T": 815426,
+   "ok": true
+  },
+  "paper6": {
+   "raw": 38105,
+   "packed": 14022,
+   "depsize": 673,
+   "T": 2397457,
+   "ok": true
+  },
+  "progc": {
+   "raw": 39611,
+   "packed": 14092,
+   "depsize": 673,
+   "T": 2408262,
+   "ok": true
+  },
+  "progp": {
+   "raw": 49379,
+   "packed": 11561,
+   "depsize": 673,
+   "T": 2328812,
+   "ok": true
+  },
+  "cp.html": {
+   "raw": 24603,
+   "packed": 8567,
+   "depsize": 673,
+   "T": 1420769,
+   "ok": true
+  },
+  "fields.c": {
+   "raw": 11150,
+   "packed": 3214,
+   "depsize": 673,
+   "T": 572830,
+   "ok": true
+  },
+  "grammar.lsp": {
+   "raw": 3721,
+   "packed": 1304,
+   "depsize": 673,
+   "T": 202545,
+   "ok": true
+  },
+  "sum": {
+   "raw": 38240,
+   "packed": 11415,
+   "depsize": 673,
+   "T": 1815094,
+   "ok": true
+  },
+  "xargs.1": {
+   "raw": 4227,
+   "packed": 1842,
+   "depsize": 673,
+   "T": 272071,
+   "ok": true
+  },
+  "agyagos_graphics-robin_(2000).mc": {
+   "raw": 12288,
+   "packed": 3239,
+   "depsize": 673,
+   "T": 504976,
+   "ok": true
+  },
+  "bfox-dont_go_away_(2010).mg1": {
+   "raw": 19456,
+   "packed": 6525,
+   "depsize": 673,
+   "T": 932953,
+   "ok": true
+  },
+  "craig_stevenson-rewind_to_side_a_(2015).ch$": {
+   "raw": 13831,
+   "packed": 4255,
+   "depsize": 673,
+   "T": 609815,
+   "ok": true
+  },
+  "darklight_when_i_sleep_i_see_demons_(2016).scr": {
+   "raw": 6912,
+   "packed": 4136,
+   "depsize": 673,
+   "T": 394902,
+   "ok": true
+  },
+  "dimidrol_bear_(2014).scr": {
+   "raw": 6912,
+   "packed": 6285,
+   "depsize": 673,
+   "T": 362501,
+   "ok": true
+  },
+  "dimidrol_good_morning_(2014).scr": {
+   "raw": 6912,
+   "packed": 4250,
+   "depsize": 673,
+   "T": 381746,
+   "ok": true
+  },
+  "diver_mercenary_3_(2013).bsc": {
+   "raw": 11136,
+   "packed": 3597,
+   "depsize": 673,
+   "T": 518488,
+   "ok": true
+  },
+  "diver_mercenary_4_(2014).scr": {
+   "raw": 6912,
+   "packed": 4811,
+   "depsize": 673,
+   "T": 443586,
+   "ok": true
+  },
+  "diver_tbk_logo_(2001).img": {
+   "raw": 13824,
+   "packed": 3223,
+   "depsize": 673,
+   "T": 548099,
+   "ok": true
+  },
+  "diver_underwood_(2002).scr": {
+   "raw": 6912,
+   "packed": 2897,
+   "depsize": 673,
+   "T": 305826,
+   "ok": true
+  },
+  "jose_a_casarrubios_humphrey_bogart_(1989).scr": {
+   "raw": 6912,
+   "packed": 3297,
+   "depsize": 673,
+   "T": 379305,
+   "ok": true
+  },
+  "karen_davies_firefly_(1988).scr": {
+   "raw": 6912,
+   "packed": 5333,
+   "depsize": 673,
+   "T": 383547,
+   "ok": true
+  },
+  "m_stawicki_exolon_(1987).scr": {
+   "raw": 6912,
+   "packed": 5195,
+   "depsize": 673,
+   "T": 412596,
+   "ok": true
+  },
+  "mac_cauldron_ii_(2016).scr": {
+   "raw": 6912,
+   "packed": 2788,
+   "depsize": 673,
+   "T": 288159,
+   "ok": true
+  },
+  "mac_phantis_(2014).scr": {
+   "raw": 6912,
+   "packed": 6614,
+   "depsize": 673,
+   "T": 275848,
+   "ok": true
+  },
+  "mixer_strelka_(1997).scr": {
+   "raw": 6912,
+   "packed": 4002,
+   "depsize": 673,
+   "T": 434898,
+   "ok": true
+  },
+  "moroz1999_vyplivaya_(2017).scr": {
+   "raw": 6912,
+   "packed": 4839,
+   "depsize": 673,
+   "T": 503689,
+   "ok": true
+  },
+  "oleg_origin_saboteur_ii_(2015).scr": {
+   "raw": 6912,
+   "packed": 5677,
+   "depsize": 673,
+   "T": 431450,
+   "ok": true
+  },
+  "pheel_stellar_contour_(2001).img": {
+   "raw": 13824,
+   "packed": 10545,
+   "depsize": 673,
+   "T": 989412,
+   "ok": true
+  },
+  "piesiu_yoyo_bear_(2014).scr": {
+   "raw": 12288,
+   "packed": 8321,
+   "depsize": 673,
+   "T": 835119,
+   "ok": true
+  },
+  "prof4d_4th_dimension_(2002).scr": {
+   "raw": 6912,
+   "packed": 3716,
+   "depsize": 673,
+   "T": 335914,
+   "ok": true
+  },
+  "prof4d_fairy_(2011).mg4": {
+   "raw": 15616,
+   "packed": 8847,
+   "depsize": 673,
+   "T": 921346,
+   "ok": true
+  },
+  "prof4d_fructus_(2015).img": {
+   "raw": 13824,
+   "packed": 9108,
+   "depsize": 673,
+   "T": 761418,
+   "ok": true
+  },
+  "r0bat_kotodrocherstvo_(2012).scr": {
+   "raw": 6912,
+   "packed": 4205,
+   "depsize": 673,
+   "T": 472478,
+   "ok": true
+  },
+  "r0m_dark_apprehensions_(2010).mg2": {
+   "raw": 18688,
+   "packed": 8119,
+   "depsize": 673,
+   "T": 908682,
+   "ok": true
+  },
+  "rion_unreal_(2003).scr": {
+   "raw": 6912,
+   "packed": 5928,
+   "depsize": 673,
+   "T": 469265,
+   "ok": true
+  },
+  "riskej_sceners_gallery_(2008).img": {
+   "raw": 13824,
+   "packed": 7760,
+   "depsize": 673,
+   "T": 802807,
+   "ok": true
+  },
+  "samanasuke_na_yug_poleteli_(2011).scr": {
+   "raw": 6912,
+   "packed": 5917,
+   "depsize": 673,
+   "T": 379515,
+   "ok": true
+  },
+  "slayer_stars_die_(2011).scr": {
+   "raw": 6912,
+   "packed": 4931,
+   "depsize": 673,
+   "T": 478690,
+   "ok": true
+  },
+  "vassa_gnezdo_(2016).scr": {
+   "raw": 6912,
+   "packed": 5317,
+   "depsize": 673,
+   "T": 407882,
+   "ok": true
+  },
+  "alterego.tzx": {
+   "raw": 38948,
+   "packed": 13278,
+   "depsize": 673,
+   "T": 1881790,
+   "ok": true
+  },
+  "avalon.bin": {
+   "raw": 39000,
+   "packed": 22537,
+   "depsize": 673,
+   "T": 2254774,
+   "ok": true
+  },
+  "bomb.tap": {
+   "raw": 61264,
+   "packed": 33035,
+   "depsize": 673,
+   "err": "too big for memory layout"
+  },
+  "chronos.bin": {
+   "raw": 49152,
+   "packed": 21530,
+   "depsize": 673,
+   "err": "too big for memory layout"
+  },
+  "eyeache.scl": {
+   "raw": 38953,
+   "packed": 36736,
+   "depsize": 673,
+   "err": "too big for memory layout"
+  },
+  "glooptroop.tap": {
+   "raw": 47449,
+   "packed": 24668,
+   "depsize": 673,
+   "err": "too big for memory layout"
+  },
+  "manicminer.tzx": {
+   "raw": 33205,
+   "packed": 13244,
+   "depsize": 673,
+   "T": 1639418,
+   "ok": true
+  },
+  "pariboro.tap": {
+   "raw": 33356,
+   "packed": 13646,
+   "depsize": 673,
+   "T": 1652887,
+   "ok": true
+  },
+  "prelimonty.tap": {
+   "raw": 53778,
+   "packed": 28238,
+   "depsize": 673,
+   "err": "too big for memory layout"
+  },
+  "rage.scl": {
+   "raw": 41839,
+   "packed": 37350,
+   "depsize": 673,
+   "err": "too big for memory layout"
+  },
+  "4mat_bomb_(2007).pt3": {
+   "raw": 7942,
+   "packed": 2414,
+   "depsize": 673,
+   "T": 355458,
+   "ok": true
+  },
+  "ben_daglish_dark_fusion_(1988).ay": {
+   "raw": 2811,
+   "packed": 1960,
+   "depsize": 673,
+   "T": 165338,
+   "ok": true
+  },
+  "c-jeff_fatal_snipe-my_lalka_is_back_(2005).pt3": {
+   "raw": 6806,
+   "packed": 2615,
+   "depsize": 673,
+   "T": 338434,
+   "ok": true
+  },
+  "d-juice_sentimental_motives_(1999).pt3": {
+   "raw": 4270,
+   "packed": 1624,
+   "depsize": 673,
+   "T": 217327,
+   "ok": true
+  },
+  "david_whittaker_savage_part_3_(1988).ay": {
+   "raw": 8425,
+   "packed": 3855,
+   "depsize": 673,
+   "T": 426091,
+   "ok": true
+  },
+  "evolver_krytexho_(1996).stc": {
+   "raw": 4453,
+   "packed": 1504,
+   "depsize": 673,
+   "T": 213181,
+   "ok": true
+  },
+  "factor6_tailwind_(2016).pt3": {
+   "raw": 8333,
+   "packed": 2914,
+   "depsize": 673,
+   "T": 419521,
+   "ok": true
+  },
+  "fatal_snipe_machined.pt2": {
+   "raw": 5339,
+   "packed": 1844,
+   "depsize": 673,
+   "T": 248144,
+   "ok": true
+  },
+  "frankt_carlos_michelis_theme_(2012).ay": {
+   "raw": 10928,
+   "packed": 6277,
+   "depsize": 673,
+   "T": 669130,
+   "ok": true
+  },
+  "imp_vibrations_outro_(1996).stc": {
+   "raw": 3022,
+   "packed": 904,
+   "depsize": 673,
+   "T": 134793,
+   "ok": true
+  },
+  "karbofos_wat_is_luv_(2016).pt3": {
+   "raw": 4073,
+   "packed": 1384,
+   "depsize": 673,
+   "T": 196712,
+   "ok": true
+  },
+  "kenotron_voodoo_soundtrack_(2000).pt3": {
+   "raw": 6430,
+   "packed": 1906,
+   "depsize": 673,
+   "T": 283242,
+   "ok": true
+  },
+  "keyjee_der_flaum_(2004).pt3": {
+   "raw": 10848,
+   "packed": 3870,
+   "depsize": 673,
+   "T": 563155,
+   "ok": true
+  },
+  "ksa_19_mng.w_(1996).stp": {
+   "raw": 4710,
+   "packed": 2178,
+   "depsize": 673,
+   "T": 264013,
+   "ok": true
+  },
+  "mmcm_assured_(2000).pt3": {
+   "raw": 2822,
+   "packed": 1433,
+   "depsize": 673,
+   "T": 160383,
+   "ok": true
+  },
+  "nq_recycler_(2012).pt3": {
+   "raw": 7892,
+   "packed": 2668,
+   "depsize": 673,
+   "T": 372788,
+   "ok": true
+  },
+  "nq_synchronization_(2015).pt3": {
+   "raw": 11147,
+   "packed": 3449,
+   "depsize": 673,
+   "T": 512516,
+   "ok": true
+  },
+  "sairoos_inbetween_(2002).psc": {
+   "raw": 10048,
+   "packed": 2217,
+   "depsize": 673,
+   "T": 405293,
+   "ok": true
+  },
+  "scratcher_trashe2_(1997).psc": {
+   "raw": 5755,
+   "packed": 2076,
+   "depsize": 673,
+   "T": 280978,
+   "ok": true
+  },
+  "siril_olia_iz_lukoila_(2001).pt3": {
+   "raw": 3678,
+   "packed": 1997,
+   "depsize": 673,
+   "T": 211297,
+   "ok": true
+  },
+  "special_erase_firefly_title_1_(1988).ay": {
+   "raw": 7027,
+   "packed": 4510,
+   "depsize": 673,
+   "T": 395919,
+   "ok": true
+  },
+  "tdm_electric_city_(2002).sqt": {
+   "raw": 6344,
+   "packed": 1957,
+   "depsize": 673,
+   "T": 289874,
+   "ok": true
+  },
+  "tim_follin_chronos_(1987).ay": {
+   "raw": 6186,
+   "packed": 2153,
+   "depsize": 673,
+   "T": 280358,
+   "ok": true
+  },
+  "ziutek_shock7_(1992).stc": {
+   "raw": 2368,
+   "packed": 703,
+   "depsize": 673,
+   "T": 97757,
+   "ok": true
+  }
+ },
+ "ZX7 standard": {
+  "obj1": {
+   "raw": 21504,
+   "packed": 10635,
+   "depsize": 69,
+   "T": 2177236,
+   "ok": true
+  },
+  "paper1": {
+   "raw": 53161,
+   "packed": 23882,
+   "depsize": 69,
+   "err": "too big for memory layout"
+  },
+  "paper3": {
+   "raw": 46526,
+   "packed": 22688,
+   "depsize": 69,
+   "err": "too big for memory layout"
+  },
+  "paper4": {
+   "raw": 13286,
+   "packed": 6369,
+   "depsize": 69,
+   "T": 1854899,
+   "ok": true
+  },
+  "paper5": {
+   "raw": 11954,
+   "packed": 5587,
+   "depsize": 69,
+   "T": 1605608,
+   "ok": true
+  },
+  "paper6": {
+   "raw": 38105,
+   "packed": 16739,
+   "depsize": 69,
+   "T": 4991998,
+   "ok": true
+  },
+  "progc": {
+   "raw": 39611,
+   "packed": 16754,
+   "depsize": 69,
+   "T": 4861247,
+   "ok": true
+  },
+  "progp": {
+   "raw": 49379,
+   "packed": 15004,
+   "depsize": 69,
+   "T": 4770665,
+   "ok": true
+  },
+  "cp.html": {
+   "raw": 24603,
+   "packed": 10120,
+   "depsize": 69,
+   "T": 2855466,
+   "ok": true
+  },
+  "fields.c": {
+   "raw": 11150,
+   "packed": 3551,
+   "depsize": 69,
+   "T": 1099991,
+   "ok": true
+  },
+  "grammar.lsp": {
+   "raw": 3721,
+   "packed": 1318,
+   "depsize": 69,
+   "T": 372448,
+   "ok": true
+  },
+  "sum": {
+   "raw": 38240,
+   "packed": 15375,
+   "depsize": 69,
+   "T": 4008835,
+   "ok": true
+  },
+  "xargs.1": {
+   "raw": 4227,
+   "packed": 1904,
+   "depsize": 69,
+   "T": 527546,
+   "ok": true
+  },
+  "agyagos_graphics-robin_(2000).mc": {
+   "raw": 12288,
+   "packed": 3461,
+   "depsize": 69,
+   "T": 940867,
+   "ok": true
+  },
+  "bfox-dont_go_away_(2010).mg1": {
+   "raw": 19456,
+   "packed": 7198,
+   "depsize": 69,
+   "T": 1917296,
+   "ok": true
+  },
+  "craig_stevenson-rewind_to_side_a_(2015).ch$": {
+   "raw": 13831,
+   "packed": 4507,
+   "depsize": 69,
+   "T": 1128278,
+   "ok": true
+  },
+  "darklight_when_i_sleep_i_see_demons_(2016).scr": {
+   "raw": 6912,
+   "packed": 4346,
+   "depsize": 69,
+   "T": 839835,
+   "ok": true
+  },
+  "dimidrol_bear_(2014).scr": {
+   "raw": 6912,
+   "packed": 6521,
+   "depsize": 69,
+   "T": 864527,
+   "ok": true
+  },
+  "dimidrol_good_morning_(2014).scr": {
+   "raw": 6912,
+   "packed": 4552,
+   "depsize": 69,
+   "T": 837712,
+   "ok": true
+  },
+  "diver_mercenary_3_(2013).bsc": {
+   "raw": 11136,
+   "packed": 3734,
+   "depsize": 69,
+   "T": 977228,
+   "ok": true
+  },
+  "diver_mercenary_4_(2014).scr": {
+   "raw": 6912,
+   "packed": 4942,
+   "depsize": 69,
+   "T": 917089,
+   "ok": true
+  },
+  "diver_tbk_logo_(2001).img": {
+   "raw": 13824,
+   "packed": 3619,
+   "depsize": 69,
+   "T": 1054877,
+   "ok": true
+  },
+  "diver_underwood_(2002).scr": {
+   "raw": 6912,
+   "packed": 3118,
+   "depsize": 69,
+   "T": 643779,
+   "ok": true
+  },
+  "jose_a_casarrubios_humphrey_bogart_(1989).scr": {
+   "raw": 6912,
+   "packed": 3378,
+   "depsize": 69,
+   "T": 744347,
+   "ok": true
+  },
+  "karen_davies_firefly_(1988).scr": {
+   "raw": 6912,
+   "packed": 5521,
+   "depsize": 69,
+   "T": 823933,
+   "ok": true
+  },
+  "m_stawicki_exolon_(1987).scr": {
+   "raw": 6912,
+   "packed": 5498,
+   "depsize": 69,
+   "T": 919155,
+   "ok": true
+  },
+  "mac_cauldron_ii_(2016).scr": {
+   "raw": 6912,
+   "packed": 3013,
+   "depsize": 69,
+   "T": 574971,
+   "ok": true
+  },
+  "mac_phantis_(2014).scr": {
+   "raw": 6912,
+   "packed": 6971,
+   "depsize": 69,
+   "T": 764668,
+   "ok": true
+  },
+  "mixer_strelka_(1997).scr": {
+   "raw": 6912,
+   "packed": 4212,
+   "depsize": 69,
+   "T": 918823,
+   "ok": true
+  },
+  "moroz1999_vyplivaya_(2017).scr": {
+   "raw": 6912,
+   "packed": 4991,
+   "depsize": 69,
+   "T": 1014871,
+   "ok": true
+  },
+  "oleg_origin_saboteur_ii_(2015).scr": {
+   "raw": 6912,
+   "packed": 5845,
+   "depsize": 69,
+   "T": 925395,
+   "ok": true
+  },
+  "pheel_stellar_contour_(2001).img": {
+   "raw": 13824,
+   "packed": 10751,
+   "depsize": 69,
+   "T": 2010416,
+   "ok": true
+  },
+  "piesiu_yoyo_bear_(2014).scr": {
+   "raw": 12288,
+   "packed": 8732,
+   "depsize": 69,
+   "T": 1843145,
+   "ok": true
+  },
+  "prof4d_4th_dimension_(2002).scr": {
+   "raw": 6912,
+   "packed": 3916,
+   "depsize": 69,
+   "T": 703015,
+   "ok": true
+  },
+  "prof4d_fairy_(2011).mg4": {
+   "raw": 15616,
+   "packed": 9287,
+   "depsize": 69,
+   "T": 1919114,
+   "ok": true
+  },
+  "prof4d_fructus_(2015).img": {
+   "raw": 13824,
+   "packed": 9655,
+   "depsize": 69,
+   "T": 1570010,
+   "ok": true
+  },
+  "r0bat_kotodrocherstvo_(2012).scr": {
+   "raw": 6912,
+   "packed": 4446,
+   "depsize": 69,
+   "T": 984982,
+   "ok": true
+  },
+  "r0m_dark_apprehensions_(2010).mg2": {
+   "raw": 18688,
+   "packed": 8618,
+   "depsize": 69,
+   "T": 1794985,
+   "ok": true
+  },
+  "rion_unreal_(2003).scr": {
+   "raw": 6912,
+   "packed": 6035,
+   "depsize": 69,
+   "T": 1012103,
+   "ok": true
+  },
+  "riskej_sceners_gallery_(2008).img": {
+   "raw": 13824,
+   "packed": 8609,
+   "depsize": 69,
+   "T": 1682744,
+   "ok": true
+  },
+  "samanasuke_na_yug_poleteli_(2011).scr": {
+   "raw": 6912,
+   "packed": 6093,
+   "depsize": 69,
+   "T": 868635,
+   "ok": true
+  },
+  "slayer_stars_die_(2011).scr": {
+   "raw": 6912,
+   "packed": 5063,
+   "depsize": 69,
+   "T": 954169,
+   "ok": true
+  },
+  "vassa_gnezdo_(2016).scr": {
+   "raw": 6912,
+   "packed": 5508,
+   "depsize": 69,
+   "T": 872532,
+   "ok": true
+  },
+  "alterego.tzx": {
+   "raw": 38948,
+   "packed": 15312,
+   "depsize": 69,
+   "T": 3772216,
+   "ok": true
+  },
+  "avalon.bin": {
+   "raw": 39000,
+   "packed": 23854,
+   "depsize": 69,
+   "T": 4248942,
+   "ok": true
+  },
+  "bomb.tap": {
+   "raw": 61264,
+   "packed": 34986,
+   "depsize": 69,
+   "err": "too big for memory layout"
+  },
+  "chronos.bin": {
+   "raw": 49152,
+   "packed": 23279,
+   "depsize": 69,
+   "err": "too big for memory layout"
+  },
+  "eyeache.scl": {
+   "raw": 38953,
+   "packed": 39966,
+   "depsize": 69,
+   "err": "too big for memory layout"
+  },
+  "glooptroop.tap": {
+   "raw": 47449,
+   "packed": 26940,
+   "depsize": 69,
+   "err": "too big for memory layout"
+  },
+  "manicminer.tzx": {
+   "raw": 33205,
+   "packed": 14972,
+   "depsize": 69,
+   "T": 3108112,
+   "ok": true
+  },
+  "pariboro.tap": {
+   "raw": 33356,
+   "packed": 14684,
+   "depsize": 69,
+   "T": 2999069,
+   "ok": true
+  },
+  "prelimonty.tap": {
+   "raw": 53778,
+   "packed": 30364,
+   "depsize": 69,
+   "err": "too big for memory layout"
+  },
+  "rage.scl": {
+   "raw": 41839,
+   "packed": 40764,
+   "depsize": 69,
+   "err": "too big for memory layout"
+  },
+  "4mat_bomb_(2007).pt3": {
+   "raw": 7942,
+   "packed": 2807,
+   "depsize": 69,
+   "T": 654677,
+   "ok": true
+  },
+  "ben_daglish_dark_fusion_(1988).ay": {
+   "raw": 2811,
+   "packed": 2038,
+   "depsize": 69,
+   "T": 312703,
+   "ok": true
+  },
+  "c-jeff_fatal_snipe-my_lalka_is_back_(2005).pt3": {
+   "raw": 6806,
+   "packed": 2920,
+   "depsize": 69,
+   "T": 609847,
+   "ok": true
+  },
+  "d-juice_sentimental_motives_(1999).pt3": {
+   "raw": 4270,
+   "packed": 1787,
+   "depsize": 69,
+   "T": 408585,
+   "ok": true
+  },
+  "david_whittaker_savage_part_3_(1988).ay": {
+   "raw": 8425,
+   "packed": 4715,
+   "depsize": 69,
+   "T": 819040,
+   "ok": true
+  },
+  "evolver_krytexho_(1996).stc": {
+   "raw": 4453,
+   "packed": 1694,
+   "depsize": 69,
+   "T": 390147,
+   "ok": true
+  },
+  "factor6_tailwind_(2016).pt3": {
+   "raw": 8333,
+   "packed": 3208,
+   "depsize": 69,
+   "T": 766740,
+   "ok": true
+  },
+  "fatal_snipe_machined.pt2": {
+   "raw": 5339,
+   "packed": 2010,
+   "depsize": 69,
+   "T": 434356,
+   "ok": true
+  },
+  "frankt_carlos_michelis_theme_(2012).ay": {
+   "raw": 10928,
+   "packed": 6691,
+   "depsize": 69,
+   "T": 1287239,
+   "ok": true
+  },
+  "imp_vibrations_outro_(1996).stc": {
+   "raw": 3022,
+   "packed": 994,
+   "depsize": 69,
+   "T": 233020,
+   "ok": true
+  },
+  "karbofos_wat_is_luv_(2016).pt3": {
+   "raw": 4073,
+   "packed": 1525,
+   "depsize": 69,
+   "T": 361635,
+   "ok": true
+  },
+  "kenotron_voodoo_soundtrack_(2000).pt3": {
+   "raw": 6430,
+   "packed": 2106,
+   "depsize": 69,
+   "T": 499352,
+   "ok": true
+  },
+  "keyjee_der_flaum_(2004).pt3": {
+   "raw": 10848,
+   "packed": 4297,
+   "depsize": 69,
+   "T": 1097648,
+   "ok": true
+  },
+  "ksa_19_mng.w_(1996).stp": {
+   "raw": 4710,
+   "packed": 2472,
+   "depsize": 69,
+   "T": 511114,
+   "ok": true
+  },
+  "mmcm_assured_(2000).pt3": {
+   "raw": 2822,
+   "packed": 1591,
+   "depsize": 69,
+   "T": 309524,
+   "ok": true
+  },
+  "nq_recycler_(2012).pt3": {
+   "raw": 7892,
+   "packed": 3045,
+   "depsize": 69,
+   "T": 700847,
+   "ok": true
+  },
+  "nq_synchronization_(2015).pt3": {
+   "raw": 11147,
+   "packed": 3910,
+   "depsize": 69,
+   "T": 963393,
+   "ok": true
+  },
+  "sairoos_inbetween_(2002).psc": {
+   "raw": 10048,
+   "packed": 2636,
+   "depsize": 69,
+   "T": 747828,
+   "ok": true
+  },
+  "scratcher_trashe2_(1997).psc": {
+   "raw": 5755,
+   "packed": 2268,
+   "depsize": 69,
+   "T": 528446,
+   "ok": true
+  },
+  "siril_olia_iz_lukoila_(2001).pt3": {
+   "raw": 3678,
+   "packed": 2171,
+   "depsize": 69,
+   "T": 399659,
+   "ok": true
+  },
+  "special_erase_firefly_title_1_(1988).ay": {
+   "raw": 7027,
+   "packed": 4781,
+   "depsize": 69,
+   "T": 744210,
+   "ok": true
+  },
+  "tdm_electric_city_(2002).sqt": {
+   "raw": 6344,
+   "packed": 2158,
+   "depsize": 69,
+   "T": 500576,
+   "ok": true
+  },
+  "tim_follin_chronos_(1987).ay": {
+   "raw": 6186,
+   "packed": 4120,
+   "depsize": 69,
+   "T": 764541,
+   "ok": true
+  },
+  "ziutek_shock7_(1992).stc": {
+   "raw": 2368,
+   "packed": 748,
+   "depsize": 69,
+   "T": 168325,
+   "ok": true
+  }
+ },
+ "ZX7 turbo": {
+  "obj1": {
+   "raw": 21504,
+   "packed": 10635,
+   "depsize": 88,
+   "T": 1659281,
+   "ok": true
+  },
+  "paper1": {
+   "raw": 53161,
+   "packed": 23882,
+   "depsize": 88,
+   "err": "too big for memory layout"
+  },
+  "paper3": {
+   "raw": 46526,
+   "packed": 22688,
+   "depsize": 88,
+   "err": "too big for memory layout"
+  },
+  "paper4": {
+   "raw": 13286,
+   "packed": 6369,
+   "depsize": 88,
+   "T": 1371990,
+   "ok": true
+  },
+  "paper5": {
+   "raw": 11954,
+   "packed": 5587,
+   "depsize": 88,
+   "T": 1192599,
+   "ok": true
+  },
+  "paper6": {
+   "raw": 38105,
+   "packed": 16739,
+   "depsize": 88,
+   "T": 3704620,
+   "ok": true
+  },
+  "progc": {
+   "raw": 39611,
+   "packed": 16754,
+   "depsize": 88,
+   "T": 3635670,
+   "ok": true
+  },
+  "progp": {
+   "raw": 49379,
+   "packed": 15004,
+   "depsize": 88,
+   "T": 3658177,
+   "ok": true
+  },
+  "cp.html": {
+   "raw": 24603,
+   "packed": 10120,
+   "depsize": 88,
+   "T": 2124521,
+   "ok": true
+  },
+  "fields.c": {
+   "raw": 11150,
+   "packed": 3551,
+   "depsize": 88,
+   "T": 843401,
+   "ok": true
+  },
+  "grammar.lsp": {
+   "raw": 3721,
+   "packed": 1318,
+   "depsize": 88,
+   "T": 287383,
+   "ok": true
+  },
+  "sum": {
+   "raw": 38240,
+   "packed": 15375,
+   "depsize": 88,
+   "T": 3087774,
+   "ok": true
+  },
+  "xargs.1": {
+   "raw": 4227,
+   "packed": 1904,
+   "depsize": 88,
+   "T": 394626,
+   "ok": true
+  },
+  "agyagos_graphics-robin_(2000).mc": {
+   "raw": 12288,
+   "packed": 3461,
+   "depsize": 88,
+   "T": 749167,
+   "ok": true
+  },
+  "bfox-dont_go_away_(2010).mg1": {
+   "raw": 19456,
+   "packed": 7198,
+   "depsize": 88,
+   "T": 1460133,
+   "ok": true
+  },
+  "craig_stevenson-rewind_to_side_a_(2015).ch$": {
+   "raw": 13831,
+   "packed": 4507,
+   "depsize": 88,
+   "T": 870389,
+   "ok": true
+  },
+  "darklight_when_i_sleep_i_see_demons_(2016).scr": {
+   "raw": 6912,
+   "packed": 4346,
+   "depsize": 88,
+   "T": 621672,
+   "ok": true
+  },
+  "dimidrol_bear_(2014).scr": {
+   "raw": 6912,
+   "packed": 6521,
+   "depsize": 88,
+   "T": 624426,
+   "ok": true
+  },
+  "dimidrol_good_morning_(2014).scr": {
+   "raw": 6912,
+   "packed": 4552,
+   "depsize": 88,
+   "T": 618037,
+   "ok": true
+  },
+  "diver_mercenary_3_(2013).bsc": {
+   "raw": 11136,
+   "packed": 3734,
+   "depsize": 88,
+   "T": 759991,
+   "ok": true
+  },
+  "diver_mercenary_4_(2014).scr": {
+   "raw": 6912,
+   "packed": 4942,
+   "depsize": 88,
+   "T": 671825,
+   "ok": true
+  },
+  "diver_tbk_logo_(2001).img": {
+   "raw": 13824,
+   "packed": 3619,
+   "depsize": 88,
+   "T": 824374,
+   "ok": true
+  },
+  "diver_underwood_(2002).scr": {
+   "raw": 6912,
+   "packed": 3118,
+   "depsize": 88,
+   "T": 488547,
+   "ok": true
+  },
+  "jose_a_casarrubios_humphrey_bogart_(1989).scr": {
+   "raw": 6912,
+   "packed": 3378,
+   "depsize": 88,
+   "T": 559532,
+   "ok": true
+  },
+  "karen_davies_firefly_(1988).scr": {
+   "raw": 6912,
+   "packed": 5521,
+   "depsize": 88,
+   "T": 605187,
+   "ok": true
+  },
+  "m_stawicki_exolon_(1987).scr": {
+   "raw": 6912,
+   "packed": 5498,
+   "depsize": 88,
+   "T": 668658,
+   "ok": true
+  },
+  "mac_cauldron_ii_(2016).scr": {
+   "raw": 6912,
+   "packed": 3013,
+   "depsize": 88,
+   "T": 440039,
+   "ok": true
+  },
+  "mac_phantis_(2014).scr": {
+   "raw": 6912,
+   "packed": 6971,
+   "depsize": 88,
+   "T": 550712,
+   "ok": true
+  },
+  "mixer_strelka_(1997).scr": {
+   "raw": 6912,
+   "packed": 4212,
+   "depsize": 88,
+   "T": 682267,
+   "ok": true
+  },
+  "moroz1999_vyplivaya_(2017).scr": {
+   "raw": 6912,
+   "packed": 4991,
+   "depsize": 88,
+   "T": 745433,
+   "ok": true
+  },
+  "oleg_origin_saboteur_ii_(2015).scr": {
+   "raw": 6912,
+   "packed": 5845,
+   "depsize": 88,
+   "T": 673304,
+   "ok": true
+  },
+  "pheel_stellar_contour_(2001).img": {
+   "raw": 13824,
+   "packed": 10751,
+   "depsize": 88,
+   "T": 1465678,
+   "ok": true
+  },
+  "piesiu_yoyo_bear_(2014).scr": {
+   "raw": 12288,
+   "packed": 8732,
+   "depsize": 88,
+   "T": 1337430,
+   "ok": true
+  },
+  "prof4d_4th_dimension_(2002).scr": {
+   "raw": 6912,
+   "packed": 3916,
+   "depsize": 88,
+   "T": 522933,
+   "ok": true
+  },
+  "prof4d_fairy_(2011).mg4": {
+   "raw": 15616,
+   "packed": 9287,
+   "depsize": 88,
+   "T": 1415862,
+   "ok": true
+  },
+  "prof4d_fructus_(2015).img": {
+   "raw": 13824,
+   "packed": 9655,
+   "depsize": 88,
+   "T": 1158803,
+   "ok": true
+  },
+  "r0bat_kotodrocherstvo_(2012).scr": {
+   "raw": 6912,
+   "packed": 4446,
+   "depsize": 88,
+   "T": 726826,
+   "ok": true
+  },
+  "r0m_dark_apprehensions_(2010).mg2": {
+   "raw": 18688,
+   "packed": 8618,
+   "depsize": 88,
+   "T": 1376352,
+   "ok": true
+  },
+  "rion_unreal_(2003).scr": {
+   "raw": 6912,
+   "packed": 6035,
+   "depsize": 88,
+   "T": 730750,
+   "ok": true
+  },
+  "riskej_sceners_gallery_(2008).img": {
+   "raw": 13824,
+   "packed": 8609,
+   "depsize": 88,
+   "T": 1251180,
+   "ok": true
+  },
+  "samanasuke_na_yug_poleteli_(2011).scr": {
+   "raw": 6912,
+   "packed": 6093,
+   "depsize": 88,
+   "T": 630740,
+   "ok": true
+  },
+  "slayer_stars_die_(2011).scr": {
+   "raw": 6912,
+   "packed": 5063,
+   "depsize": 88,
+   "T": 704813,
+   "ok": true
+  },
+  "vassa_gnezdo_(2016).scr": {
+   "raw": 6912,
+   "packed": 5508,
+   "depsize": 88,
+   "T": 639405,
+   "ok": true
+  },
+  "alterego.tzx": {
+   "raw": 38948,
+   "packed": 15312,
+   "depsize": 88,
+   "T": 2978682,
+   "ok": true
+  },
+  "avalon.bin": {
+   "raw": 39000,
+   "packed": 23854,
+   "depsize": 88,
+   "T": 3194545,
+   "ok": true
+  },
+  "bomb.tap": {
+   "raw": 61264,
+   "packed": 34986,
+   "depsize": 88,
+   "err": "too big for memory layout"
+  },
+  "chronos.bin": {
+   "raw": 49152,
+   "packed": 23279,
+   "depsize": 88,
+   "err": "too big for memory layout"
+  },
+  "eyeache.scl": {
+   "raw": 38953,
+   "packed": 39966,
+   "depsize": 88,
+   "err": "too big for memory layout"
+  },
+  "glooptroop.tap": {
+   "raw": 47449,
+   "packed": 26940,
+   "depsize": 88,
+   "err": "too big for memory layout"
+  },
+  "manicminer.tzx": {
+   "raw": 33205,
+   "packed": 14972,
+   "depsize": 88,
+   "T": 2394657,
+   "ok": true
+  },
+  "pariboro.tap": {
+   "raw": 33356,
+   "packed": 14684,
+   "depsize": 88,
+   "T": 2334443,
+   "ok": true
+  },
+  "prelimonty.tap": {
+   "raw": 53778,
+   "packed": 30364,
+   "depsize": 88,
+   "err": "too big for memory layout"
+  },
+  "rage.scl": {
+   "raw": 41839,
+   "packed": 40764,
+   "depsize": 88,
+   "err": "too big for memory layout"
+  },
+  "4mat_bomb_(2007).pt3": {
+   "raw": 7942,
+   "packed": 2807,
+   "depsize": 88,
+   "T": 516580,
+   "ok": true
+  },
+  "ben_daglish_dark_fusion_(1988).ay": {
+   "raw": 2811,
+   "packed": 2038,
+   "depsize": 88,
+   "T": 237855,
+   "ok": true
+  },
+  "c-jeff_fatal_snipe-my_lalka_is_back_(2005).pt3": {
+   "raw": 6806,
+   "packed": 2920,
+   "depsize": 88,
+   "T": 478592,
+   "ok": true
+  },
+  "d-juice_sentimental_motives_(1999).pt3": {
+   "raw": 4270,
+   "packed": 1787,
+   "depsize": 88,
+   "T": 318818,
+   "ok": true
+  },
+  "david_whittaker_savage_part_3_(1988).ay": {
+   "raw": 8425,
+   "packed": 4715,
+   "depsize": 88,
+   "T": 627099,
+   "ok": true
+  },
+  "evolver_krytexho_(1996).stc": {
+   "raw": 4453,
+   "packed": 1694,
+   "depsize": 88,
+   "T": 307770,
+   "ok": true
+  },
+  "factor6_tailwind_(2016).pt3": {
+   "raw": 8333,
+   "packed": 3208,
+   "depsize": 88,
+   "T": 599159,
+   "ok": true
+  },
+  "fatal_snipe_machined.pt2": {
+   "raw": 5339,
+   "packed": 2010,
+   "depsize": 88,
+   "T": 339479,
+   "ok": true
+  },
+  "frankt_carlos_michelis_theme_(2012).ay": {
+   "raw": 10928,
+   "packed": 6691,
+   "depsize": 88,
+   "T": 966647,
+   "ok": true
+  },
+  "imp_vibrations_outro_(1996).stc": {
+   "raw": 3022,
+   "packed": 994,
+   "depsize": 88,
+   "T": 187977,
+   "ok": true
+  },
+  "karbofos_wat_is_luv_(2016).pt3": {
+   "raw": 4073,
+   "packed": 1525,
+   "depsize": 88,
+   "T": 282664,
+   "ok": true
+  },
+  "kenotron_voodoo_soundtrack_(2000).pt3": {
+   "raw": 6430,
+   "packed": 2106,
+   "depsize": 88,
+   "T": 394988,
+   "ok": true
+  },
+  "keyjee_der_flaum_(2004).pt3": {
+   "raw": 10848,
+   "packed": 4297,
+   "depsize": 88,
+   "T": 839097,
+   "ok": true
+  },
+  "ksa_19_mng.w_(1996).stp": {
+   "raw": 4710,
+   "packed": 2472,
+   "depsize": 88,
+   "T": 390962,
+   "ok": true
+  },
+  "mmcm_assured_(2000).pt3": {
+   "raw": 2822,
+   "packed": 1591,
+   "depsize": 88,
+   "T": 239909,
+   "ok": true
+  },
+  "nq_recycler_(2012).pt3": {
+   "raw": 7892,
+   "packed": 3045,
+   "depsize": 88,
+   "T": 541867,
+   "ok": true
+  },
+  "nq_synchronization_(2015).pt3": {
+   "raw": 11147,
+   "packed": 3910,
+   "depsize": 88,
+   "T": 750061,
+   "ok": true
+  },
+  "sairoos_inbetween_(2002).psc": {
+   "raw": 10048,
+   "packed": 2636,
+   "depsize": 88,
+   "T": 594619,
+   "ok": true
+  },
+  "scratcher_trashe2_(1997).psc": {
+   "raw": 5755,
+   "packed": 2268,
+   "depsize": 88,
+   "T": 416055,
+   "ok": true
+  },
+  "siril_olia_iz_lukoila_(2001).pt3": {
+   "raw": 3678,
+   "packed": 2171,
+   "depsize": 88,
+   "T": 302737,
+   "ok": true
+  },
+  "special_erase_firefly_title_1_(1988).ay": {
+   "raw": 7027,
+   "packed": 4781,
+   "depsize": 88,
+   "T": 569995,
+   "ok": true
+  },
+  "tdm_electric_city_(2002).sqt": {
+   "raw": 6344,
+   "packed": 2158,
+   "depsize": 88,
+   "T": 398656,
+   "ok": true
+  },
+  "tim_follin_chronos_(1987).ay": {
+   "raw": 6186,
+   "packed": 4120,
+   "depsize": 88,
+   "T": 580318,
+   "ok": true
+  },
+  "ziutek_shock7_(1992).stc": {
+   "raw": 2368,
+   "packed": 748,
+   "depsize": 88,
+   "T": 135472,
+   "ok": true
+  }
+ },
+ "ApLib small (spke)": {
+  "obj1": {
+   "raw": 21504,
+   "packed": 9652,
+   "depsize": 139,
+   "T": 2603034,
+   "ok": true
+  },
+  "paper1": {
+   "raw": 53161,
+   "packed": 19236,
+   "depsize": 139,
+   "err": "too big for memory layout"
+  },
+  "paper3": {
+   "raw": 46526,
+   "packed": 19030,
+   "depsize": 139,
+   "err": "too big for memory layout"
+  },
+  "paper4": {
+   "raw": 13286,
+   "packed": 5793,
+   "depsize": 139,
+   "T": 1982647,
+   "ok": true
+  },
+  "paper5": {
+   "raw": 11954,
+   "packed": 5207,
+   "depsize": 139,
+   "T": 1751218,
+   "ok": true
+  },
+  "paper6": {
+   "raw": 38105,
+   "packed": 13735,
+   "depsize": 139,
+   "T": 5016383,
+   "ok": false
+  },
+  "progc": {
+   "raw": 39611,
+   "packed": 13824,
+   "depsize": 139,
+   "T": 4999652,
+   "ok": false
+  },
+  "progp": {
+   "raw": 49379,
+   "packed": 11272,
+   "depsize": 139,
+   "T": 4505076,
+   "ok": false
+  },
+  "cp.html": {
+   "raw": 24603,
+   "packed": 8412,
+   "depsize": 139,
+   "T": 2948004,
+   "ok": true
+  },
+  "fields.c": {
+   "raw": 11150,
+   "packed": 3208,
+   "depsize": 139,
+   "T": 1166513,
+   "ok": true
+  },
+  "grammar.lsp": {
+   "raw": 3721,
+   "packed": 1314,
+   "depsize": 139,
+   "T": 431474,
+   "ok": true
+  },
+  "sum": {
+   "raw": 38240,
+   "packed": 11530,
+   "depsize": 139,
+   "T": 3982521,
+   "ok": true
+  },
+  "xargs.1": {
+   "raw": 4227,
+   "packed": 1838,
+   "depsize": 139,
+   "T": 598128,
+   "ok": true
+  },
+  "agyagos_graphics-robin_(2000).mc": {
+   "raw": 12288,
+   "packed": 3333,
+   "depsize": 139,
+   "T": 1085648,
+   "ok": true
+  },
+  "bfox-dont_go_away_(2010).mg1": {
+   "raw": 19456,
+   "packed": 6700,
+   "depsize": 139,
+   "T": 2150760,
+   "ok": true
+  },
+  "craig_stevenson-rewind_to_side_a_(2015).ch$": {
+   "raw": 13831,
+   "packed": 4306,
+   "depsize": 139,
+   "T": 1315808,
+   "ok": true
+  },
+  "darklight_when_i_sleep_i_see_demons_(2016).scr": {
+   "raw": 6912,
+   "packed": 4237,
+   "depsize": 139,
+   "T": 973135,
+   "ok": true
+  },
+  "dimidrol_bear_(2014).scr": {
+   "raw": 6912,
+   "packed": 6519,
+   "depsize": 139,
+   "T": 1088689,
+   "ok": true
+  },
+  "dimidrol_good_morning_(2014).scr": {
+   "raw": 6912,
+   "packed": 4365,
+   "depsize": 139,
+   "T": 974036,
+   "ok": true
+  },
+  "diver_mercenary_3_(2013).bsc": {
+   "raw": 11136,
+   "packed": 3669,
+   "depsize": 139,
+   "T": 1103657,
+   "ok": true
+  },
+  "diver_mercenary_4_(2014).scr": {
+   "raw": 6912,
+   "packed": 4894,
+   "depsize": 139,
+   "T": 1089584,
+   "ok": true
+  },
+  "diver_tbk_logo_(2001).img": {
+   "raw": 13824,
+   "packed": 3276,
+   "depsize": 139,
+   "T": 1128668,
+   "ok": true
+  },
+  "diver_underwood_(2002).scr": {
+   "raw": 6912,
+   "packed": 2995,
+   "depsize": 139,
+   "T": 705459,
+   "ok": true
+  },
+  "jose_a_casarrubios_humphrey_bogart_(1989).scr": {
+   "raw": 6912,
+   "packed": 3312,
+   "depsize": 139,
+   "T": 865724,
+   "ok": true
+  },
+  "karen_davies_firefly_(1988).scr": {
+   "raw": 6912,
+   "packed": 5486,
+   "depsize": 139,
+   "T": 996281,
+   "ok": true
+  },
+  "m_stawicki_exolon_(1987).scr": {
+   "raw": 6912,
+   "packed": 5395,
+   "depsize": 139,
+   "T": 1093209,
+   "ok": true
+  },
+  "mac_cauldron_ii_(2016).scr": {
+   "raw": 6912,
+   "packed": 2891,
+   "depsize": 139,
+   "T": 628684,
+   "ok": true
+  },
+  "mac_phantis_(2014).scr": {
+   "raw": 6912,
+   "packed": 6942,
+   "depsize": 139,
+   "T": 1009589,
+   "ok": true
+  },
+  "mixer_strelka_(1997).scr": {
+   "raw": 6912,
+   "packed": 4058,
+   "depsize": 139,
+   "T": 1074825,
+   "ok": true
+  },
+  "moroz1999_vyplivaya_(2017).scr": {
+   "raw": 6912,
+   "packed": 4906,
+   "depsize": 139,
+   "T": 1207124,
+   "ok": true
+  },
+  "oleg_origin_saboteur_ii_(2015).scr": {
+   "raw": 6912,
+   "packed": 5806,
+   "depsize": 139,
+   "T": 1154783,
+   "ok": true
+  },
+  "pheel_stellar_contour_(2001).img": {
+   "raw": 13824,
+   "packed": 10683,
+   "depsize": 139,
+   "T": 2424967,
+   "ok": true
+  },
+  "piesiu_yoyo_bear_(2014).scr": {
+   "raw": 12288,
+   "packed": 8465,
+   "depsize": 139,
+   "T": 2198868,
+   "ok": true
+  },
+  "prof4d_4th_dimension_(2002).scr": {
+   "raw": 6912,
+   "packed": 3839,
+   "depsize": 139,
+   "T": 848468,
+   "ok": true
+  },
+  "prof4d_fairy_(2011).mg4": {
+   "raw": 15616,
+   "packed": 9022,
+   "depsize": 139,
+   "T": 2233118,
+   "ok": true
+  },
+  "prof4d_fructus_(2015).img": {
+   "raw": 13824,
+   "packed": 9376,
+   "depsize": 139,
+   "T": 1877549,
+   "ok": true
+  },
+  "r0bat_kotodrocherstvo_(2012).scr": {
+   "raw": 6912,
+   "packed": 4277,
+   "depsize": 139,
+   "T": 1125059,
+   "ok": true
+  },
+  "r0m_dark_apprehensions_(2010).mg2": {
+   "raw": 18688,
+   "packed": 8291,
+   "depsize": 139,
+   "T": 2119164,
+   "ok": true
+  },
+  "rion_unreal_(2003).scr": {
+   "raw": 6912,
+   "packed": 6049,
+   "depsize": 139,
+   "T": 1229147,
+   "ok": true
+  },
+  "riskej_sceners_gallery_(2008).img": {
+   "raw": 13824,
+   "packed": 7965,
+   "depsize": 139,
+   "T": 1931987,
+   "ok": true
+  },
+  "samanasuke_na_yug_poleteli_(2011).scr": {
+   "raw": 6912,
+   "packed": 6079,
+   "depsize": 139,
+   "T": 1088763,
+   "ok": true
+  },
+  "slayer_stars_die_(2011).scr": {
+   "raw": 6912,
+   "packed": 4999,
+   "depsize": 139,
+   "T": 1132508,
+   "ok": true
+  },
+  "vassa_gnezdo_(2016).scr": {
+   "raw": 6912,
+   "packed": 5437,
+   "depsize": 139,
+   "T": 1074037,
+   "ok": true
+  },
+  "alterego.tzx": {
+   "raw": 38948,
+   "packed": 13390,
+   "depsize": 139,
+   "T": 4860013,
+   "ok": false
+  },
+  "avalon.bin": {
+   "raw": 39000,
+   "packed": 22771,
+   "depsize": 139,
+   "T": 5545830,
+   "ok": true
+  },
+  "bomb.tap": {
+   "raw": 61264,
+   "packed": 33498,
+   "depsize": 139,
+   "err": "too big for memory layout"
+  },
+  "chronos.bin": {
+   "raw": 49152,
+   "packed": 21781,
+   "depsize": 139,
+   "err": "too big for memory layout"
+  },
+  "eyeache.scl": {
+   "raw": 38953,
+   "packed": 38863,
+   "depsize": 139,
+   "err": "too big for memory layout"
+  },
+  "glooptroop.tap": {
+   "raw": 47449,
+   "packed": 25107,
+   "depsize": 139,
+   "err": "too big for memory layout"
+  },
+  "manicminer.tzx": {
+   "raw": 33205,
+   "packed": 13442,
+   "depsize": 139,
+   "T": 3800018,
+   "ok": true
+  },
+  "pariboro.tap": {
+   "raw": 33356,
+   "packed": 13773,
+   "depsize": 139,
+   "T": 3822399,
+   "ok": true
+  },
+  "prelimonty.tap": {
+   "raw": 53778,
+   "packed": 28788,
+   "depsize": 139,
+   "err": "too big for memory layout"
+  },
+  "rage.scl": {
+   "raw": 41839,
+   "packed": 38927,
+   "depsize": 139,
+   "err": "too big for memory layout"
+  },
+  "4mat_bomb_(2007).pt3": {
+   "raw": 7942,
+   "packed": 2438,
+   "depsize": 139,
+   "T": 784182,
+   "ok": true
+  },
+  "ben_daglish_dark_fusion_(1988).ay": {
+   "raw": 2811,
+   "packed": 1959,
+   "depsize": 139,
+   "T": 445527,
+   "ok": true
+  },
+  "c-jeff_fatal_snipe-my_lalka_is_back_(2005).pt3": {
+   "raw": 6806,
+   "packed": 2662,
+   "depsize": 139,
+   "T": 791353,
+   "ok": true
+  },
+  "d-juice_sentimental_motives_(1999).pt3": {
+   "raw": 4270,
+   "packed": 1626,
+   "depsize": 139,
+   "T": 537483,
+   "ok": true
+  },
+  "david_whittaker_savage_part_3_(1988).ay": {
+   "raw": 8425,
+   "packed": 3920,
+   "depsize": 139,
+   "T": 1060477,
+   "ok": true
+  },
+  "evolver_krytexho_(1996).stc": {
+   "raw": 4453,
+   "packed": 1502,
+   "depsize": 139,
+   "T": 556438,
+   "ok": true
+  },
+  "factor6_tailwind_(2016).pt3": {
+   "raw": 8333,
+   "packed": 2948,
+   "depsize": 139,
+   "T": 943640,
+   "ok": true
+  },
+  "fatal_snipe_machined.pt2": {
+   "raw": 5339,
+   "packed": 1883,
+   "depsize": 139,
+   "T": 556604,
+   "ok": true
+  },
+  "frankt_carlos_michelis_theme_(2012).ay": {
+   "raw": 10928,
+   "packed": 6345,
+   "depsize": 139,
+   "T": 1689943,
+   "ok": true
+  },
+  "imp_vibrations_outro_(1996).stc": {
+   "raw": 3022,
+   "packed": 924,
+   "depsize": 139,
+   "T": 324910,
+   "ok": true
+  },
+  "karbofos_wat_is_luv_(2016).pt3": {
+   "raw": 4073,
+   "packed": 1391,
+   "depsize": 139,
+   "T": 452984,
+   "ok": true
+  },
+  "kenotron_voodoo_soundtrack_(2000).pt3": {
+   "raw": 6430,
+   "packed": 1928,
+   "depsize": 139,
+   "T": 622646,
+   "ok": true
+  },
+  "keyjee_der_flaum_(2004).pt3": {
+   "raw": 10848,
+   "packed": 3887,
+   "depsize": 139,
+   "T": 1259503,
+   "ok": true
+  },
+  "ksa_19_mng.w_(1996).stp": {
+   "raw": 4710,
+   "packed": 2229,
+   "depsize": 139,
+   "T": 694541,
+   "ok": true
+  },
+  "mmcm_assured_(2000).pt3": {
+   "raw": 2822,
+   "packed": 1443,
+   "depsize": 139,
+   "T": 441508,
+   "ok": true
+  },
+  "nq_recycler_(2012).pt3": {
+   "raw": 7892,
+   "packed": 2696,
+   "depsize": 139,
+   "T": 812288,
+   "ok": true
+  },
+  "nq_synchronization_(2015).pt3": {
+   "raw": 11147,
+   "packed": 3479,
+   "depsize": 139,
+   "T": 1123182,
+   "ok": true
+  },
+  "sairoos_inbetween_(2002).psc": {
+   "raw": 10048,
+   "packed": 2269,
+   "depsize": 139,
+   "T": 822985,
+   "ok": true
+  },
+  "scratcher_trashe2_(1997).psc": {
+   "raw": 5755,
+   "packed": 2120,
+   "depsize": 139,
+   "T": 648136,
+   "ok": true
+  },
+  "siril_olia_iz_lukoila_(2001).pt3": {
+   "raw": 3678,
+   "packed": 2030,
+   "depsize": 139,
+   "T": 554293,
+   "ok": true
+  },
+  "special_erase_firefly_title_1_(1988).ay": {
+   "raw": 7027,
+   "packed": 4566,
+   "depsize": 139,
+   "T": 1082750,
+   "ok": true
+  },
+  "tdm_electric_city_(2002).sqt": {
+   "raw": 6344,
+   "packed": 2018,
+   "depsize": 139,
+   "T": 659533,
+   "ok": true
+  },
+  "tim_follin_chronos_(1987).ay": {
+   "raw": 6186,
+   "packed": 2185,
+   "depsize": 139,
+   "T": 626481,
+   "ok": true
+  },
+  "ziutek_shock7_(1992).stc": {
+   "raw": 2368,
+   "packed": 706,
+   "depsize": 139,
+   "T": 221837,
+   "ok": true
+  }
+ },
+ "ApLib fast (spke)": {
+  "obj1": {
+   "raw": 21504,
+   "packed": 9652,
+   "depsize": 235,
+   "T": 1680229,
+   "ok": true
+  },
+  "paper1": {
+   "raw": 53161,
+   "packed": 19236,
+   "depsize": 235,
+   "err": "too big for memory layout"
+  },
+  "paper3": {
+   "raw": 46526,
+   "packed": 19030,
+   "depsize": 235,
+   "err": "too big for memory layout"
+  },
+  "paper4": {
+   "raw": 13286,
+   "packed": 5793,
+   "depsize": 235,
+   "T": 1292995,
+   "ok": true
+  },
+  "paper5": {
+   "raw": 11954,
+   "packed": 5207,
+   "depsize": 235,
+   "T": 1143365,
+   "ok": true
+  },
+  "paper6": {
+   "raw": 38105,
+   "packed": 13735,
+   "depsize": 235,
+   "T": 3292181,
+   "ok": false
+  },
+  "progc": {
+   "raw": 39611,
+   "packed": 13824,
+   "depsize": 235,
+   "T": 3294813,
+   "ok": false
+  },
+  "progp": {
+   "raw": 49379,
+   "packed": 11272,
+   "depsize": 235,
+   "T": 3084469,
+   "ok": false
+  },
+  "cp.html": {
+   "raw": 24603,
+   "packed": 8412,
+   "depsize": 235,
+   "T": 1947758,
+   "ok": true
+  },
+  "fields.c": {
+   "raw": 11150,
+   "packed": 3208,
+   "depsize": 235,
+   "T": 788160,
+   "ok": true
+  },
+  "grammar.lsp": {
+   "raw": 3721,
+   "packed": 1314,
+   "depsize": 235,
+   "T": 287779,
+   "ok": true
+  },
+  "sum": {
+   "raw": 38240,
+   "packed": 11530,
+   "depsize": 235,
+   "T": 2641940,
+   "ok": true
+  },
+  "xargs.1": {
+   "raw": 4227,
+   "packed": 1838,
+   "depsize": 235,
+   "T": 391598,
+   "ok": true
+  },
+  "agyagos_graphics-robin_(2000).mc": {
+   "raw": 12288,
+   "packed": 3333,
+   "depsize": 235,
+   "T": 730673,
+   "ok": true
+  },
+  "bfox-dont_go_away_(2010).mg1": {
+   "raw": 19456,
+   "packed": 6700,
+   "depsize": 235,
+   "T": 1412162,
+   "ok": true
+  },
+  "craig_stevenson-rewind_to_side_a_(2015).ch$": {
+   "raw": 13831,
+   "packed": 4306,
+   "depsize": 235,
+   "T": 879246,
+   "ok": true
+  },
+  "darklight_when_i_sleep_i_see_demons_(2016).scr": {
+   "raw": 6912,
+   "packed": 4237,
+   "depsize": 235,
+   "T": 609836,
+   "ok": true
+  },
+  "dimidrol_bear_(2014).scr": {
+   "raw": 6912,
+   "packed": 6519,
+   "depsize": 235,
+   "T": 656138,
+   "ok": true
+  },
+  "dimidrol_good_morning_(2014).scr": {
+   "raw": 6912,
+   "packed": 4365,
+   "depsize": 235,
+   "T": 605906,
+   "ok": true
+  },
+  "diver_mercenary_3_(2013).bsc": {
+   "raw": 11136,
+   "packed": 3669,
+   "depsize": 235,
+   "T": 735451,
+   "ok": true
+  },
+  "diver_mercenary_4_(2014).scr": {
+   "raw": 6912,
+   "packed": 4894,
+   "depsize": 235,
+   "T": 678347,
+   "ok": true
+  },
+  "diver_tbk_logo_(2001).img": {
+   "raw": 13824,
+   "packed": 3276,
+   "depsize": 235,
+   "T": 766913,
+   "ok": true
+  },
+  "diver_underwood_(2002).scr": {
+   "raw": 6912,
+   "packed": 2995,
+   "depsize": 235,
+   "T": 453192,
+   "ok": true
+  },
+  "jose_a_casarrubios_humphrey_bogart_(1989).scr": {
+   "raw": 6912,
+   "packed": 3312,
+   "depsize": 235,
+   "T": 557304,
+   "ok": true
+  },
+  "karen_davies_firefly_(1988).scr": {
+   "raw": 6912,
+   "packed": 5486,
+   "depsize": 235,
+   "T": 609927,
+   "ok": true
+  },
+  "m_stawicki_exolon_(1987).scr": {
+   "raw": 6912,
+   "packed": 5395,
+   "depsize": 235,
+   "T": 671457,
+   "ok": true
+  },
+  "mac_cauldron_ii_(2016).scr": {
+   "raw": 6912,
+   "packed": 2891,
+   "depsize": 235,
+   "T": 407057,
+   "ok": true
+  },
+  "mac_phantis_(2014).scr": {
+   "raw": 6912,
+   "packed": 6942,
+   "depsize": 235,
+   "T": 596483,
+   "ok": true
+  },
+  "mixer_strelka_(1997).scr": {
+   "raw": 6912,
+   "packed": 4058,
+   "depsize": 235,
+   "T": 680057,
+   "ok": true
+  },
+  "moroz1999_vyplivaya_(2017).scr": {
+   "raw": 6912,
+   "packed": 4906,
+   "depsize": 235,
+   "T": 757940,
+   "ok": true
+  },
+  "oleg_origin_saboteur_ii_(2015).scr": {
+   "raw": 6912,
+   "packed": 5806,
+   "depsize": 235,
+   "T": 707601,
+   "ok": true
+  },
+  "pheel_stellar_contour_(2001).img": {
+   "raw": 13824,
+   "packed": 10683,
+   "depsize": 235,
+   "T": 1509291,
+   "ok": true
+  },
+  "piesiu_yoyo_bear_(2014).scr": {
+   "raw": 12288,
+   "packed": 8465,
+   "depsize": 235,
+   "T": 1371815,
+   "ok": true
+  },
+  "prof4d_4th_dimension_(2002).scr": {
+   "raw": 6912,
+   "packed": 3839,
+   "depsize": 235,
+   "T": 535008,
+   "ok": true
+  },
+  "prof4d_fairy_(2011).mg4": {
+   "raw": 15616,
+   "packed": 9022,
+   "depsize": 235,
+   "T": 1408988,
+   "ok": true
+  },
+  "prof4d_fructus_(2015).img": {
+   "raw": 13824,
+   "packed": 9376,
+   "depsize": 235,
+   "T": 1163792,
+   "ok": true
+  },
+  "r0bat_kotodrocherstvo_(2012).scr": {
+   "raw": 6912,
+   "packed": 4277,
+   "depsize": 235,
+   "T": 710799,
+   "ok": true
+  },
+  "r0m_dark_apprehensions_(2010).mg2": {
+   "raw": 18688,
+   "packed": 8291,
+   "depsize": 235,
+   "T": 1364203,
+   "ok": true
+  },
+  "rion_unreal_(2003).scr": {
+   "raw": 6912,
+   "packed": 6049,
+   "depsize": 235,
+   "T": 753944,
+   "ok": true
+  },
+  "riskej_sceners_gallery_(2008).img": {
+   "raw": 13824,
+   "packed": 7965,
+   "depsize": 235,
+   "T": 1214877,
+   "ok": true
+  },
+  "samanasuke_na_yug_poleteli_(2011).scr": {
+   "raw": 6912,
+   "packed": 6079,
+   "depsize": 235,
+   "T": 661011,
+   "ok": true
+  },
+  "slayer_stars_die_(2011).scr": {
+   "raw": 6912,
+   "packed": 4999,
+   "depsize": 235,
+   "T": 708029,
+   "ok": true
+  },
+  "vassa_gnezdo_(2016).scr": {
+   "raw": 6912,
+   "packed": 5437,
+   "depsize": 235,
+   "T": 659148,
+   "ok": true
+  },
+  "alterego.tzx": {
+   "raw": 38948,
+   "packed": 13390,
+   "depsize": 235,
+   "T": 3173629,
+   "ok": false
+  },
+  "avalon.bin": {
+   "raw": 39000,
+   "packed": 22771,
+   "depsize": 235,
+   "T": 3514056,
+   "ok": true
+  },
+  "bomb.tap": {
+   "raw": 61264,
+   "packed": 33498,
+   "depsize": 235,
+   "err": "too big for memory layout"
+  },
+  "chronos.bin": {
+   "raw": 49152,
+   "packed": 21781,
+   "depsize": 235,
+   "err": "too big for memory layout"
+  },
+  "eyeache.scl": {
+   "raw": 38953,
+   "packed": 38863,
+   "depsize": 235,
+   "err": "too big for memory layout"
+  },
+  "glooptroop.tap": {
+   "raw": 47449,
+   "packed": 25107,
+   "depsize": 235,
+   "err": "too big for memory layout"
+  },
+  "manicminer.tzx": {
+   "raw": 33205,
+   "packed": 13442,
+   "depsize": 235,
+   "T": 2471514,
+   "ok": true
+  },
+  "pariboro.tap": {
+   "raw": 33356,
+   "packed": 13773,
+   "depsize": 235,
+   "T": 2494088,
+   "ok": true
+  },
+  "prelimonty.tap": {
+   "raw": 53778,
+   "packed": 28788,
+   "depsize": 235,
+   "err": "too big for memory layout"
+  },
+  "rage.scl": {
+   "raw": 41839,
+   "packed": 38927,
+   "depsize": 235,
+   "err": "too big for memory layout"
+  },
+  "4mat_bomb_(2007).pt3": {
+   "raw": 7942,
+   "packed": 2438,
+   "depsize": 235,
+   "T": 523072,
+   "ok": true
+  },
+  "ben_daglish_dark_fusion_(1988).ay": {
+   "raw": 2811,
+   "packed": 1959,
+   "depsize": 235,
+   "T": 278131,
+   "ok": true
+  },
+  "c-jeff_fatal_snipe-my_lalka_is_back_(2005).pt3": {
+   "raw": 6806,
+   "packed": 2662,
+   "depsize": 235,
+   "T": 517587,
+   "ok": true
+  },
+  "d-juice_sentimental_motives_(1999).pt3": {
+   "raw": 4270,
+   "packed": 1626,
+   "depsize": 235,
+   "T": 350170,
+   "ok": true
+  },
+  "david_whittaker_savage_part_3_(1988).ay": {
+   "raw": 8425,
+   "packed": 3920,
+   "depsize": 235,
+   "T": 680812,
+   "ok": true
+  },
+  "evolver_krytexho_(1996).stc": {
+   "raw": 4453,
+   "packed": 1502,
+   "depsize": 235,
+   "T": 363262,
+   "ok": true
+  },
+  "factor6_tailwind_(2016).pt3": {
+   "raw": 8333,
+   "packed": 2948,
+   "depsize": 235,
+   "T": 623222,
+   "ok": true
+  },
+  "fatal_snipe_machined.pt2": {
+   "raw": 5339,
+   "packed": 1883,
+   "depsize": 235,
+   "T": 367688,
+   "ok": true
+  },
+  "frankt_carlos_michelis_theme_(2012).ay": {
+   "raw": 10928,
+   "packed": 6345,
+   "depsize": 235,
+   "T": 1072657,
+   "ok": true
+  },
+  "imp_vibrations_outro_(1996).stc": {
+   "raw": 3022,
+   "packed": 924,
+   "depsize": 235,
+   "T": 216485,
+   "ok": true
+  },
+  "karbofos_wat_is_luv_(2016).pt3": {
+   "raw": 4073,
+   "packed": 1391,
+   "depsize": 235,
+   "T": 298668,
+   "ok": true
+  },
+  "kenotron_voodoo_soundtrack_(2000).pt3": {
+   "raw": 6430,
+   "packed": 1928,
+   "depsize": 235,
+   "T": 416876,
+   "ok": true
+  },
+  "keyjee_der_flaum_(2004).pt3": {
+   "raw": 10848,
+   "packed": 3887,
+   "depsize": 235,
+   "T": 828129,
+   "ok": true
+  },
+  "ksa_19_mng.w_(1996).stp": {
+   "raw": 4710,
+   "packed": 2229,
+   "depsize": 235,
+   "T": 444409,
+   "ok": true
+  },
+  "mmcm_assured_(2000).pt3": {
+   "raw": 2822,
+   "packed": 1443,
+   "depsize": 235,
+   "T": 280757,
+   "ok": true
+  },
+  "nq_recycler_(2012).pt3": {
+   "raw": 7892,
+   "packed": 2696,
+   "depsize": 235,
+   "T": 538493,
+   "ok": true
+  },
+  "nq_synchronization_(2015).pt3": {
+   "raw": 11147,
+   "packed": 3479,
+   "depsize": 235,
+   "T": 749386,
+   "ok": true
+  },
+  "sairoos_inbetween_(2002).psc": {
+   "raw": 10048,
+   "packed": 2269,
+   "depsize": 235,
+   "T": 566976,
+   "ok": true
+  },
+  "scratcher_trashe2_(1997).psc": {
+   "raw": 5755,
+   "packed": 2120,
+   "depsize": 235,
+   "T": 426462,
+   "ok": true
+  },
+  "siril_olia_iz_lukoila_(2001).pt3": {
+   "raw": 3678,
+   "packed": 2030,
+   "depsize": 235,
+   "T": 351820,
+   "ok": true
+  },
+  "special_erase_firefly_title_1_(1988).ay": {
+   "raw": 7027,
+   "packed": 4566,
+   "depsize": 235,
+   "T": 680168,
+   "ok": true
+  },
+  "tdm_electric_city_(2002).sqt": {
+   "raw": 6344,
+   "packed": 2018,
+   "depsize": 235,
+   "T": 437567,
+   "ok": true
+  },
+  "tim_follin_chronos_(1987).ay": {
+   "raw": 6186,
+   "packed": 2185,
+   "depsize": 235,
+   "T": 415307,
+   "ok": true
+  },
+  "ziutek_shock7_(1992).stc": {
+   "raw": 2368,
+   "packed": 706,
+   "depsize": 235,
+   "T": 149043,
+   "ok": true
+  }
+ },
+ "ApLib 156b (Metalbrain)": {
+  "obj1": {
+   "raw": 21504,
+   "packed": 9652,
+   "depsize": 156,
+   "T": 3314463,
+   "ok": true
+  },
+  "paper1": {
+   "raw": 53161,
+   "packed": 19236,
+   "depsize": 156,
+   "err": "too big for memory layout"
+  },
+  "paper3": {
+   "raw": 46526,
+   "packed": 19030,
+   "depsize": 156,
+   "err": "too big for memory layout"
+  },
+  "paper4": {
+   "raw": 13286,
+   "packed": 5793,
+   "depsize": 156,
+   "T": 2536323,
+   "ok": true
+  },
+  "paper5": {
+   "raw": 11954,
+   "packed": 5207,
+   "depsize": 156,
+   "T": 2237816,
+   "ok": true
+  },
+  "paper6": {
+   "raw": 38105,
+   "packed": 13735,
+   "depsize": 156,
+   "T": 6419379,
+   "ok": false
+  },
+  "progc": {
+   "raw": 39611,
+   "packed": 13824,
+   "depsize": 156,
+   "T": 6387794,
+   "ok": false
+  },
+  "progp": {
+   "raw": 49379,
+   "packed": 11272,
+   "depsize": 156,
+   "T": 5651808,
+   "ok": false
+  },
+  "cp.html": {
+   "raw": 24603,
+   "packed": 8412,
+   "depsize": 156,
+   "T": 3762859,
+   "ok": true
+  },
+  "fields.c": {
+   "raw": 11150,
+   "packed": 3208,
+   "depsize": 156,
+   "T": 1468374,
+   "ok": true
+  },
+  "grammar.lsp": {
+   "raw": 3721,
+   "packed": 1314,
+   "depsize": 156,
+   "T": 543078,
+   "ok": true
+  },
+  "sum": {
+   "raw": 38240,
+   "packed": 11530,
+   "depsize": 156,
+   "T": 5006253,
+   "ok": true
+  },
+  "xargs.1": {
+   "raw": 4227,
+   "packed": 1838,
+   "depsize": 156,
+   "T": 759897,
+   "ok": true
+  },
+  "agyagos_graphics-robin_(2000).mc": {
+   "raw": 12288,
+   "packed": 3333,
+   "depsize": 156,
+   "T": 1359293,
+   "ok": true
+  },
+  "bfox-dont_go_away_(2010).mg1": {
+   "raw": 19456,
+   "packed": 6700,
+   "depsize": 156,
+   "T": 2726292,
+   "ok": true
+  },
+  "craig_stevenson-rewind_to_side_a_(2015).ch$": {
+   "raw": 13831,
+   "packed": 4306,
+   "depsize": 156,
+   "T": 1661785,
+   "ok": true
+  },
+  "darklight_when_i_sleep_i_see_demons_(2016).scr": {
+   "raw": 6912,
+   "packed": 4237,
+   "depsize": 156,
+   "T": 1261668,
+   "ok": true
+  },
+  "dimidrol_bear_(2014).scr": {
+   "raw": 6912,
+   "packed": 6519,
+   "depsize": 156,
+   "T": 1434453,
+   "ok": true
+  },
+  "dimidrol_good_morning_(2014).scr": {
+   "raw": 6912,
+   "packed": 4365,
+   "depsize": 156,
+   "T": 1263338,
+   "ok": true
+  },
+  "diver_mercenary_3_(2013).bsc": {
+   "raw": 11136,
+   "packed": 3669,
+   "depsize": 156,
+   "T": 1390449,
+   "ok": true
+  },
+  "diver_mercenary_4_(2014).scr": {
+   "raw": 6912,
+   "packed": 4894,
+   "depsize": 156,
+   "T": 1413796,
+   "ok": true
+  },
+  "diver_tbk_logo_(2001).img": {
+   "raw": 13824,
+   "packed": 3276,
+   "depsize": 156,
+   "T": 1413211,
+   "ok": true
+  },
+  "diver_underwood_(2002).scr": {
+   "raw": 6912,
+   "packed": 2995,
+   "depsize": 156,
+   "T": 904219,
+   "ok": true
+  },
+  "jose_a_casarrubios_humphrey_bogart_(1989).scr": {
+   "raw": 6912,
+   "packed": 3312,
+   "depsize": 156,
+   "T": 1108961,
+   "ok": true
+  },
+  "karen_davies_firefly_(1988).scr": {
+   "raw": 6912,
+   "packed": 5486,
+   "depsize": 156,
+   "T": 1304876,
+   "ok": true
+  },
+  "m_stawicki_exolon_(1987).scr": {
+   "raw": 6912,
+   "packed": 5395,
+   "depsize": 156,
+   "T": 1428007,
+   "ok": true
+  },
+  "mac_cauldron_ii_(2016).scr": {
+   "raw": 6912,
+   "packed": 2891,
+   "depsize": 156,
+   "T": 804847,
+   "ok": true
+  },
+  "mac_phantis_(2014).scr": {
+   "raw": 6912,
+   "packed": 6942,
+   "depsize": 156,
+   "T": 1345231,
+   "ok": true
+  },
+  "mixer_strelka_(1997).scr": {
+   "raw": 6912,
+   "packed": 4058,
+   "depsize": 156,
+   "T": 1381917,
+   "ok": true
+  },
+  "moroz1999_vyplivaya_(2017).scr": {
+   "raw": 6912,
+   "packed": 4906,
+   "depsize": 156,
+   "T": 1555638,
+   "ok": true
+  },
+  "oleg_origin_saboteur_ii_(2015).scr": {
+   "raw": 6912,
+   "packed": 5806,
+   "depsize": 156,
+   "T": 1508872,
+   "ok": true
+  },
+  "pheel_stellar_contour_(2001).img": {
+   "raw": 13824,
+   "packed": 10683,
+   "depsize": 156,
+   "T": 3146357,
+   "ok": true
+  },
+  "piesiu_yoyo_bear_(2014).scr": {
+   "raw": 12288,
+   "packed": 8465,
+   "depsize": 156,
+   "T": 2843281,
+   "ok": true
+  },
+  "prof4d_4th_dimension_(2002).scr": {
+   "raw": 6912,
+   "packed": 3839,
+   "depsize": 156,
+   "T": 1099023,
+   "ok": true
+  },
+  "prof4d_fairy_(2011).mg4": {
+   "raw": 15616,
+   "packed": 9022,
+   "depsize": 156,
+   "T": 2887692,
+   "ok": true
+  },
+  "prof4d_fructus_(2015).img": {
+   "raw": 13824,
+   "packed": 9376,
+   "depsize": 156,
+   "T": 2450831,
+   "ok": true
+  },
+  "r0bat_kotodrocherstvo_(2012).scr": {
+   "raw": 6912,
+   "packed": 4277,
+   "depsize": 156,
+   "T": 1443041,
+   "ok": true
+  },
+  "r0m_dark_apprehensions_(2010).mg2": {
+   "raw": 18688,
+   "packed": 8291,
+   "depsize": 156,
+   "T": 2713635,
+   "ok": true
+  },
+  "rion_unreal_(2003).scr": {
+   "raw": 6912,
+   "packed": 6049,
+   "depsize": 156,
+   "T": 1600621,
+   "ok": true
+  },
+  "riskej_sceners_gallery_(2008).img": {
+   "raw": 13824,
+   "packed": 7965,
+   "depsize": 156,
+   "T": 2495376,
+   "ok": true
+  },
+  "samanasuke_na_yug_poleteli_(2011).scr": {
+   "raw": 6912,
+   "packed": 6079,
+   "depsize": 156,
+   "T": 1430694,
+   "ok": true
+  },
+  "slayer_stars_die_(2011).scr": {
+   "raw": 6912,
+   "packed": 4999,
+   "depsize": 156,
+   "T": 1460943,
+   "ok": true
+  },
+  "vassa_gnezdo_(2016).scr": {
+   "raw": 6912,
+   "packed": 5437,
+   "depsize": 156,
+   "T": 1402021,
+   "ok": true
+  },
+  "alterego.tzx": {
+   "raw": 38948,
+   "packed": 13390,
+   "depsize": 156,
+   "T": 6150380,
+   "ok": false
+  },
+  "avalon.bin": {
+   "raw": 39000,
+   "packed": 22771,
+   "depsize": 156,
+   "T": 7128652,
+   "ok": true
+  },
+  "bomb.tap": {
+   "raw": 61264,
+   "packed": 33498,
+   "depsize": 156,
+   "err": "too big for memory layout"
+  },
+  "chronos.bin": {
+   "raw": 49152,
+   "packed": 21781,
+   "depsize": 156,
+   "err": "too big for memory layout"
+  },
+  "eyeache.scl": {
+   "raw": 38953,
+   "packed": 38863,
+   "depsize": 156,
+   "err": "too big for memory layout"
+  },
+  "glooptroop.tap": {
+   "raw": 47449,
+   "packed": 25107,
+   "depsize": 156,
+   "err": "too big for memory layout"
+  },
+  "manicminer.tzx": {
+   "raw": 33205,
+   "packed": 13442,
+   "depsize": 156,
+   "T": 4831945,
+   "ok": true
+  },
+  "pariboro.tap": {
+   "raw": 33356,
+   "packed": 13773,
+   "depsize": 156,
+   "T": 4825488,
+   "ok": true
+  },
+  "prelimonty.tap": {
+   "raw": 53778,
+   "packed": 28788,
+   "depsize": 156,
+   "err": "too big for memory layout"
+  },
+  "rage.scl": {
+   "raw": 41839,
+   "packed": 38927,
+   "depsize": 156,
+   "err": "too big for memory layout"
+  },
+  "4mat_bomb_(2007).pt3": {
+   "raw": 7942,
+   "packed": 2438,
+   "depsize": 156,
+   "T": 983510,
+   "ok": true
+  },
+  "ben_daglish_dark_fusion_(1988).ay": {
+   "raw": 2811,
+   "packed": 1959,
+   "depsize": 156,
+   "T": 571089,
+   "ok": true
+  },
+  "c-jeff_fatal_snipe-my_lalka_is_back_(2005).pt3": {
+   "raw": 6806,
+   "packed": 2662,
+   "depsize": 156,
+   "T": 998975,
+   "ok": true
+  },
+  "d-juice_sentimental_motives_(1999).pt3": {
+   "raw": 4270,
+   "packed": 1626,
+   "depsize": 156,
+   "T": 677820,
+   "ok": true
+  },
+  "david_whittaker_savage_part_3_(1988).ay": {
+   "raw": 8425,
+   "packed": 3920,
+   "depsize": 156,
+   "T": 1352666,
+   "ok": true
+  },
+  "evolver_krytexho_(1996).stc": {
+   "raw": 4453,
+   "packed": 1502,
+   "depsize": 156,
+   "T": 702058,
+   "ok": true
+  },
+  "factor6_tailwind_(2016).pt3": {
+   "raw": 8333,
+   "packed": 2948,
+   "depsize": 156,
+   "T": 1185700,
+   "ok": true
+  },
+  "fatal_snipe_machined.pt2": {
+   "raw": 5339,
+   "packed": 1883,
+   "depsize": 156,
+   "T": 699675,
+   "ok": true
+  },
+  "frankt_carlos_michelis_theme_(2012).ay": {
+   "raw": 10928,
+   "packed": 6345,
+   "depsize": 156,
+   "T": 2166074,
+   "ok": true
+  },
+  "imp_vibrations_outro_(1996).stc": {
+   "raw": 3022,
+   "packed": 924,
+   "depsize": 156,
+   "T": 406214,
+   "ok": true
+  },
+  "karbofos_wat_is_luv_(2016).pt3": {
+   "raw": 4073,
+   "packed": 1391,
+   "depsize": 156,
+   "T": 570251,
+   "ok": true
+  },
+  "kenotron_voodoo_soundtrack_(2000).pt3": {
+   "raw": 6430,
+   "packed": 1928,
+   "depsize": 156,
+   "T": 779569,
+   "ok": true
+  },
+  "keyjee_der_flaum_(2004).pt3": {
+   "raw": 10848,
+   "packed": 3887,
+   "depsize": 156,
+   "T": 1594777,
+   "ok": true
+  },
+  "ksa_19_mng.w_(1996).stp": {
+   "raw": 4710,
+   "packed": 2229,
+   "depsize": 156,
+   "T": 884264,
+   "ok": true
+  },
+  "mmcm_assured_(2000).pt3": {
+   "raw": 2822,
+   "packed": 1443,
+   "depsize": 156,
+   "T": 560843,
+   "ok": true
+  },
+  "nq_recycler_(2012).pt3": {
+   "raw": 7892,
+   "packed": 2696,
+   "depsize": 156,
+   "T": 1023846,
+   "ok": true
+  },
+  "nq_synchronization_(2015).pt3": {
+   "raw": 11147,
+   "packed": 3479,
+   "depsize": 156,
+   "T": 1411080,
+   "ok": true
+  },
+  "sairoos_inbetween_(2002).psc": {
+   "raw": 10048,
+   "packed": 2269,
+   "depsize": 156,
+   "T": 1022440,
+   "ok": true
+  },
+  "scratcher_trashe2_(1997).psc": {
+   "raw": 5755,
+   "packed": 2120,
+   "depsize": 156,
+   "T": 816511,
+   "ok": true
+  },
+  "siril_olia_iz_lukoila_(2001).pt3": {
+   "raw": 3678,
+   "packed": 2030,
+   "depsize": 156,
+   "T": 708602,
+   "ok": true
+  },
+  "special_erase_firefly_title_1_(1988).ay": {
+   "raw": 7027,
+   "packed": 4566,
+   "depsize": 156,
+   "T": 1388614,
+   "ok": true
+  },
+  "tdm_electric_city_(2002).sqt": {
+   "raw": 6344,
+   "packed": 2018,
+   "depsize": 156,
+   "T": 826930,
+   "ok": true
+  },
+  "tim_follin_chronos_(1987).ay": {
+   "raw": 6186,
+   "packed": 2185,
+   "depsize": 156,
+   "T": 785091,
+   "ok": true
+  },
+  "ziutek_shock7_(1992).stc": {
+   "raw": 2368,
+   "packed": 706,
+   "depsize": 156,
+   "T": 276830,
+   "ok": true
+  }
+ },
+ "Shrinkler (recall 209)": {
+  "obj1": {
+   "raw": 21504,
+   "packed": 9240,
+   "depsize": 209,
+   "T": 131944409,
+   "ok": true
+  },
+  "paper1": {
+   "raw": 53161,
+   "packed": 17692,
+   "depsize": 209,
+   "err": "too big for memory layout"
+  },
+  "paper3": {
+   "raw": 46526,
+   "packed": 17435,
+   "depsize": 209,
+   "err": "too big for memory layout"
+  },
+  "paper4": {
+   "raw": 13286,
+   "packed": 5353,
+   "depsize": 209,
+   "T": 92027164,
+   "ok": true
+  },
+  "paper5": {
+   "raw": 11954,
+   "packed": 4862,
+   "depsize": 209,
+   "T": 80803969,
+   "ok": true
+  },
+  "paper6": {
+   "raw": 38105,
+   "packed": 12686,
+   "depsize": 209,
+   "T": 215199749,
+   "ok": true
+  },
+  "progc": {
+   "raw": 39611,
+   "packed": 12823,
+   "depsize": 209,
+   "T": 214508203,
+   "ok": true
+  },
+  "progp": {
+   "raw": 49379,
+   "packed": 10381,
+   "depsize": 209,
+   "T": 169553032,
+   "ok": true
+  },
+  "cp.html": {
+   "raw": 24603,
+   "packed": 7776,
+   "depsize": 209,
+   "T": 132075296,
+   "ok": true
+  },
+  "fields.c": {
+   "raw": 11150,
+   "packed": 2950,
+   "depsize": 209,
+   "T": 48191167,
+   "ok": true
+  },
+  "grammar.lsp": {
+   "raw": 3721,
+   "packed": 1176,
+   "depsize": 209,
+   "T": 19184226,
+   "ok": true
+  },
+  "sum": {
+   "raw": 38240,
+   "packed": 9662,
+   "depsize": 209,
+   "T": 154681900,
+   "ok": true
+  },
+  "xargs.1": {
+   "raw": 4227,
+   "packed": 1706,
+   "depsize": 209,
+   "T": 28367283,
+   "ok": true
+  },
+  "agyagos_graphics-robin_(2000).mc": {
+   "raw": 12288,
+   "packed": 2693,
+   "depsize": 209,
+   "T": 45116901,
+   "ok": true
+  },
+  "bfox-dont_go_away_(2010).mg1": {
+   "raw": 19456,
+   "packed": 5682,
+   "depsize": 209,
+   "T": 95005471,
+   "ok": true
+  },
+  "craig_stevenson-rewind_to_side_a_(2015).ch$": {
+   "raw": 13831,
+   "packed": 4027,
+   "depsize": 209,
+   "T": 59488952,
+   "ok": true
+  },
+  "darklight_when_i_sleep_i_see_demons_(2016).scr": {
+   "raw": 6912,
+   "packed": 3837,
+   "depsize": 209,
+   "T": 59752667,
+   "ok": true
+  },
+  "dimidrol_bear_(2014).scr": {
+   "raw": 6912,
+   "packed": 5873,
+   "depsize": 209,
+   "T": 88367657,
+   "ok": true
+  },
+  "dimidrol_good_morning_(2014).scr": {
+   "raw": 6912,
+   "packed": 3905,
+   "depsize": 209,
+   "T": 58855124,
+   "ok": true
+  },
+  "diver_mercenary_3_(2013).bsc": {
+   "raw": 11136,
+   "packed": 3268,
+   "depsize": 209,
+   "T": 51255559,
+   "ok": true
+  },
+  "diver_mercenary_4_(2014).scr": {
+   "raw": 6912,
+   "packed": 4425,
+   "depsize": 209,
+   "T": 71035233,
+   "ok": true
+  },
+  "diver_tbk_logo_(2001).img": {
+   "raw": 13824,
+   "packed": 2808,
+   "depsize": 209,
+   "T": 48294462,
+   "ok": true
+  },
+  "diver_underwood_(2002).scr": {
+   "raw": 6912,
+   "packed": 2624,
+   "depsize": 209,
+   "T": 39972818,
+   "ok": true
+  },
+  "jose_a_casarrubios_humphrey_bogart_(1989).scr": {
+   "raw": 6912,
+   "packed": 2943,
+   "depsize": 209,
+   "T": 48313680,
+   "ok": true
+  },
+  "karen_davies_firefly_(1988).scr": {
+   "raw": 6912,
+   "packed": 5029,
+   "depsize": 209,
+   "T": 74871680,
+   "ok": true
+  },
+  "m_stawicki_exolon_(1987).scr": {
+   "raw": 6912,
+   "packed": 4788,
+   "depsize": 209,
+   "T": 73008207,
+   "ok": true
+  },
+  "mac_cauldron_ii_(2016).scr": {
+   "raw": 6912,
+   "packed": 2575,
+   "depsize": 209,
+   "T": 38222219,
+   "ok": true
+  },
+  "mac_phantis_(2014).scr": {
+   "raw": 6912,
+   "packed": 6300,
+   "depsize": 209,
+   "T": 91665864,
+   "ok": true
+  },
+  "mixer_strelka_(1997).scr": {
+   "raw": 6912,
+   "packed": 3574,
+   "depsize": 209,
+   "T": 58403372,
+   "ok": true
+  },
+  "moroz1999_vyplivaya_(2017).scr": {
+   "raw": 6912,
+   "packed": 4388,
+   "depsize": 209,
+   "T": 73486683,
+   "ok": true
+  },
+  "oleg_origin_saboteur_ii_(2015).scr": {
+   "raw": 6912,
+   "packed": 5218,
+   "depsize": 209,
+   "T": 81717779,
+   "ok": true
+  },
+  "pheel_stellar_contour_(2001).img": {
+   "raw": 13824,
+   "packed": 9437,
+   "depsize": 209,
+   "T": 162654688,
+   "ok": true
+  },
+  "piesiu_yoyo_bear_(2014).scr": {
+   "raw": 12288,
+   "packed": 7094,
+   "depsize": 209,
+   "T": 122339316,
+   "ok": true
+  },
+  "prof4d_4th_dimension_(2002).scr": {
+   "raw": 6912,
+   "packed": 3398,
+   "depsize": 209,
+   "T": 52464703,
+   "ok": true
+  },
+  "prof4d_fairy_(2011).mg4": {
+   "raw": 15616,
+   "packed": 8126,
+   "depsize": 209,
+   "T": 128401357,
+   "ok": true
+  },
+  "prof4d_fructus_(2015).img": {
+   "raw": 13824,
+   "packed": 8559,
+   "depsize": 209,
+   "T": 130980713,
+   "ok": true
+  },
+  "r0bat_kotodrocherstvo_(2012).scr": {
+   "raw": 6912,
+   "packed": 3799,
+   "depsize": 209,
+   "T": 62570675,
+   "ok": true
+  },
+  "r0m_dark_apprehensions_(2010).mg2": {
+   "raw": 18688,
+   "packed": 7399,
+   "depsize": 209,
+   "T": 114585020,
+   "ok": true
+  },
+  "rion_unreal_(2003).scr": {
+   "raw": 6912,
+   "packed": 5337,
+   "depsize": 209,
+   "T": 85277054,
+   "ok": true
+  },
+  "riskej_sceners_gallery_(2008).img": {
+   "raw": 13824,
+   "packed": 6923,
+   "depsize": 209,
+   "T": 113834537,
+   "ok": true
+  },
+  "samanasuke_na_yug_poleteli_(2011).scr": {
+   "raw": 6912,
+   "packed": 5451,
+   "depsize": 209,
+   "T": 83382325,
+   "ok": true
+  },
+  "slayer_stars_die_(2011).scr": {
+   "raw": 6912,
+   "packed": 4434,
+   "depsize": 209,
+   "T": 75731020,
+   "ok": true
+  },
+  "vassa_gnezdo_(2016).scr": {
+   "raw": 6912,
+   "packed": 4917,
+   "depsize": 209,
+   "T": 75040591,
+   "ok": true
+  },
+  "alterego.tzx": {
+   "raw": 38948,
+   "packed": 10656,
+   "depsize": 209,
+   "T": 177561120,
+   "ok": true
+  },
+  "avalon.bin": {
+   "raw": 39000,
+   "packed": 21584,
+   "depsize": 209,
+   "err": "too big for memory layout"
+  },
+  "bomb.tap": {
+   "raw": 61264,
+   "packed": 31107,
+   "depsize": 209,
+   "err": "too big for memory layout"
+  },
+  "chronos.bin": {
+   "raw": 49152,
+   "packed": 20412,
+   "depsize": 209,
+   "err": "too big for memory layout"
+  },
+  "eyeache.scl": {
+   "raw": 38953,
+   "packed": 36019,
+   "depsize": 209,
+   "err": "too big for memory layout"
+  },
+  "glooptroop.tap": {
+   "raw": 47449,
+   "packed": 23249,
+   "depsize": 209,
+   "err": "too big for memory layout"
+  },
+  "manicminer.tzx": {
+   "raw": 33205,
+   "packed": 12324,
+   "depsize": 209,
+   "T": 183458076,
+   "ok": true
+  },
+  "pariboro.tap": {
+   "raw": 33356,
+   "packed": 12917,
+   "depsize": 209,
+   "T": 185697285,
+   "ok": true
+  },
+  "prelimonty.tap": {
+   "raw": 53778,
+   "packed": 26691,
+   "depsize": 209,
+   "err": "too big for memory layout"
+  },
+  "rage.scl": {
+   "raw": 41839,
+   "packed": 35829,
+   "depsize": 209,
+   "err": "too big for memory layout"
+  },
+  "4mat_bomb_(2007).pt3": {
+   "raw": 7942,
+   "packed": 2265,
+   "depsize": 209,
+   "T": 33118099,
+   "ok": true
+  },
+  "ben_daglish_dark_fusion_(1988).ay": {
+   "raw": 2811,
+   "packed": 1857,
+   "depsize": 209,
+   "T": 26325652,
+   "ok": true
+  },
+  "c-jeff_fatal_snipe-my_lalka_is_back_(2005).pt3": {
+   "raw": 6806,
+   "packed": 2473,
+   "depsize": 209,
+   "T": 36008543,
+   "ok": true
+  },
+  "d-juice_sentimental_motives_(1999).pt3": {
+   "raw": 4270,
+   "packed": 1506,
+   "depsize": 209,
+   "T": 21952352,
+   "ok": true
+  },
+  "david_whittaker_savage_part_3_(1988).ay": {
+   "raw": 8425,
+   "packed": 3600,
+   "depsize": 209,
+   "T": 51964192,
+   "ok": true
+  },
+  "evolver_krytexho_(1996).stc": {
+   "raw": 4453,
+   "packed": 1332,
+   "depsize": 209,
+   "T": 19795923,
+   "ok": true
+  },
+  "factor6_tailwind_(2016).pt3": {
+   "raw": 8333,
+   "packed": 2755,
+   "depsize": 209,
+   "T": 40436517,
+   "ok": true
+  },
+  "fatal_snipe_machined.pt2": {
+   "raw": 5339,
+   "packed": 1778,
+   "depsize": 209,
+   "T": 25997631,
+   "ok": true
+  },
+  "frankt_carlos_michelis_theme_(2012).ay": {
+   "raw": 10928,
+   "packed": 5996,
+   "depsize": 209,
+   "T": 87839241,
+   "ok": true
+  },
+  "imp_vibrations_outro_(1996).stc": {
+   "raw": 3022,
+   "packed": 802,
+   "depsize": 209,
+   "T": 11772617,
+   "ok": true
+  },
+  "karbofos_wat_is_luv_(2016).pt3": {
+   "raw": 4073,
+   "packed": 1303,
+   "depsize": 209,
+   "T": 19018106,
+   "ok": true
+  },
+  "kenotron_voodoo_soundtrack_(2000).pt3": {
+   "raw": 6430,
+   "packed": 1802,
+   "depsize": 209,
+   "T": 25909137,
+   "ok": true
+  },
+  "keyjee_der_flaum_(2004).pt3": {
+   "raw": 10848,
+   "packed": 3669,
+   "depsize": 209,
+   "T": 54850125,
+   "ok": true
+  },
+  "ksa_19_mng.w_(1996).stp": {
+   "raw": 4710,
+   "packed": 2002,
+   "depsize": 209,
+   "T": 29819254,
+   "ok": true
+  },
+  "mmcm_assured_(2000).pt3": {
+   "raw": 2822,
+   "packed": 1310,
+   "depsize": 209,
+   "T": 19207194,
+   "ok": true
+  },
+  "nq_recycler_(2012).pt3": {
+   "raw": 7892,
+   "packed": 2557,
+   "depsize": 209,
+   "T": 37586476,
+   "ok": true
+  },
+  "nq_synchronization_(2015).pt3": {
+   "raw": 11147,
+   "packed": 3289,
+   "depsize": 209,
+   "T": 48070366,
+   "ok": true
+  },
+  "sairoos_inbetween_(2002).psc": {
+   "raw": 10048,
+   "packed": 2094,
+   "depsize": 209,
+   "T": 30944622,
+   "ok": true
+  },
+  "scratcher_trashe2_(1997).psc": {
+   "raw": 5755,
+   "packed": 1927,
+   "depsize": 209,
+   "T": 27637748,
+   "ok": true
+  },
+  "siril_olia_iz_lukoila_(2001).pt3": {
+   "raw": 3678,
+   "packed": 1888,
+   "depsize": 209,
+   "T": 28040165,
+   "ok": true
+  },
+  "special_erase_firefly_title_1_(1988).ay": {
+   "raw": 7027,
+   "packed": 4230,
+   "depsize": 209,
+   "T": 60995820,
+   "ok": true
+  },
+  "tdm_electric_city_(2002).sqt": {
+   "raw": 6344,
+   "packed": 1839,
+   "depsize": 209,
+   "T": 26529766,
+   "ok": true
+  },
+  "tim_follin_chronos_(1987).ay": {
+   "raw": 6186,
+   "packed": 2059,
+   "depsize": 209,
+   "T": 29533504,
+   "ok": true
+  },
+  "ziutek_shock7_(1992).stc": {
+   "raw": 2368,
+   "packed": 630,
+   "depsize": 209,
+   "T": 9172567,
+   "ok": true
+  }
+ },
+ "Shrinkler -b (deshrink_np)": {
+  "obj1": {
+   "raw": 21504,
+   "packed": 9186,
+   "depsize": 202,
+   "T": 131461209,
+   "ok": true
+  },
+  "paper1": {
+   "raw": 53161,
+   "packed": 17632,
+   "depsize": 202,
+   "err": "too big for memory layout"
+  },
+  "paper3": {
+   "raw": 46526,
+   "packed": 17393,
+   "depsize": 202,
+   "err": "too big for memory layout"
+  },
+  "paper4": {
+   "raw": 13286,
+   "packed": 5312,
+   "depsize": 202,
+   "T": 91976201,
+   "ok": true
+  },
+  "paper5": {
+   "raw": 11954,
+   "packed": 4832,
+   "depsize": 202,
+   "T": 80548657,
+   "ok": true
+  },
+  "paper6": {
+   "raw": 38105,
+   "packed": 12635,
+   "depsize": 202,
+   "T": 214964090,
+   "ok": true
+  },
+  "progc": {
+   "raw": 39611,
+   "packed": 12764,
+   "depsize": 202,
+   "T": 214134069,
+   "ok": true
+  },
+  "progp": {
+   "raw": 49379,
+   "packed": 10331,
+   "depsize": 202,
+   "T": 169311146,
+   "ok": true
+  },
+  "cp.html": {
+   "raw": 24603,
+   "packed": 7741,
+   "depsize": 202,
+   "T": 132007210,
+   "ok": true
+  },
+  "fields.c": {
+   "raw": 11150,
+   "packed": 2924,
+   "depsize": 202,
+   "T": 48175728,
+   "ok": true
+  },
+  "grammar.lsp": {
+   "raw": 3721,
+   "packed": 1159,
+   "depsize": 202,
+   "T": 19227171,
+   "ok": true
+  },
+  "sum": {
+   "raw": 38240,
+   "packed": 9999,
+   "depsize": 202,
+   "T": 154975010,
+   "ok": true
+  },
+  "xargs.1": {
+   "raw": 4227,
+   "packed": 1686,
+   "depsize": 202,
+   "T": 28383086,
+   "ok": true
+  },
+  "agyagos_graphics-robin_(2000).mc": {
+   "raw": 12288,
+   "packed": 2637,
+   "depsize": 202,
+   "T": 44986237,
+   "ok": true
+  },
+  "bfox-dont_go_away_(2010).mg1": {
+   "raw": 19456,
+   "packed": 5622,
+   "depsize": 202,
+   "T": 94979255,
+   "ok": true
+  },
+  "craig_stevenson-rewind_to_side_a_(2015).ch$": {
+   "raw": 13831,
+   "packed": 3991,
+   "depsize": 202,
+   "T": 59426722,
+   "ok": true
+  },
+  "darklight_when_i_sleep_i_see_demons_(2016).scr": {
+   "raw": 6912,
+   "packed": 3812,
+   "depsize": 202,
+   "T": 59693924,
+   "ok": true
+  },
+  "dimidrol_bear_(2014).scr": {
+   "raw": 6912,
+   "packed": 5848,
+   "depsize": 202,
+   "T": 88280289,
+   "ok": true
+  },
+  "dimidrol_good_morning_(2014).scr": {
+   "raw": 6912,
+   "packed": 3882,
+   "depsize": 202,
+   "T": 58774101,
+   "ok": true
+  },
+  "diver_mercenary_3_(2013).bsc": {
+   "raw": 11136,
+   "packed": 3228,
+   "depsize": 202,
+   "T": 51194948,
+   "ok": true
+  },
+  "diver_mercenary_4_(2014).scr": {
+   "raw": 6912,
+   "packed": 4369,
+   "depsize": 202,
+   "T": 70932607,
+   "ok": true
+  },
+  "diver_tbk_logo_(2001).img": {
+   "raw": 13824,
+   "packed": 2780,
+   "depsize": 202,
+   "T": 48338901,
+   "ok": true
+  },
+  "diver_underwood_(2002).scr": {
+   "raw": 6912,
+   "packed": 2574,
+   "depsize": 202,
+   "T": 39953665,
+   "ok": true
+  },
+  "jose_a_casarrubios_humphrey_bogart_(1989).scr": {
+   "raw": 6912,
+   "packed": 2906,
+   "depsize": 202,
+   "T": 48214551,
+   "ok": true
+  },
+  "karen_davies_firefly_(1988).scr": {
+   "raw": 6912,
+   "packed": 5000,
+   "depsize": 202,
+   "T": 74817602,
+   "ok": true
+  },
+  "m_stawicki_exolon_(1987).scr": {
+   "raw": 6912,
+   "packed": 4765,
+   "depsize": 202,
+   "T": 72849107,
+   "ok": true
+  },
+  "mac_cauldron_ii_(2016).scr": {
+   "raw": 6912,
+   "packed": 2557,
+   "depsize": 202,
+   "T": 38354985,
+   "ok": true
+  },
+  "mac_phantis_(2014).scr": {
+   "raw": 6912,
+   "packed": 6268,
+   "depsize": 202,
+   "T": 91482623,
+   "ok": true
+  },
+  "mixer_strelka_(1997).scr": {
+   "raw": 6912,
+   "packed": 3523,
+   "depsize": 202,
+   "T": 58309459,
+   "ok": true
+  },
+  "moroz1999_vyplivaya_(2017).scr": {
+   "raw": 6912,
+   "packed": 4334,
+   "depsize": 202,
+   "T": 73683115,
+   "ok": true
+  },
+  "oleg_origin_saboteur_ii_(2015).scr": {
+   "raw": 6912,
+   "packed": 5188,
+   "depsize": 202,
+   "T": 81599989,
+   "ok": true
+  },
+  "pheel_stellar_contour_(2001).img": {
+   "raw": 13824,
+   "packed": 9347,
+   "depsize": 202,
+   "T": 162370302,
+   "ok": true
+  },
+  "piesiu_yoyo_bear_(2014).scr": {
+   "raw": 12288,
+   "packed": 7004,
+   "depsize": 202,
+   "T": 122021024,
+   "ok": true
+  },
+  "prof4d_4th_dimension_(2002).scr": {
+   "raw": 6912,
+   "packed": 3361,
+   "depsize": 202,
+   "T": 52357313,
+   "ok": true
+  },
+  "prof4d_fairy_(2011).mg4": {
+   "raw": 15616,
+   "packed": 8045,
+   "depsize": 202,
+   "T": 128149079,
+   "ok": true
+  },
+  "prof4d_fructus_(2015).img": {
+   "raw": 13824,
+   "packed": 8522,
+   "depsize": 202,
+   "T": 130955104,
+   "ok": true
+  },
+  "r0bat_kotodrocherstvo_(2012).scr": {
+   "raw": 6912,
+   "packed": 3741,
+   "depsize": 202,
+   "T": 62258838,
+   "ok": true
+  },
+  "r0m_dark_apprehensions_(2010).mg2": {
+   "raw": 18688,
+   "packed": 7346,
+   "depsize": 202,
+   "T": 114283705,
+   "ok": true
+  },
+  "rion_unreal_(2003).scr": {
+   "raw": 6912,
+   "packed": 5264,
+   "depsize": 202,
+   "T": 85030665,
+   "ok": true
+  },
+  "riskej_sceners_gallery_(2008).img": {
+   "raw": 13824,
+   "packed": 6873,
+   "depsize": 202,
+   "T": 114017399,
+   "ok": true
+  },
+  "samanasuke_na_yug_poleteli_(2011).scr": {
+   "raw": 6912,
+   "packed": 5409,
+   "depsize": 202,
+   "T": 83166581,
+   "ok": true
+  },
+  "slayer_stars_die_(2011).scr": {
+   "raw": 6912,
+   "packed": 4390,
+   "depsize": 202,
+   "T": 75660595,
+   "ok": true
+  },
+  "vassa_gnezdo_(2016).scr": {
+   "raw": 6912,
+   "packed": 4866,
+   "depsize": 202,
+   "T": 74881893,
+   "ok": true
+  },
+  "alterego.tzx": {
+   "raw": 38948,
+   "packed": 10908,
+   "depsize": 202,
+   "T": 176991372,
+   "ok": true
+  },
+  "avalon.bin": {
+   "raw": 39000,
+   "packed": 21410,
+   "depsize": 202,
+   "T": 312849552,
+   "ok": true
+  },
+  "bomb.tap": {
+   "raw": 61264,
+   "packed": 30911,
+   "depsize": 202,
+   "err": "too big for memory layout"
+  },
+  "chronos.bin": {
+   "raw": 49152,
+   "packed": 20256,
+   "depsize": 202,
+   "err": "too big for memory layout"
+  },
+  "eyeache.scl": {
+   "raw": 38953,
+   "packed": 35740,
+   "depsize": 202,
+   "err": "too big for memory layout"
+  },
+  "glooptroop.tap": {
+   "raw": 47449,
+   "packed": 23069,
+   "depsize": 202,
+   "err": "too big for memory layout"
+  },
+  "manicminer.tzx": {
+   "raw": 33205,
+   "packed": 12322,
+   "depsize": 202,
+   "T": 183350276,
+   "ok": true
+  },
+  "pariboro.tap": {
+   "raw": 33356,
+   "packed": 12782,
+   "depsize": 202,
+   "T": 185272166,
+   "ok": true
+  },
+  "prelimonty.tap": {
+   "raw": 53778,
+   "packed": 26554,
+   "depsize": 202,
+   "err": "too big for memory layout"
+  },
+  "rage.scl": {
+   "raw": 41839,
+   "packed": 35509,
+   "depsize": 202,
+   "err": "too big for memory layout"
+  },
+  "4mat_bomb_(2007).pt3": {
+   "raw": 7942,
+   "packed": 2257,
+   "depsize": 202,
+   "T": 33117253,
+   "ok": true
+  },
+  "ben_daglish_dark_fusion_(1988).ay": {
+   "raw": 2811,
+   "packed": 1830,
+   "depsize": 202,
+   "T": 26275705,
+   "ok": true
+  },
+  "c-jeff_fatal_snipe-my_lalka_is_back_(2005).pt3": {
+   "raw": 6806,
+   "packed": 2450,
+   "depsize": 202,
+   "T": 35945207,
+   "ok": true
+  },
+  "d-juice_sentimental_motives_(1999).pt3": {
+   "raw": 4270,
+   "packed": 1489,
+   "depsize": 202,
+   "T": 21865039,
+   "ok": true
+  },
+  "david_whittaker_savage_part_3_(1988).ay": {
+   "raw": 8425,
+   "packed": 3546,
+   "depsize": 202,
+   "T": 51845962,
+   "ok": true
+  },
+  "evolver_krytexho_(1996).stc": {
+   "raw": 4453,
+   "packed": 1302,
+   "depsize": 202,
+   "T": 19673373,
+   "ok": true
+  },
+  "factor6_tailwind_(2016).pt3": {
+   "raw": 8333,
+   "packed": 2740,
+   "depsize": 202,
+   "T": 40275524,
+   "ok": true
+  },
+  "fatal_snipe_machined.pt2": {
+   "raw": 5339,
+   "packed": 1764,
+   "depsize": 202,
+   "T": 25926200,
+   "ok": true
+  },
+  "frankt_carlos_michelis_theme_(2012).ay": {
+   "raw": 10928,
+   "packed": 5975,
+   "depsize": 202,
+   "T": 87820231,
+   "ok": true
+  },
+  "imp_vibrations_outro_(1996).stc": {
+   "raw": 3022,
+   "packed": 780,
+   "depsize": 202,
+   "T": 11760420,
+   "ok": true
+  },
+  "karbofos_wat_is_luv_(2016).pt3": {
+   "raw": 4073,
+   "packed": 1291,
+   "depsize": 202,
+   "T": 18945190,
+   "ok": true
+  },
+  "kenotron_voodoo_soundtrack_(2000).pt3": {
+   "raw": 6430,
+   "packed": 1790,
+   "depsize": 202,
+   "T": 25810621,
+   "ok": true
+  },
+  "keyjee_der_flaum_(2004).pt3": {
+   "raw": 10848,
+   "packed": 3653,
+   "depsize": 202,
+   "T": 54716860,
+   "ok": true
+  },
+  "ksa_19_mng.w_(1996).stp": {
+   "raw": 4710,
+   "packed": 2002,
+   "depsize": 202,
+   "T": 29804119,
+   "ok": true
+  },
+  "mmcm_assured_(2000).pt3": {
+   "raw": 2822,
+   "packed": 1291,
+   "depsize": 202,
+   "T": 19177386,
+   "ok": true
+  },
+  "nq_recycler_(2012).pt3": {
+   "raw": 7892,
+   "packed": 2533,
+   "depsize": 202,
+   "T": 37491546,
+   "ok": true
+  },
+  "nq_synchronization_(2015).pt3": {
+   "raw": 11147,
+   "packed": 3258,
+   "depsize": 202,
+   "T": 47945281,
+   "ok": true
+  },
+  "sairoos_inbetween_(2002).psc": {
+   "raw": 10048,
+   "packed": 2075,
+   "depsize": 202,
+   "T": 30903941,
+   "ok": true
+  },
+  "scratcher_trashe2_(1997).psc": {
+   "raw": 5755,
+   "packed": 1915,
+   "depsize": 202,
+   "T": 27642759,
+   "ok": true
+  },
+  "siril_olia_iz_lukoila_(2001).pt3": {
+   "raw": 3678,
+   "packed": 1852,
+   "depsize": 202,
+   "T": 27998517,
+   "ok": true
+  },
+  "special_erase_firefly_title_1_(1988).ay": {
+   "raw": 7027,
+   "packed": 4168,
+   "depsize": 202,
+   "T": 60757907,
+   "ok": true
+  },
+  "tdm_electric_city_(2002).sqt": {
+   "raw": 6344,
+   "packed": 1814,
+   "depsize": 202,
+   "T": 26529665,
+   "ok": true
+  },
+  "tim_follin_chronos_(1987).ay": {
+   "raw": 6186,
+   "packed": 2030,
+   "depsize": 202,
+   "T": 29461634,
+   "ok": true
+  },
+  "ziutek_shock7_(1992).stc": {
+   "raw": 2368,
+   "packed": 616,
+   "depsize": 202,
+   "T": 9109505,
+   "ok": true
+  }
+ },
+ "LZ4 (spke)": {
+  "obj1": {
+   "raw": 21504,
+   "packed": 12362,
+   "depsize": 103,
+   "T": 742109,
+   "ok": true
+  },
+  "paper1": {
+   "raw": 53161,
+   "packed": 23043,
+   "depsize": 103,
+   "err": "too big for memory layout"
+  },
+  "paper3": {
+   "raw": 46526,
+   "packed": 22790,
+   "depsize": 103,
+   "err": "too big for memory layout"
+  },
+  "paper4": {
+   "raw": 13286,
+   "packed": 7464,
+   "depsize": 103,
+   "T": 590154,
+   "ok": true
+  },
+  "paper5": {
+   "raw": 11954,
+   "packed": 6731,
+   "depsize": 103,
+   "T": 527694,
+   "ok": true
+  },
+  "paper6": {
+   "raw": 38105,
+   "packed": 17035,
+   "depsize": 103,
+   "T": 1618449,
+   "ok": true
+  },
+  "progc": {
+   "raw": 39611,
+   "packed": 17172,
+   "depsize": 103,
+   "T": 1649695,
+   "ok": true
+  },
+  "progp": {
+   "raw": 49379,
+   "packed": 14246,
+   "depsize": 103,
+   "T": 1732936,
+   "ok": true
+  },
+  "cp.html": {
+   "raw": 24603,
+   "packed": 10303,
+   "depsize": 103,
+   "T": 890180,
+   "ok": true
+  },
+  "fields.c": {
+   "raw": 11150,
+   "packed": 4217,
+   "depsize": 103,
+   "T": 422500,
+   "ok": true
+  },
+  "grammar.lsp": {
+   "raw": 3721,
+   "packed": 1733,
+   "depsize": 103,
+   "T": 141682,
+   "ok": true
+  },
+  "sum": {
+   "raw": 38240,
+   "packed": 16304,
+   "depsize": 103,
+   "T": 1433870,
+   "ok": true
+  },
+  "xargs.1": {
+   "raw": 4227,
+   "packed": 2416,
+   "depsize": 103,
+   "T": 172098,
+   "ok": true
+  },
+  "agyagos_graphics-robin_(2000).mc": {
+   "raw": 12288,
+   "packed": 4423,
+   "depsize": 103,
+   "T": 398931,
+   "ok": true
+  },
+  "bfox-dont_go_away_(2010).mg1": {
+   "raw": 19456,
+   "packed": 8780,
+   "depsize": 103,
+   "T": 682883,
+   "ok": true
+  },
+  "craig_stevenson-rewind_to_side_a_(2015).ch$": {
+   "raw": 13831,
+   "packed": 5362,
+   "depsize": 103,
+   "T": 431753,
+   "ok": true
+  },
+  "darklight_when_i_sleep_i_see_demons_(2016).scr": {
+   "raw": 6912,
+   "packed": 4983,
+   "depsize": 103,
+   "T": 256445,
+   "ok": true
+  },
+  "dimidrol_bear_(2014).scr": {
+   "raw": 6912,
+   "packed": 6764,
+   "depsize": 103,
+   "T": 174153,
+   "ok": true
+  },
+  "dimidrol_good_morning_(2014).scr": {
+   "raw": 6912,
+   "packed": 5155,
+   "depsize": 103,
+   "T": 246559,
+   "ok": true
+  },
+  "diver_mercenary_3_(2013).bsc": {
+   "raw": 11136,
+   "packed": 4603,
+   "depsize": 103,
+   "T": 394271,
+   "ok": true
+  },
+  "diver_mercenary_4_(2014).scr": {
+   "raw": 6912,
+   "packed": 5642,
+   "depsize": 103,
+   "T": 222856,
+   "ok": true
+  },
+  "diver_tbk_logo_(2001).img": {
+   "raw": 13824,
+   "packed": 4143,
+   "depsize": 103,
+   "T": 454049,
+   "ok": true
+  },
+  "diver_underwood_(2002).scr": {
+   "raw": 6912,
+   "packed": 3517,
+   "depsize": 103,
+   "T": 224674,
+   "ok": true
+  },
+  "jose_a_casarrubios_humphrey_bogart_(1989).scr": {
+   "raw": 6912,
+   "packed": 3997,
+   "depsize": 103,
+   "T": 235201,
+   "ok": true
+  },
+  "karen_davies_firefly_(1988).scr": {
+   "raw": 6912,
+   "packed": 5978,
+   "depsize": 103,
+   "T": 221078,
+   "ok": true
+  },
+  "m_stawicki_exolon_(1987).scr": {
+   "raw": 6912,
+   "packed": 6112,
+   "depsize": 103,
+   "T": 215649,
+   "ok": true
+  },
+  "mac_cauldron_ii_(2016).scr": {
+   "raw": 6912,
+   "packed": 3314,
+   "depsize": 103,
+   "T": 211197,
+   "ok": true
+  },
+  "mac_phantis_(2014).scr": {
+   "raw": 6912,
+   "packed": 6878,
+   "depsize": 103,
+   "T": 157140,
+   "ok": true
+  },
+  "mixer_strelka_(1997).scr": {
+   "raw": 6912,
+   "packed": 5158,
+   "depsize": 103,
+   "T": 277847,
+   "ok": true
+  },
+  "moroz1999_vyplivaya_(2017).scr": {
+   "raw": 6912,
+   "packed": 6028,
+   "depsize": 103,
+   "T": 259594,
+   "ok": true
+  },
+  "oleg_origin_saboteur_ii_(2015).scr": {
+   "raw": 6912,
+   "packed": 6478,
+   "depsize": 103,
+   "T": 210253,
+   "ok": true
+  },
+  "pheel_stellar_contour_(2001).img": {
+   "raw": 13824,
+   "packed": 12371,
+   "depsize": 103,
+   "T": 473104,
+   "ok": true
+  },
+  "piesiu_yoyo_bear_(2014).scr": {
+   "raw": 12288,
+   "packed": 10350,
+   "depsize": 103,
+   "T": 434444,
+   "ok": true
+  },
+  "prof4d_4th_dimension_(2002).scr": {
+   "raw": 6912,
+   "packed": 4261,
+   "depsize": 103,
+   "T": 204488,
+   "ok": true
+  },
+  "prof4d_fairy_(2011).mg4": {
+   "raw": 15616,
+   "packed": 10687,
+   "depsize": 103,
+   "T": 557317,
+   "ok": true
+  },
+  "prof4d_fructus_(2015).img": {
+   "raw": 13824,
+   "packed": 10330,
+   "depsize": 103,
+   "T": 467194,
+   "ok": true
+  },
+  "r0bat_kotodrocherstvo_(2012).scr": {
+   "raw": 6912,
+   "packed": 5522,
+   "depsize": 103,
+   "T": 263249,
+   "ok": true
+  },
+  "r0m_dark_apprehensions_(2010).mg2": {
+   "raw": 18688,
+   "packed": 9892,
+   "depsize": 103,
+   "T": 656230,
+   "ok": true
+  },
+  "rion_unreal_(2003).scr": {
+   "raw": 6912,
+   "packed": 6731,
+   "depsize": 103,
+   "T": 185716,
+   "ok": true
+  },
+  "riskej_sceners_gallery_(2008).img": {
+   "raw": 13824,
+   "packed": 9555,
+   "depsize": 103,
+   "T": 516202,
+   "ok": true
+  },
+  "samanasuke_na_yug_poleteli_(2011).scr": {
+   "raw": 6912,
+   "packed": 6456,
+   "depsize": 103,
+   "T": 188671,
+   "ok": true
+  },
+  "slayer_stars_die_(2011).scr": {
+   "raw": 6912,
+   "packed": 5985,
+   "depsize": 103,
+   "T": 250672,
+   "ok": true
+  },
+  "vassa_gnezdo_(2016).scr": {
+   "raw": 6912,
+   "packed": 6088,
+   "depsize": 103,
+   "T": 214534,
+   "ok": true
+  },
+  "alterego.tzx": {
+   "raw": 38948,
+   "packed": 20080,
+   "depsize": 103,
+   "T": 1280303,
+   "ok": true
+  },
+  "avalon.bin": {
+   "raw": 39000,
+   "packed": 27221,
+   "depsize": 103,
+   "err": "too big for memory layout"
+  },
+  "bomb.tap": {
+   "raw": 61264,
+   "packed": 41550,
+   "depsize": 103,
+   "err": "too big for memory layout"
+  },
+  "chronos.bin": {
+   "raw": 49152,
+   "packed": 28042,
+   "depsize": 103,
+   "err": "too big for memory layout"
+  },
+  "eyeache.scl": {
+   "raw": 38953,
+   "packed": 37521,
+   "depsize": 103,
+   "err": "too big for memory layout"
+  },
+  "glooptroop.tap": {
+   "raw": 47449,
+   "packed": 32017,
+   "depsize": 103,
+   "err": "too big for memory layout"
+  },
+  "manicminer.tzx": {
+   "raw": 33205,
+   "packed": 16664,
+   "depsize": 103,
+   "T": 1107823,
+   "ok": true
+  },
+  "pariboro.tap": {
+   "raw": 33356,
+   "packed": 17612,
+   "depsize": 103,
+   "T": 1034273,
+   "ok": true
+  },
+  "prelimonty.tap": {
+   "raw": 53778,
+   "packed": 34591,
+   "depsize": 103,
+   "err": "too big for memory layout"
+  },
+  "rage.scl": {
+   "raw": 41839,
+   "packed": 38244,
+   "depsize": 103,
+   "err": "too big for memory layout"
+  },
+  "4mat_bomb_(2007).pt3": {
+   "raw": 7942,
+   "packed": 3224,
+   "depsize": 103,
+   "T": 254405,
+   "ok": true
+  },
+  "ben_daglish_dark_fusion_(1988).ay": {
+   "raw": 2811,
+   "packed": 2345,
+   "depsize": 103,
+   "T": 85859,
+   "ok": true
+  },
+  "c-jeff_fatal_snipe-my_lalka_is_back_(2005).pt3": {
+   "raw": 6806,
+   "packed": 3543,
+   "depsize": 103,
+   "T": 221032,
+   "ok": true
+  },
+  "d-juice_sentimental_motives_(1999).pt3": {
+   "raw": 4270,
+   "packed": 2296,
+   "depsize": 103,
+   "T": 147664,
+   "ok": true
+  },
+  "david_whittaker_savage_part_3_(1988).ay": {
+   "raw": 8425,
+   "packed": 4864,
+   "depsize": 103,
+   "T": 277187,
+   "ok": true
+  },
+  "evolver_krytexho_(1996).stc": {
+   "raw": 4453,
+   "packed": 2164,
+   "depsize": 103,
+   "T": 143321,
+   "ok": true
+  },
+  "factor6_tailwind_(2016).pt3": {
+   "raw": 8333,
+   "packed": 4043,
+   "depsize": 103,
+   "T": 282615,
+   "ok": true
+  },
+  "fatal_snipe_machined.pt2": {
+   "raw": 5339,
+   "packed": 2427,
+   "depsize": 103,
+   "T": 158336,
+   "ok": true
+  },
+  "frankt_carlos_michelis_theme_(2012).ay": {
+   "raw": 10928,
+   "packed": 7989,
+   "depsize": 103,
+   "T": 367022,
+   "ok": true
+  },
+  "imp_vibrations_outro_(1996).stc": {
+   "raw": 3022,
+   "packed": 1299,
+   "depsize": 103,
+   "T": 96739,
+   "ok": true
+  },
+  "karbofos_wat_is_luv_(2016).pt3": {
+   "raw": 4073,
+   "packed": 1912,
+   "depsize": 103,
+   "T": 136600,
+   "ok": true
+  },
+  "kenotron_voodoo_soundtrack_(2000).pt3": {
+   "raw": 6430,
+   "packed": 2595,
+   "depsize": 103,
+   "T": 202346,
+   "ok": true
+  },
+  "keyjee_der_flaum_(2004).pt3": {
+   "raw": 10848,
+   "packed": 5204,
+   "depsize": 103,
+   "T": 397009,
+   "ok": true
+  },
+  "ksa_19_mng.w_(1996).stp": {
+   "raw": 4710,
+   "packed": 3023,
+   "depsize": 103,
+   "T": 157294,
+   "ok": true
+  },
+  "mmcm_assured_(2000).pt3": {
+   "raw": 2822,
+   "packed": 2045,
+   "depsize": 103,
+   "T": 94434,
+   "ok": true
+  },
+  "nq_recycler_(2012).pt3": {
+   "raw": 7892,
+   "packed": 3512,
+   "depsize": 103,
+   "T": 250997,
+   "ok": true
+  },
+  "nq_synchronization_(2015).pt3": {
+   "raw": 11147,
+   "packed": 4604,
+   "depsize": 103,
+   "T": 367149,
+   "ok": true
+  },
+  "sairoos_inbetween_(2002).psc": {
+   "raw": 10048,
+   "packed": 3042,
+   "depsize": 103,
+   "T": 327232,
+   "ok": true
+  },
+  "scratcher_trashe2_(1997).psc": {
+   "raw": 5755,
+   "packed": 2890,
+   "depsize": 103,
+   "T": 218111,
+   "ok": true
+  },
+  "siril_olia_iz_lukoila_(2001).pt3": {
+   "raw": 3678,
+   "packed": 2580,
+   "depsize": 103,
+   "T": 112328,
+   "ok": true
+  },
+  "special_erase_firefly_title_1_(1988).ay": {
+   "raw": 7027,
+   "packed": 5501,
+   "depsize": 103,
+   "T": 227977,
+   "ok": true
+  },
+  "tdm_electric_city_(2002).sqt": {
+   "raw": 6344,
+   "packed": 2736,
+   "depsize": 103,
+   "T": 201563,
+   "ok": true
+  },
+  "tim_follin_chronos_(1987).ay": {
+   "raw": 6186,
+   "packed": 2838,
+   "depsize": 103,
+   "T": 181331,
+   "ok": true
+  },
+  "ziutek_shock7_(1992).stc": {
+   "raw": 2368,
+   "packed": 935,
+   "depsize": 103,
+   "T": 70397,
+   "ok": true
+  }
+ },
+ "Exomizer (deexo, -P0)": {
+  "obj1": {
+   "raw": 21504,
+   "packed": 10124,
+   "depsize": 169,
+   "T": 5817869,
+   "ok": true
+  },
+  "paper1": {
+   "raw": 53161,
+   "packed": 18657,
+   "depsize": 169,
+   "err": "too big for memory layout"
+  },
+  "paper3": {
+   "raw": 46526,
+   "packed": 18311,
+   "depsize": 169,
+   "err": "too big for memory layout"
+  },
+  "paper4": {
+   "raw": 13286,
+   "packed": 5716,
+   "depsize": 169,
+   "T": 4505198,
+   "ok": true
+  },
+  "paper5": {
+   "raw": 11954,
+   "packed": 5164,
+   "depsize": 169,
+   "T": 4004624,
+   "ok": true
+  },
+  "paper6": {
+   "raw": 38105,
+   "packed": 13524,
+   "depsize": 169,
+   "T": 10854514,
+   "ok": true
+  },
+  "progc": {
+   "raw": 39611,
+   "packed": 13581,
+   "depsize": 169,
+   "T": 10707518,
+   "ok": true
+  },
+  "progp": {
+   "raw": 49379,
+   "packed": 11128,
+   "depsize": 169,
+   "T": 9309060,
+   "ok": true
+  },
+  "cp.html": {
+   "raw": 24603,
+   "packed": 8345,
+   "depsize": 169,
+   "T": 6602718,
+   "ok": true
+  },
+  "fields.c": {
+   "raw": 11150,
+   "packed": 3171,
+   "depsize": 169,
+   "T": 2498801,
+   "ok": true
+  },
+  "grammar.lsp": {
+   "raw": 3721,
+   "packed": 1294,
+   "depsize": 169,
+   "T": 994052,
+   "ok": true
+  },
+  "sum": {
+   "raw": 38240,
+   "packed": 12305,
+   "depsize": 169,
+   "T": 8513264,
+   "ok": true
+  },
+  "xargs.1": {
+   "raw": 4227,
+   "packed": 1829,
+   "depsize": 169,
+   "T": 1440177,
+   "ok": true
+  },
+  "agyagos_graphics-robin_(2000).mc": {
+   "raw": 12288,
+   "packed": 3110,
+   "depsize": 169,
+   "T": 2140313,
+   "ok": true
+  },
+  "bfox-dont_go_away_(2010).mg1": {
+   "raw": 19456,
+   "packed": 6575,
+   "depsize": 169,
+   "T": 4585280,
+   "ok": true
+  },
+  "craig_stevenson-rewind_to_side_a_(2015).ch$": {
+   "raw": 13831,
+   "packed": 4126,
+   "depsize": 169,
+   "T": 2692711,
+   "ok": true
+  },
+  "darklight_when_i_sleep_i_see_demons_(2016).scr": {
+   "raw": 6912,
+   "packed": 4173,
+   "depsize": 169,
+   "T": 2062034,
+   "ok": true
+  },
+  "dimidrol_bear_(2014).scr": {
+   "raw": 6912,
+   "packed": 6338,
+   "depsize": 169,
+   "T": 2495253,
+   "ok": true
+  },
+  "dimidrol_good_morning_(2014).scr": {
+   "raw": 6912,
+   "packed": 4276,
+   "depsize": 169,
+   "T": 2060845,
+   "ok": true
+  },
+  "diver_mercenary_3_(2013).bsc": {
+   "raw": 11136,
+   "packed": 3568,
+   "depsize": 169,
+   "T": 2307419,
+   "ok": true
+  },
+  "diver_mercenary_4_(2014).scr": {
+   "raw": 6912,
+   "packed": 4812,
+   "depsize": 169,
+   "T": 2504050,
+   "ok": true
+  },
+  "diver_tbk_logo_(2001).img": {
+   "raw": 13824,
+   "packed": 3234,
+   "depsize": 169,
+   "T": 2122798,
+   "ok": true
+  },
+  "diver_underwood_(2002).scr": {
+   "raw": 6912,
+   "packed": 2901,
+   "depsize": 169,
+   "T": 1445476,
+   "ok": true
+  },
+  "jose_a_casarrubios_humphrey_bogart_(1989).scr": {
+   "raw": 6912,
+   "packed": 3245,
+   "depsize": 169,
+   "T": 1921878,
+   "ok": true
+  },
+  "karen_davies_firefly_(1988).scr": {
+   "raw": 6912,
+   "packed": 5406,
+   "depsize": 169,
+   "T": 2463668,
+   "ok": true
+  },
+  "m_stawicki_exolon_(1987).scr": {
+   "raw": 6912,
+   "packed": 5250,
+   "depsize": 169,
+   "T": 2539901,
+   "ok": true
+  },
+  "mac_cauldron_ii_(2016).scr": {
+   "raw": 6912,
+   "packed": 2832,
+   "depsize": 169,
+   "T": 1172499,
+   "ok": true
+  },
+  "mac_phantis_(2014).scr": {
+   "raw": 6912,
+   "packed": 6654,
+   "depsize": 169,
+   "T": 1217257,
+   "ok": true
+  },
+  "mixer_strelka_(1997).scr": {
+   "raw": 6912,
+   "packed": 3936,
+   "depsize": 169,
+   "T": 2373167,
+   "ok": true
+  },
+  "moroz1999_vyplivaya_(2017).scr": {
+   "raw": 6912,
+   "packed": 4766,
+   "depsize": 169,
+   "T": 2792508,
+   "ok": true
+  },
+  "oleg_origin_saboteur_ii_(2015).scr": {
+   "raw": 6912,
+   "packed": 5704,
+   "depsize": 169,
+   "T": 3068005,
+   "ok": true
+  },
+  "pheel_stellar_contour_(2001).img": {
+   "raw": 13824,
+   "packed": 10460,
+   "depsize": 169,
+   "T": 5751383,
+   "ok": true
+  },
+  "piesiu_yoyo_bear_(2014).scr": {
+   "raw": 12288,
+   "packed": 8181,
+   "depsize": 169,
+   "T": 5015171,
+   "ok": true
+  },
+  "prof4d_4th_dimension_(2002).scr": {
+   "raw": 6912,
+   "packed": 3768,
+   "depsize": 169,
+   "T": 2088037,
+   "ok": true
+  },
+  "prof4d_fairy_(2011).mg4": {
+   "raw": 15616,
+   "packed": 8844,
+   "depsize": 169,
+   "T": 5079086,
+   "ok": true
+  },
+  "prof4d_fructus_(2015).img": {
+   "raw": 13824,
+   "packed": 9265,
+   "depsize": 169,
+   "T": 4194045,
+   "ok": true
+  },
+  "r0bat_kotodrocherstvo_(2012).scr": {
+   "raw": 6912,
+   "packed": 4120,
+   "depsize": 169,
+   "T": 2601835,
+   "ok": true
+  },
+  "r0m_dark_apprehensions_(2010).mg2": {
+   "raw": 18688,
+   "packed": 8173,
+   "depsize": 169,
+   "T": 4387355,
+   "ok": true
+  },
+  "rion_unreal_(2003).scr": {
+   "raw": 6912,
+   "packed": 5846,
+   "depsize": 169,
+   "T": 3502912,
+   "ok": true
+  },
+  "riskej_sceners_gallery_(2008).img": {
+   "raw": 13824,
+   "packed": 7787,
+   "depsize": 169,
+   "T": 4418711,
+   "ok": true
+  },
+  "samanasuke_na_yug_poleteli_(2011).scr": {
+   "raw": 6912,
+   "packed": 5951,
+   "depsize": 169,
+   "T": 2944575,
+   "ok": true
+  },
+  "slayer_stars_die_(2011).scr": {
+   "raw": 6912,
+   "packed": 4884,
+   "depsize": 169,
+   "T": 2640450,
+   "ok": true
+  },
+  "vassa_gnezdo_(2016).scr": {
+   "raw": 6912,
+   "packed": 5288,
+   "depsize": 169,
+   "T": 2742341,
+   "ok": true
+  },
+  "alterego.tzx": {
+   "raw": 38948,
+   "packed": 13326,
+   "depsize": 169,
+   "T": 9689233,
+   "ok": true
+  },
+  "avalon.bin": {
+   "raw": 39000,
+   "packed": 22689,
+   "depsize": 169,
+   "T": 12075949,
+   "ok": true
+  },
+  "bomb.tap": {
+   "raw": 61264,
+   "packed": 33626,
+   "depsize": 169,
+   "err": "too big for memory layout"
+  },
+  "chronos.bin": {
+   "raw": 49152,
+   "packed": 21946,
+   "depsize": 169,
+   "err": "too big for memory layout"
+  },
+  "eyeache.scl": {
+   "raw": 38953,
+   "packed": 36851,
+   "depsize": 169,
+   "err": "too big for memory layout"
+  },
+  "glooptroop.tap": {
+   "raw": 47449,
+   "packed": 25222,
+   "depsize": 169,
+   "err": "too big for memory layout"
+  },
+  "manicminer.tzx": {
+   "raw": 33205,
+   "packed": 13495,
+   "depsize": 169,
+   "T": 8552741,
+   "ok": true
+  },
+  "pariboro.tap": {
+   "raw": 33356,
+   "packed": 13924,
+   "depsize": 169,
+   "T": 8530598,
+   "ok": true
+  },
+  "prelimonty.tap": {
+   "raw": 53778,
+   "packed": 28850,
+   "depsize": 169,
+   "err": "too big for memory layout"
+  },
+  "rage.scl": {
+   "raw": 41839,
+   "packed": 37334,
+   "depsize": 169,
+   "err": "too big for memory layout"
+  },
+  "4mat_bomb_(2007).pt3": {
+   "raw": 7942,
+   "packed": 2485,
+   "depsize": 169,
+   "T": 1607377,
+   "ok": true
+  },
+  "ben_daglish_dark_fusion_(1988).ay": {
+   "raw": 2811,
+   "packed": 1939,
+   "depsize": 169,
+   "T": 1051254,
+   "ok": true
+  },
+  "c-jeff_fatal_snipe-my_lalka_is_back_(2005).pt3": {
+   "raw": 6806,
+   "packed": 2698,
+   "depsize": 169,
+   "T": 1774705,
+   "ok": true
+  },
+  "d-juice_sentimental_motives_(1999).pt3": {
+   "raw": 4270,
+   "packed": 1648,
+   "depsize": 169,
+   "T": 1197482,
+   "ok": true
+  },
+  "david_whittaker_savage_part_3_(1988).ay": {
+   "raw": 8425,
+   "packed": 3942,
+   "depsize": 169,
+   "T": 2293878,
+   "ok": true
+  },
+  "evolver_krytexho_(1996).stc": {
+   "raw": 4453,
+   "packed": 1502,
+   "depsize": 169,
+   "T": 1154501,
+   "ok": true
+  },
+  "factor6_tailwind_(2016).pt3": {
+   "raw": 8333,
+   "packed": 3013,
+   "depsize": 169,
+   "T": 2089512,
+   "ok": true
+  },
+  "fatal_snipe_machined.pt2": {
+   "raw": 5339,
+   "packed": 1896,
+   "depsize": 169,
+   "T": 1214682,
+   "ok": true
+  },
+  "frankt_carlos_michelis_theme_(2012).ay": {
+   "raw": 10928,
+   "packed": 6346,
+   "depsize": 169,
+   "T": 3670036,
+   "ok": true
+  },
+  "imp_vibrations_outro_(1996).stc": {
+   "raw": 3022,
+   "packed": 879,
+   "depsize": 169,
+   "T": 670791,
+   "ok": true
+  },
+  "karbofos_wat_is_luv_(2016).pt3": {
+   "raw": 4073,
+   "packed": 1436,
+   "depsize": 169,
+   "T": 1022039,
+   "ok": true
+  },
+  "kenotron_voodoo_soundtrack_(2000).pt3": {
+   "raw": 6430,
+   "packed": 1971,
+   "depsize": 169,
+   "T": 1341426,
+   "ok": true
+  },
+  "keyjee_der_flaum_(2004).pt3": {
+   "raw": 10848,
+   "packed": 4001,
+   "depsize": 169,
+   "T": 2781707,
+   "ok": true
+  },
+  "ksa_19_mng.w_(1996).stp": {
+   "raw": 4710,
+   "packed": 2256,
+   "depsize": 169,
+   "T": 1511170,
+   "ok": true
+  },
+  "mmcm_assured_(2000).pt3": {
+   "raw": 2822,
+   "packed": 1462,
+   "depsize": 169,
+   "T": 987023,
+   "ok": true
+  },
+  "nq_recycler_(2012).pt3": {
+   "raw": 7892,
+   "packed": 2797,
+   "depsize": 169,
+   "T": 1781635,
+   "ok": true
+  },
+  "nq_synchronization_(2015).pt3": {
+   "raw": 11147,
+   "packed": 3549,
+   "depsize": 169,
+   "T": 2435196,
+   "ok": true
+  },
+  "sairoos_inbetween_(2002).psc": {
+   "raw": 10048,
+   "packed": 2303,
+   "depsize": 169,
+   "T": 1670429,
+   "ok": true
+  },
+  "scratcher_trashe2_(1997).psc": {
+   "raw": 5755,
+   "packed": 2134,
+   "depsize": 169,
+   "T": 1363698,
+   "ok": true
+  },
+  "siril_olia_iz_lukoila_(2001).pt3": {
+   "raw": 3678,
+   "packed": 2051,
+   "depsize": 169,
+   "T": 1334049,
+   "ok": true
+  },
+  "special_erase_firefly_title_1_(1988).ay": {
+   "raw": 7027,
+   "packed": 4492,
+   "depsize": 169,
+   "T": 2417558,
+   "ok": true
+  },
+  "tdm_electric_city_(2002).sqt": {
+   "raw": 6344,
+   "packed": 2011,
+   "depsize": 169,
+   "T": 1336290,
+   "ok": true
+  },
+  "tim_follin_chronos_(1987).ay": {
+   "raw": 6186,
+   "packed": 2200,
+   "depsize": 169,
+   "T": 1455061,
+   "ok": true
+  },
+  "ziutek_shock7_(1992).stc": {
+   "raw": 2368,
+   "packed": 690,
+   "depsize": 169,
+   "T": 457528,
+   "ok": true
+  }
+ },
+ "Exomizer (deexo, -P0 -c)": {
+  "obj1": {
+   "raw": 21504,
+   "packed": 10152,
+   "depsize": 169,
+   "T": 5843098,
+   "ok": true
+  },
+  "paper1": {
+   "raw": 53161,
+   "packed": 18657,
+   "depsize": 169,
+   "err": "too big for memory layout"
+  },
+  "paper3": {
+   "raw": 46526,
+   "packed": 18311,
+   "depsize": 169,
+   "err": "too big for memory layout"
+  },
+  "paper4": {
+   "raw": 13286,
+   "packed": 5716,
+   "depsize": 169,
+   "T": 4505198,
+   "ok": true
+  },
+  "paper5": {
+   "raw": 11954,
+   "packed": 5164,
+   "depsize": 169,
+   "T": 4004624,
+   "ok": true
+  },
+  "paper6": {
+   "raw": 38105,
+   "packed": 13524,
+   "depsize": 169,
+   "T": 10854514,
+   "ok": true
+  },
+  "progc": {
+   "raw": 39611,
+   "packed": 13581,
+   "depsize": 169,
+   "T": 10707518,
+   "ok": true
+  },
+  "progp": {
+   "raw": 49379,
+   "packed": 11128,
+   "depsize": 169,
+   "T": 9309060,
+   "ok": true
+  },
+  "cp.html": {
+   "raw": 24603,
+   "packed": 8345,
+   "depsize": 169,
+   "T": 6602718,
+   "ok": true
+  },
+  "fields.c": {
+   "raw": 11150,
+   "packed": 3171,
+   "depsize": 169,
+   "T": 2498801,
+   "ok": true
+  },
+  "grammar.lsp": {
+   "raw": 3721,
+   "packed": 1294,
+   "depsize": 169,
+   "T": 994052,
+   "ok": true
+  },
+  "sum": {
+   "raw": 38240,
+   "packed": 12305,
+   "depsize": 169,
+   "T": 8513264,
+   "ok": true
+  },
+  "xargs.1": {
+   "raw": 4227,
+   "packed": 1829,
+   "depsize": 169,
+   "T": 1440177,
+   "ok": true
+  },
+  "agyagos_graphics-robin_(2000).mc": {
+   "raw": 12288,
+   "packed": 3110,
+   "depsize": 169,
+   "T": 2140313,
+   "ok": true
+  },
+  "bfox-dont_go_away_(2010).mg1": {
+   "raw": 19456,
+   "packed": 6575,
+   "depsize": 169,
+   "T": 4585280,
+   "ok": true
+  },
+  "craig_stevenson-rewind_to_side_a_(2015).ch$": {
+   "raw": 13831,
+   "packed": 4126,
+   "depsize": 169,
+   "T": 2692711,
+   "ok": true
+  },
+  "darklight_when_i_sleep_i_see_demons_(2016).scr": {
+   "raw": 6912,
+   "packed": 4173,
+   "depsize": 169,
+   "T": 2062034,
+   "ok": true
+  },
+  "dimidrol_bear_(2014).scr": {
+   "raw": 6912,
+   "packed": 6351,
+   "depsize": 169,
+   "T": 3039047,
+   "ok": true
+  },
+  "dimidrol_good_morning_(2014).scr": {
+   "raw": 6912,
+   "packed": 4276,
+   "depsize": 169,
+   "T": 2060845,
+   "ok": true
+  },
+  "diver_mercenary_3_(2013).bsc": {
+   "raw": 11136,
+   "packed": 3568,
+   "depsize": 169,
+   "T": 2307419,
+   "ok": true
+  },
+  "diver_mercenary_4_(2014).scr": {
+   "raw": 6912,
+   "packed": 4812,
+   "depsize": 169,
+   "T": 2504050,
+   "ok": true
+  },
+  "diver_tbk_logo_(2001).img": {
+   "raw": 13824,
+   "packed": 3234,
+   "depsize": 169,
+   "T": 2122798,
+   "ok": true
+  },
+  "diver_underwood_(2002).scr": {
+   "raw": 6912,
+   "packed": 2901,
+   "depsize": 169,
+   "T": 1445476,
+   "ok": true
+  },
+  "jose_a_casarrubios_humphrey_bogart_(1989).scr": {
+   "raw": 6912,
+   "packed": 3245,
+   "depsize": 169,
+   "T": 1921878,
+   "ok": true
+  },
+  "karen_davies_firefly_(1988).scr": {
+   "raw": 6912,
+   "packed": 5407,
+   "depsize": 169,
+   "T": 2501932,
+   "ok": true
+  },
+  "m_stawicki_exolon_(1987).scr": {
+   "raw": 6912,
+   "packed": 5250,
+   "depsize": 169,
+   "T": 2539901,
+   "ok": true
+  },
+  "mac_cauldron_ii_(2016).scr": {
+   "raw": 6912,
+   "packed": 2832,
+   "depsize": 169,
+   "T": 1172499,
+   "ok": true
+  },
+  "mac_phantis_(2014).scr": {
+   "raw": 6912,
+   "packed": 6769,
+   "depsize": 169,
+   "T": 2774427,
+   "ok": true
+  },
+  "mixer_strelka_(1997).scr": {
+   "raw": 6912,
+   "packed": 3936,
+   "depsize": 169,
+   "T": 2373167,
+   "ok": true
+  },
+  "moroz1999_vyplivaya_(2017).scr": {
+   "raw": 6912,
+   "packed": 4766,
+   "depsize": 169,
+   "T": 2792508,
+   "ok": true
+  },
+  "oleg_origin_saboteur_ii_(2015).scr": {
+   "raw": 6912,
+   "packed": 5704,
+   "depsize": 169,
+   "T": 3068005,
+   "ok": true
+  },
+  "pheel_stellar_contour_(2001).img": {
+   "raw": 13824,
+   "packed": 10460,
+   "depsize": 169,
+   "T": 5751383,
+   "ok": true
+  },
+  "piesiu_yoyo_bear_(2014).scr": {
+   "raw": 12288,
+   "packed": 8181,
+   "depsize": 169,
+   "T": 5015171,
+   "ok": true
+  },
+  "prof4d_4th_dimension_(2002).scr": {
+   "raw": 6912,
+   "packed": 3768,
+   "depsize": 169,
+   "T": 2088037,
+   "ok": true
+  },
+  "prof4d_fairy_(2011).mg4": {
+   "raw": 15616,
+   "packed": 8844,
+   "depsize": 169,
+   "T": 5079086,
+   "ok": true
+  },
+  "prof4d_fructus_(2015).img": {
+   "raw": 13824,
+   "packed": 9265,
+   "depsize": 169,
+   "T": 4194045,
+   "ok": true
+  },
+  "r0bat_kotodrocherstvo_(2012).scr": {
+   "raw": 6912,
+   "packed": 4120,
+   "depsize": 169,
+   "T": 2601835,
+   "ok": true
+  },
+  "r0m_dark_apprehensions_(2010).mg2": {
+   "raw": 18688,
+   "packed": 8173,
+   "depsize": 169,
+   "T": 4387355,
+   "ok": true
+  },
+  "rion_unreal_(2003).scr": {
+   "raw": 6912,
+   "packed": 5846,
+   "depsize": 169,
+   "T": 3502912,
+   "ok": true
+  },
+  "riskej_sceners_gallery_(2008).img": {
+   "raw": 13824,
+   "packed": 7787,
+   "depsize": 169,
+   "T": 4418711,
+   "ok": true
+  },
+  "samanasuke_na_yug_poleteli_(2011).scr": {
+   "raw": 6912,
+   "packed": 5951,
+   "depsize": 169,
+   "T": 2944575,
+   "ok": true
+  },
+  "slayer_stars_die_(2011).scr": {
+   "raw": 6912,
+   "packed": 4884,
+   "depsize": 169,
+   "T": 2640450,
+   "ok": true
+  },
+  "vassa_gnezdo_(2016).scr": {
+   "raw": 6912,
+   "packed": 5288,
+   "depsize": 169,
+   "T": 2742341,
+   "ok": true
+  },
+  "alterego.tzx": {
+   "raw": 38948,
+   "packed": 13336,
+   "depsize": 169,
+   "T": 9727785,
+   "ok": true
+  },
+  "avalon.bin": {
+   "raw": 39000,
+   "packed": 22774,
+   "depsize": 169,
+   "T": 12424809,
+   "ok": true
+  },
+  "bomb.tap": {
+   "raw": 61264,
+   "packed": 33647,
+   "depsize": 169,
+   "err": "too big for memory layout"
+  },
+  "chronos.bin": {
+   "raw": 49152,
+   "packed": 21946,
+   "depsize": 169,
+   "err": "too big for memory layout"
+  },
+  "eyeache.scl": {
+   "raw": 38953,
+   "packed": 37991,
+   "depsize": 169,
+   "err": "too big for memory layout"
+  },
+  "glooptroop.tap": {
+   "raw": 47449,
+   "packed": 25222,
+   "depsize": 169,
+   "err": "too big for memory layout"
+  },
+  "manicminer.tzx": {
+   "raw": 33205,
+   "packed": 13495,
+   "depsize": 169,
+   "T": 8552741,
+   "ok": true
+  },
+  "pariboro.tap": {
+   "raw": 33356,
+   "packed": 13925,
+   "depsize": 169,
+   "T": 8530586,
+   "ok": true
+  },
+  "prelimonty.tap": {
+   "raw": 53778,
+   "packed": 28938,
+   "depsize": 169,
+   "err": "too big for memory layout"
+  },
+  "rage.scl": {
+   "raw": 41839,
+   "packed": 37968,
+   "depsize": 169,
+   "err": "too big for memory layout"
+  },
+  "4mat_bomb_(2007).pt3": {
+   "raw": 7942,
+   "packed": 2485,
+   "depsize": 169,
+   "T": 1607377,
+   "ok": true
+  },
+  "ben_daglish_dark_fusion_(1988).ay": {
+   "raw": 2811,
+   "packed": 1939,
+   "depsize": 169,
+   "T": 1051254,
+   "ok": true
+  },
+  "c-jeff_fatal_snipe-my_lalka_is_back_(2005).pt3": {
+   "raw": 6806,
+   "packed": 2698,
+   "depsize": 169,
+   "T": 1774705,
+   "ok": true
+  },
+  "d-juice_sentimental_motives_(1999).pt3": {
+   "raw": 4270,
+   "packed": 1648,
+   "depsize": 169,
+   "T": 1197482,
+   "ok": true
+  },
+  "david_whittaker_savage_part_3_(1988).ay": {
+   "raw": 8425,
+   "packed": 3942,
+   "depsize": 169,
+   "T": 2305927,
+   "ok": true
+  },
+  "evolver_krytexho_(1996).stc": {
+   "raw": 4453,
+   "packed": 1502,
+   "depsize": 169,
+   "T": 1154501,
+   "ok": true
+  },
+  "factor6_tailwind_(2016).pt3": {
+   "raw": 8333,
+   "packed": 3013,
+   "depsize": 169,
+   "T": 2089512,
+   "ok": true
+  },
+  "fatal_snipe_machined.pt2": {
+   "raw": 5339,
+   "packed": 1896,
+   "depsize": 169,
+   "T": 1214682,
+   "ok": true
+  },
+  "frankt_carlos_michelis_theme_(2012).ay": {
+   "raw": 10928,
+   "packed": 6359,
+   "depsize": 169,
+   "T": 3705567,
+   "ok": true
+  },
+  "imp_vibrations_outro_(1996).stc": {
+   "raw": 3022,
+   "packed": 879,
+   "depsize": 169,
+   "T": 670791,
+   "ok": true
+  },
+  "karbofos_wat_is_luv_(2016).pt3": {
+   "raw": 4073,
+   "packed": 1436,
+   "depsize": 169,
+   "T": 1022039,
+   "ok": true
+  },
+  "kenotron_voodoo_soundtrack_(2000).pt3": {
+   "raw": 6430,
+   "packed": 1971,
+   "depsize": 169,
+   "T": 1341426,
+   "ok": true
+  },
+  "keyjee_der_flaum_(2004).pt3": {
+   "raw": 10848,
+   "packed": 4001,
+   "depsize": 169,
+   "T": 2781707,
+   "ok": true
+  },
+  "ksa_19_mng.w_(1996).stp": {
+   "raw": 4710,
+   "packed": 2256,
+   "depsize": 169,
+   "T": 1511170,
+   "ok": true
+  },
+  "mmcm_assured_(2000).pt3": {
+   "raw": 2822,
+   "packed": 1462,
+   "depsize": 169,
+   "T": 987023,
+   "ok": true
+  },
+  "nq_recycler_(2012).pt3": {
+   "raw": 7892,
+   "packed": 2804,
+   "depsize": 169,
+   "T": 1783676,
+   "ok": true
+  },
+  "nq_synchronization_(2015).pt3": {
+   "raw": 11147,
+   "packed": 3549,
+   "depsize": 169,
+   "T": 2435196,
+   "ok": true
+  },
+  "sairoos_inbetween_(2002).psc": {
+   "raw": 10048,
+   "packed": 2303,
+   "depsize": 169,
+   "T": 1670429,
+   "ok": true
+  },
+  "scratcher_trashe2_(1997).psc": {
+   "raw": 5755,
+   "packed": 2134,
+   "depsize": 169,
+   "T": 1363698,
+   "ok": true
+  },
+  "siril_olia_iz_lukoila_(2001).pt3": {
+   "raw": 3678,
+   "packed": 2052,
+   "depsize": 169,
+   "T": 1337446,
+   "ok": true
+  },
+  "special_erase_firefly_title_1_(1988).ay": {
+   "raw": 7027,
+   "packed": 4509,
+   "depsize": 169,
+   "T": 2442276,
+   "ok": true
+  },
+  "tdm_electric_city_(2002).sqt": {
+   "raw": 6344,
+   "packed": 2011,
+   "depsize": 169,
+   "T": 1336290,
+   "ok": true
+  },
+  "tim_follin_chronos_(1987).ay": {
+   "raw": 6186,
+   "packed": 2200,
+   "depsize": 169,
+   "T": 1455061,
+   "ok": true
+  },
+  "ziutek_shock7_(1992).stc": {
+   "raw": 2368,
+   "packed": 690,
+   "depsize": 169,
+   "T": 457528,
+   "ok": true
+  }
+ }
+}
