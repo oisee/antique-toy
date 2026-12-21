@@ -1,13 +1,12 @@
 ; Minimal RLE decompressor — HL = source, DE = destination
 rle_decompress:
-        ld      a, (hl)         ; read count
+        ld      b, (hl)         ; read count
         inc     hl
-        or      a
-        ret     z               ; count = 0 means end
-        ld      b, a
+        inc     b
+        ret     z               ; count = 255 means end
         ld      a, (hl)         ; read value
         inc     hl
 .fill:  ld      (de), a
         inc     de
-        djnz    .fill
+        djnz    .fill           ; repeat count+1 times
         jr      rle_decompress

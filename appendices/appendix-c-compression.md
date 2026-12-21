@@ -128,26 +128,26 @@ These techniques improve compression ratio by restructuring data before feeding 
 The simplest useful compressor. Only 12 bytes of code. Suitable for 256-byte intros or data with long runs of identical bytes. See Chapter 14 for a full discussion.
 
 ```z80
-; Minimal RLE decompressor
-; Format: [count][value] pairs, terminated by count = 0
+; Minimal RLE decompressor (12-byte form by Einar Saukas)
+; Format: [count][value] pairs; count N means N+1 copies (1..255),
+;         count = 255 ends the stream
 ; HL = source (compressed data)
 ; DE = destination (output buffer)
-; Destroys: AF, BC
+; Destroys: AF, B
 rle_decompress:
-        ld      a, (hl)         ; read count             7T
+        ld      b, (hl)         ; read count             7T
         inc     hl              ;                         6T
-        or      a               ; count = 0?              4T
+        inc     b               ; count = 255?            4T
         ret     z               ; yes: done               5T/11T
-        ld      b, a            ; B = count               4T
         ld      a, (hl)         ; read value              7T
         inc     hl              ;                         6T
 .fill:  ld      (de), a         ; write value             7T
         inc     de              ;                         6T
-        djnz    .fill           ; loop B times            13T/8T
+        djnz    .fill           ; loop count+1 times      13T/8T
         jr      rle_decompress  ; next pair               12T
 ; Total: 12 bytes of code
 ; Speed: ~26 T-states per output byte (within long runs)
-;        + 46T overhead per [count, value] pair
+;        + 42T overhead per [count, value] pair
 ```
 
 **Encoding tool** (Python one-liner for simple RLE):

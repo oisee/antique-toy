@@ -37,22 +37,23 @@ The simplest scheme: replace a run of identical bytes with a count and a value. 
 ```z80 id:ch14_rle_run_length_encoding
 ; Minimal RLE decompressor — HL = source, DE = destination
 rle_decompress:
-        ld      a, (hl)         ; read count
+        ld      b, (hl)         ; read count
         inc     hl
-        or      a
-        ret     z               ; count = 0 means end
-        ld      b, a
+        inc     b
+        ret     z               ; count = 255 means end
         ld      a, (hl)         ; read value
         inc     hl
 .fill:  ld      (de), a
         inc     de
-        djnz    .fill
+        djnz    .fill           ; repeat count+1 times
         jr      rle_decompress
 ```
 
-Only 12 bytes of decompressor code. RLE compresses beautifully when data contains long runs --- blank screens, solid-colour backgrounds, attribute fills. It compresses terribly on complex pixel art. The advantage over LZ: for size-coded intros where even ZX0's 70 bytes feel expensive, a 12-byte RLE scheme frees precious space.
+Only 12 bytes of decompressor code. The format is biased by one: a count byte of N means N+1 copies, so a pair covers runs of 1 to 255 bytes, and a count of 255 ends the stream. That bias is what makes 12 bytes possible. Loading the count straight into B and testing it with `inc b` replaces three instructions (`or a`, `ret z`, `ld b,a`) with two --- the more obvious version, with a zero count as the end marker, is 13 bytes. (Einar Saukas spotted that an earlier edition of this chapter printed the 13-byte routine under the 12-byte caption, and supplied this one.)
 
-RLE also benefits from **data transposition**: if your data is a 2D block (e.g., 32×24 attributes) where columns are more uniform than rows, transposing to column-major order creates longer runs. The cost is an un-transpose pass after decompression (~13 T-states/byte). Whether the total (12-byte decompressor + un-transpose code + compressed data) beats ZX0 (70-byte decompressor + compressed data) depends on your data --- measure both.
+RLE compresses beautifully when data contains long runs --- blank screens, solid-colour backgrounds, attribute fills. It compresses terribly on complex pixel art. The advantage over LZ: for size-coded intros where even ZX0's 68 bytes feel expensive, a 12-byte RLE scheme frees precious space.
+
+RLE also benefits from **data transposition**: if your data is a 2D block (e.g., 32×24 attributes) where columns are more uniform than rows, transposing to column-major order creates longer runs. The cost is an un-transpose pass after decompression (~13 T-states/byte). Whether the total (12-byte decompressor + un-transpose code + compressed data) beats ZX0 (68-byte decompressor + compressed data) depends on your data --- measure both.
 
 > **Sidebar: Ped7g's Self-Modifying RLE --- 9 Bytes That Rewrite Themselves**
 >
